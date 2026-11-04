@@ -261,33 +261,52 @@ def local_replacements(config: dict[str, object]) -> dict[str, str]:
 
 
 def render_main_index(config: dict[str, object], essays: list[dict[str, object]]) -> tuple[dict[str, object], str]:
-    metadata, body = split_front_matter((MAIN_ROOT / "index.md").read_text(encoding="utf-8"))
+    metadata, _ = split_front_matter((MAIN_ROOT / "index.md").read_text(encoding="utf-8"))
     essays = sorted(essays, key=lambda item: int(item.get("display_order", 9999)))
     cards: list[str] = []
-    for essay in essays:
+    visible = [item for item in essays if item.get("lang") == "zh-CN"]
+    visible.extend(item for item in essays if not item.get("translation_key"))
+    for essay in visible:
+        chinese = essay.get("lang") == "zh-CN"
         title = html.escape(str(essay.get("title", "Technical thought")))
         permalink = html.escape(str(essay.get("permalink", "/")), quote=True)
         description = str(essay.get("description", ""))
         updated = date.fromisoformat(str(essay.get("updated", essay.get("published"))))
-        date_text = f"{updated.strftime('%B')} {updated.day}, {updated.year}"
+        date_text = f"{updated.year}-{updated.month:02d}-{updated.day:02d}"
         topics = essay.get("topics", [])
         topic_text = ", ".join(str(topic) for topic in topics) if isinstance(topics, list) else str(topics)
+        if chinese and essay.get("translation_url"):
+            languages = (
+                f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a>'
+                f'<span aria-hidden="true">|</span><a lang="en" href="{essay["translation_url"]}">English</a></p>'
+            )
+        elif chinese:
+            languages = f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a></p>'
+        else:
+            languages = f'<p class="report-languages"><a href="{permalink}">English</a></p>'
         description_line = f"        <p>{html.escape(description)}</p>\n" if description else ""
         topic_suffix = f" · {html.escape(topic_text)}" if topic_text else ""
         cards.append(
             "      <article class=\"post-preview\">\n"
             f"        <h3><a href=\"{permalink}\">{title}</a></h3>\n"
+            f"        {languages}\n"
             f"{description_line}"
             f"        <p class=\"post-meta\">{date_text}{topic_suffix}</p>\n"
             "      </article>"
         )
-    body = re.sub(r"(?m)^\s*\{% assign essays = .*?%\}\s*", "", body)
-    body = re.sub(
-        r"(?s)\s*\{% for essay in essays %\}.*?\{% endfor %\}",
-        "\n" + "\n".join(cards) + "\n",
-        body,
-        count=1,
-    )
+    body = f'''<header class="blog-intro">
+  <h1>欢迎来到 Qian 的博客</h1>
+  <div class="intro-notes">
+    <p>你好，我是 Qian Li。我在这里记录自己对轮胎行业、工业 AI、工程仿真与数字孪生的思考。每篇文章都提供中文和 English 两个版本。</p>
+    <p lang="en">Hi, I am Qian Li. I use this blog to document my thoughts on the tire industry, Industrial AI, engineering simulations, and digital twins. Every essay is available in both Chinese and English.</p>
+  </div>
+</header>
+<section id="technical-essays" class="post-section" aria-labelledby="technical-essays-title">
+  <h2 id="technical-essays-title">技术随笔 · Technical thoughts</h2>
+  <div class="post-list">
+{chr(10).join(cards)}
+  </div>
+</section>'''
     for source, target in local_replacements(config).items():
         body = body.replace(source, target)
     return metadata, body
@@ -422,7 +441,7 @@ def render_layout(
         about_href = f"{ENGINEERING_BASE}{'/zh' if chinese else ''}/about.html"
         section_base = ENGINEERING_BASE
     else:
-        about_href = "/about.html"
+        about_href = f"{'/zh' if chinese else ''}/about.html"
         section_base = ""
     about_current = ' aria-current="page"' if nav == "about" else ""
     year = date.today().year
@@ -531,6 +550,13 @@ class PreviewHandler(BaseHTTPRequestHandler):
             return
         if normalized == "/about.html":
             metadata, body = split_front_matter((MAIN_ROOT / "about.md").read_text(encoding="utf-8"))
+            content = markdown_to_html(body, local_replacements(main_config))
+            self.send_page(render_layout(main_config, metadata, content, path, "main"))
+            return
+        if normalized == "/zh/about.html":
+            metadata, body = split_front_matter(
+                (MAIN_ROOT / "zh" / "about.md").read_text(encoding="utf-8")
+            )
             content = markdown_to_html(body, local_replacements(main_config))
             self.send_page(render_layout(main_config, metadata, content, path, "main"))
             return

@@ -1,182 +1,185 @@
 ---
 layout: default
-title: "什么是工业 AI：从业务自动化到物理系统决策"
-description: "解释工业 AI 与业务 AI 的区别，并说明物理系统、工程约束、验证证据和责任边界为何决定其定义。"
+title: "What Is Industrial AI: From Business Automation to Decisions on Physical Systems"
+description: "Explains the difference between industrial AI and business AI, and why physical systems, engineering constraints, validation evidence, and the boundaries of accountability determine the definition."
 content_type: essay
-display_order: 30
+lang: en
+translation_key: "essay-03-industrial-ai-and-digital-twins"
+translation_url: "/zh/posts/industrial-ai-and-digital-twins.html"
 published: 2026-09-01
-updated: 2026-10-06
-topics:
-  - 工业 AI
-  - AI 分类
-  - 工程决策
+updated: 2026-11-03
 permalink: /posts/industrial-ai-and-digital-twins.html
 nav: essays
 page_class: article-page
+display_order: 30
+topics:
+  - Industrial AI
+  - AI Classification
+  - Engineering Decisions
 ---
 
-# 什么是工业 AI：从业务自动化到物理系统决策
+# What Is Industrial AI: From Business Automation to Decisions on Physical Systems
 
-_最后更新：2026-10-01_
+_Last updated: 2026-10-01_
 
-## 写在前面
+## A Few Words Up Front
 
-这两年开会，“工业 AI”这个词出现得越来越频繁，但我慢慢发现大家说的往往不是同一件事。有人指的是用大模型帮车间写交接班记录，有人指的是把预测性维护模型装到压延机上，还有人把公司买的任何一套带 AI 字样的软件都算进去。同一个会上三种理解，讨论自然对不上。
+Over the past couple of years, the term "industrial AI" has been coming up more and more often in meetings, but I've gradually noticed that people are rarely talking about the same thing. Some mean using large language models to help the shop floor write shift-handover notes; some mean installing a predictive maintenance model on a calender; others count any piece of software the company bought that has "AI" in its name. Three different understandings in the same meeting, and naturally the discussion never lines up.
 
-我自己也被问过类似的问题：我们用 ChatGPT 整理试验报告，这算不算工业 AI？我当时的回答是不算，但解释起来费了很大劲，因为手边没有一个现成的区分办法。【待补：那次对话的具体场合和对方的职能，比如是哪条线的工程师还是 IT 的人】
+I've been asked this kind of question myself: we use ChatGPT to tidy up test reports — does that count as industrial AI? My answer at the time was no, but explaining why took a lot of effort, because I didn't have a ready-made way to draw the distinction. 【To be added: the specific setting of that conversation and the other person's role, e.g. an engineer from which line or someone from IT】
 
-这篇笔记就是想把那个区分办法写下来。这套分法没有标准依据，只是我自己用着顺手的一个工作框架，后面几篇讨论规模化、流程数字孪生和代理的时候都会默认用它。
+This note is my attempt to write that distinction down. This classification has no basis in any standard; it's just a working framework I find convenient, and the later posts on scaling, process digital twins, and agents will all assume it by default.
 
-## 先把词说清楚
+## Getting the Terms Straight First
 
-工业人工智能（Industrial AI），也有人写成 Industry AI，指的是用在工程化物理系统和工业运营上的人工智能，目标是让产品、流程、资产以及整个生命周期里的决策在真实世界中表现得更好。[【1】](#ref-1)[【5】](#ref-5)
+Industrial artificial intelligence (Industrial AI), sometimes written as Industry AI, refers to artificial intelligence applied to engineered physical systems and industrial operations, with the goal of making products, processes, assets, and decisions across the entire lifecycle perform better in the real world. [[1]](#ref-1)[[5]](#ref-5)
 
-这个定义里最要紧的词是“物理系统”。一个帮制造企业写邮件、总结人事政策的聊天机器人也许很有用，但它服务的对象是公司这个组织，属于业务人工智能（Business AI）。能估计设备健康状态、检出产品缺陷、给仿真选工况、调工艺参数、辅助工程设计决策的系统，服务的对象是产品、机器和工艺，这才接近工业人工智能。
+The most important words in this definition are "physical systems." A chatbot that helps a manufacturing company write emails and summarize HR policies may well be useful, but what it serves is the company as an organization — that's business artificial intelligence (Business AI). A system that can estimate equipment health, detect product defects, select load cases for simulations, tune process parameters, or support engineering design decisions serves products, machines, and processes — that is what comes close to industrial artificial intelligence.
 
-所以判断只看一条：决策针对的是什么。产品、材料、机器、工艺、生产线、车队、基础设施，以及决定这些东西一辈子怎么走的那些决策，连着这些的 AI 就是工业 AI。用它的公司是不是制造企业，不构成判据。
+So the judgment comes down to a single question: what are the decisions aimed at? Products, materials, machines, processes, production lines, fleets, infrastructure, and the decisions that determine how these things live out their lives — AI connected to those is industrial AI. Whether the company using it is a manufacturer is not the criterion.
 
-## 一张分类树
+## A Classification Tree
 
-我习惯按部署场景先分两层，再在企业这一层里分业务和工业。
+My habit is to first split by deployment context into two layers, then split the enterprise layer into business and industrial.
 
 ```text
-按部署场景划分的人工智能
+AI classified by deployment context
 
-消费级人工智能（Consumer AI）
-  面向个人与个人事务的人工智能
+Consumer AI
+  AI for individuals and personal matters
 
-企业级人工智能（Enterprise AI）
-  面向组织的人工智能
-  - 业务人工智能（Business AI）
-    面向行政、商务、财务、法务、人力资源、
-    客户、知识型工作以及管理工作流的人工智能
-  - 工业人工智能（Industrial AI）
-    面向工程化物理系统、产品设计、仿真、
-    制造、运营、维护、资产以及全生命周期性能的人工智能
+Enterprise AI
+  AI for organizations
+  - Business AI
+    AI for administrative, commercial, financial, legal, HR,
+    customer, knowledge-work, and management workflows
+  - Industrial AI
+    AI for engineered physical systems, product design, simulation,
+    manufacturing, operations, maintenance, assets, and full-lifecycle performance
 ```
 
-消费级人工智能（Consumer AI）面对的是个人：生活、教育、生活方式、效率、娱乐、健康这些场景。个人 AI 助手、AI 辅导工具、照片或视频编辑、个人理财助手、智能家居助手、旅行规划、健康类应用都在这里。
+Consumer AI faces the individual: life, education, lifestyle, productivity, entertainment, and health scenarios. Personal AI assistants, AI tutoring tools, photo or video editing, personal finance assistants, smart home assistants, travel planning, and health apps all live here.
 
-企业级人工智能（Enterprise AI）是个大类，只要服务对象是组织就算，下面再分业务和工业两支。
+Enterprise AI is a broad category — anything that serves an organization counts — and it splits into the business and industrial branches below.
 
-业务人工智能（Business AI）这一支，提升的是组织作为一家企业在思考、决策、沟通、记录、管理、销售和运营上的能力，关注的是行政、商务、财务、法务、人力资源、客户、知识型工作和管理流程。财务 AI、人力资源 AI、法务与合同 AI、销售与营销 AI、客户服务 AI、业务流程自动化、知识管理 AI、管理决策支持 AI，都算。
+The Business AI branch improves the organization's capabilities as a company in thinking, deciding, communicating, record-keeping, managing, selling, and operating; it is concerned with administrative, commercial, financial, legal, HR, customer, knowledge-work, and management processes. Finance AI, HR AI, legal and contract AI, sales and marketing AI, customer service AI, business process automation, knowledge management AI, and management decision support AI all count.
 
-剩下的工业人工智能（Industrial AI），提升的是物理产品、资产、工艺和运营在真实世界里的表现，关注的是工程化物理系统、产品设计、仿真、制造、运营、维护和全生命周期性能。产品设计 AI、工程仿真 AI、虚拟标定、制造工艺优化、质量检测 AI、预测性维护、资产健康状态监测、车队优化、工业数字孪生、运营安全 AI，都在这个格子里。
+The remaining branch, Industrial AI, improves how physical products, assets, processes, and operations perform in the real world; it is concerned with engineered physical systems, product design, simulation, manufacturing, operations, maintenance, and full-lifecycle performance. Product design AI, engineering simulation AI, virtual calibration, manufacturing process optimization, quality inspection AI, predictive maintenance, asset health monitoring, fleet optimization, industrial digital twins, and operational safety AI all sit in this box.
 
-## 业务 AI 和工业 AI 差在哪
+## Where Business AI and Industrial AI Differ
 
-两者都是企业级 AI，服务的领域不同。
+Both are enterprise AI; they serve different domains.
 
-| 类别 | 主要关注点 | 典型例子 |
+| Category | Primary focus | Typical examples |
 |---|---|---|
-| **业务人工智能（Business AI）** | 业务、行政、知识与管理工作流 | 人力资源 AI、财务 AI、法务 AI、销售 AI、客户服务 AI、业务流程 AI |
-| **工业人工智能（Industrial AI）** | 物理系统、工程、制造、资产与运营 | 轮胎数字孪生、预测性维护、制造质量 AI、仿真 AI、设计优化 |
+| **Business AI** | Business, administrative, knowledge, and management workflows | HR AI, finance AI, legal AI, sales AI, customer service AI, business process AI |
+| **Industrial AI** | Physical systems, engineering, manufacturing, assets, and operations | Tire digital twins, predictive maintenance, manufacturing quality AI, simulation AI, design optimization |
 
-一句话记：业务 AI 改进业务流程，工业 AI 改进工程化物理系统和工业运营。
+One sentence to remember: business AI improves business processes; industrial AI improves engineered physical systems and industrial operations.
 
-我之所以坚持要分开，是因为两边对“证据”的要求不一样。做业务 AI 的人主要操心生产效率、检索质量、工作流速度、隐私和责任归属。做工业 AI 这些也要操心，但另外还有一串问题会压到最前面来。被表示的是什么物理系统？数据实际覆盖了哪些运行工况？适用哪些物理、材料、工艺、安全或可靠性约束？模型要是错了会发生什么？建议影响真实系统之前，怎么验证？模型输出和工程师的判断冲突时，谁说了算？
+The reason I insist on keeping them separate is that the two sides demand different kinds of "evidence." People building business AI mainly worry about productivity, retrieval quality, workflow speed, privacy, and accountability. People building industrial AI worry about those too, but another string of questions pushes to the front. What physical system is being represented? What operating conditions does the data actually cover? What physics, material, process, safety, or reliability constraints apply? What happens if the model is wrong? Before a recommendation affects a real system, how is it validated? When the model's output conflicts with an engineer's judgment, who has the final say?
 
-这几个问题在业务 AI 里不太会被问到，在工业 AI 里躲不开。
+These questions are rarely asked in business AI; in industrial AI there's no escaping them.
 
-## 设计也算工业 AI
+## Design Counts as Industrial AI Too
 
-有一种常见的说法把工业 AI 等同于工厂里的 AI，仿佛只有制造和现场运营才算。我觉得这种说法是错的。
+There's a common claim that equates industrial AI with AI in the factory, as if only manufacturing and field operations count. I think that claim is wrong.
 
-只要 AI 在性能、物理、安全、可靠性和制造约束之下，为一个物理产品、资产或系统的工程决策提供支持，设计这一环就是工业 AI 的一部分。工业 AI 覆盖的是整条生命周期：从设计、仿真、标定、验证，到制造、运行、维护，再把现场的反馈送回设计。
+As long as the AI supports engineering decisions for a physical product, asset, or system under performance, physics, safety, reliability, and manufacturing constraints, the design stage is part of industrial AI. Industrial AI covers the entire lifecycle: from design, simulation, calibration, and validation, to manufacturing, operation, and maintenance, and then feeding field feedback back into design.
 
-和设计相关的例子有胎面花纹设计、胶料配方设计、产品架构优化、有限元仿真自动化、设计空间探索、虚拟标定、虚拟验证、性能权衡优化、可制造性评估。
+Design-related examples include tread pattern design, compound formulation design, product architecture optimization, finite element simulation automation, design space exploration, virtual calibration, virtual validation, performance trade-off optimization, and manufacturability assessment.
 
-每一环 AI 做的事不太一样。设计阶段它帮工程师探索备选方案、筛概念、平衡取舍，在物理测试之前先预测性能。到了仿真，它可以自动搭模型、选工况、加速昂贵的计算，或者给基于物理的仿真训练一个近似的代理模型。验证时它把试验结果和模型预期放在一起比，找出假设和证据对不上的地方，再给补充实验排个优先级。制造环节是质量检测、发现工艺漂移、推荐工艺窗口、预测废品风险、支持控制决策。运行和维护阶段，它监测性能、找异常、估资产健康状态、预测剩余使用寿命，最后把现场证据送回工程和制造那头。
+The AI does somewhat different things at each stage. In the design phase it helps engineers explore alternatives, screen concepts, balance trade-offs, and predict performance before physical testing. In simulation, it can build models automatically, select load cases, accelerate expensive computations, or train an approximate surrogate model for physics-based simulation. In validation it puts test results side by side with model expectations, finds where assumptions and evidence don't match, and prioritizes follow-up experiments. In manufacturing it's quality inspection, catching process drift, recommending process windows, predicting scrap risk, and supporting control decisions. In operation and maintenance it monitors performance, finds anomalies, estimates asset health, predicts remaining useful life, and finally sends field evidence back to engineering and manufacturing.
 
-## 数字孪生、代理、RAG 该放在哪一列
+## Which Column Do Digital Twins, Agents, and RAG Belong In
 
-这一点我以前也混过。
+This is a point I used to get mixed up too.
 
-数字孪生、AI 代理、检索增强生成（RAG）系统、知识图谱、仿真模型、优化引擎、工作流编排、治理层，这些经常被拿来和“工业 AI”并列，好像它们各自是一个应用领域。实际上业务 AI 和工业 AI 描述的是应用领域，而数字孪生、代理、RAG、知识图谱、仿真、优化、编排和治理描述的是技术架构，或者说使能范式。两套东西要分开列。
-
-```text
-应用／部署分类
-
-消费级人工智能
-企业级人工智能
-  - 业务人工智能
-  - 工业人工智能
-```
-
-另外一列是使能范式：
+Digital twins, AI agents, retrieval-augmented generation (RAG) systems, knowledge graphs, simulation models, optimization engines, workflow orchestration, governance layers — these often get listed alongside "industrial AI," as if each were its own application domain. In reality, business AI and industrial AI describe application domains, while digital twins, agents, RAG, knowledge graphs, simulation, optimization, orchestration, and governance describe technical architectures — or call them enabling paradigms. The two lists need to be kept apart.
 
 ```text
-使能范式
+Application / deployment classification
 
-数字孪生
-AI 代理
-知识图谱
-RAG 系统
-仿真模型
-优化引擎
-工作流编排
-治理／安全／验证层
+Consumer AI
+Enterprise AI
+  - Business AI
+  - Industrial AI
 ```
 
-同一个使能范式可以撑起消费级、业务或工业 AI，看它表示、治理或优化的是哪个系统。架构不是定义，被表示的系统和决策后果才是定义。
+The other column is enabling paradigms:
 
-数字孪生最容易被放错。很多人默认它属于工业 AI，其实它是一个跨领域的建模和编排范式，可以表示物理资产，也可以表示业务流程、客户旅程、供应链、组织，甚至个人系统。[【2】](#ref-2)[【3】](#ref-3)
+```text
+Enabling paradigms
 
-| 数字孪生类型 | 领域 |
+Digital twins
+AI agents
+Knowledge graphs
+RAG systems
+Simulation models
+Optimization engines
+Workflow orchestration
+Governance / safety / validation layers
+```
+
+The same enabling paradigm can underpin consumer, business, or industrial AI, depending on which system it represents, governs, or optimizes. The architecture is not the definition; the system being represented and the consequences of the decisions are the definition.
+
+Digital twins are the easiest to misplace. Many people assume they belong to industrial AI, but a digital twin is actually a cross-domain modeling and orchestration paradigm — it can represent a physical asset, but also a business process, a customer journey, a supply chain, an organization, even a personal system. [[2]](#ref-2)[[3]](#ref-3)
+
+| Digital twin type | Domain |
 |---|---|
-| 个人健康孪生 | 消费级人工智能 |
-| 学习孪生 | 消费级人工智能 |
-| 客户旅程孪生 | 业务人工智能 |
-| 理赔流程孪生 | 业务人工智能 |
-| 供应链孪生 | 业务人工智能和／或工业人工智能 |
-| 轮胎磨损孪生 | 工业人工智能 |
-| 制造流程孪生 | 工业人工智能 |
-| 产品设计孪生 | 工业人工智能 |
+| Personal health twin | Consumer AI |
+| Learning twin | Consumer AI |
+| Customer journey twin | Business AI |
+| Claims process twin | Business AI |
+| Supply chain twin | Business AI and/or Industrial AI |
+| Tire wear twin | Industrial AI |
+| Manufacturing process twin | Industrial AI |
+| Product design twin | Industrial AI |
 
-AI 代理和 RAG 也一样。一个代理可以支持工业运营，也可以自动处理文档。RAG 可以帮工程师查技术资料，也可以帮法务查合同。它们属于哪个领域，取决于表示什么系统、影响什么决策。
+The same goes for AI agents and RAG. An agent can support industrial operations, or it can automate document handling. RAG can help an engineer look up technical references, or help legal look up contracts. Which domain they belong to depends on what system they represent and what decisions they affect.
 
-## 为什么工业 AI 比通用 AI 难
+## Why Industrial AI Is Harder Than General AI
 
-工业系统很少吐出干净、完整、均衡的数据。数据来自实验室测试、有限元仿真、生产传感器、检测记录、操作员笔记、维护日志、车队记录、现场测量，每个来源的噪声、偏差、分辨率、时延和可追溯性都不一样，拼到一起之前先得对齐。
+Industrial systems rarely spit out clean, complete, balanced data. The data comes from lab tests, finite element simulations, production sensors, inspection records, operator notes, maintenance logs, fleet records, and field measurements, and each source differs in noise, bias, resolution, latency, and traceability — it all has to be aligned before it can be stitched together.
 
-模型还得守物理规律。很多工业场景里光有相关性不够用。一个模型可以在历史数据上看着很准，一换新材料、新几何、新运行温度、新载荷工况，换个供应商或者挪一下工艺窗口，就不行了。[【6】](#ref-6) 【待补：一个亲历的例子，哪个模型在哪次变更之后失效，当时是怎么发现的】
+The models also have to obey the laws of physics. In many industrial settings, correlation alone isn't enough. A model can look very accurate on historical data, then fail the moment you switch to a new material, a new geometry, a new operating temperature, a new load case, a different supplier, or a shifted process window. [[6]](#ref-6) 【To be added: a firsthand example — which model failed after which change, and how it was discovered at the time】
 
-所以做工业 AI 大多得混着来。机理清楚的地方用基于物理的建模。模式看得见但推不出来的地方，用数据驱动。受控探索比物理实验更便宜或更安全时，上仿真。决策依赖置信度，就得做不确定性量化。多个约束互相打架，做优化。模型边界还靠不住的地方，交给人的工程判断。
+So doing industrial AI mostly means mixing approaches. Where the mechanisms are well understood, use physics-based modeling. Where patterns are visible but can't be derived, go data-driven. When controlled exploration is cheaper or safer than physical experiments, bring in simulation. When decisions depend on confidence, you need uncertainty quantification. When multiple constraints fight each other, do optimization. And where the model's boundaries still can't be trusted, hand it over to human engineering judgment.
 
-拿轮胎和橡胶举例，一个决策可能同时牵涉几何、材料行为、接触力学、疲劳、磨损、温度、滞后损耗、滚动阻力、可制造性和现场变异性。有些关系能用物理模型写出来，有些需要经验修正，有些最适合数据驱动的代理模型，还有一些在试验或现场证据回来之前就是不确定的。
+Take tires and rubber as an example: a single decision may simultaneously involve geometry, material behavior, contact mechanics, fatigue, wear, temperature, hysteretic losses, rolling resistance, manufacturability, and field variability. Some of these relationships can be written down with physical models, some need empirical corrections, some are best handled by data-driven surrogate models, and some simply remain uncertain until test or field evidence comes back.
 
-“这个 AI 准不准”是个不完整的问题。我现在会追问：对哪个决策准，在哪个运行区间内准，带着多大的不确定性，错了要承担什么后果。
+"Is this AI accurate" is an incomplete question. These days I follow up with: accurate for which decision, within which operating envelope, with how much uncertainty, and bearing what consequences if it's wrong.
 
-## 一个训练好的模型不够
+## A Trained Model Is Not Enough
 
-有用的工业 AI 需要围绕模型搭一套值得信赖的决策系统。[【4】](#ref-4) 我自己的清单是这样的：有一个清晰的物理决策或运营目标；数据来源和假设可追溯；针对相关的真实工况做过验证；知道有效域在哪；有不确定性处理和上报规则；重大决策有人负责；嵌进实际的工程或运营工作流；部署结果能反馈回模型、流程或设计。
+Useful industrial AI needs a trustworthy decision system built around the model. [[4]](#ref-4) My own checklist goes like this: there is a clear physical decision or operational objective; data provenance and assumptions are traceable; it has been validated against the relevant real operating conditions; the validity domain is known; there are rules for handling and escalating uncertainty; someone is accountable for major decisions; it is embedded in an actual engineering or operational workflow; and deployment outcomes feed back into the model, the process, or the design.
 
-这些缺了，工业 AI 很容易变成一种更快地做出没有依据的技术决策的方式。没有经过验证边界的数字孪生，大多只是一个集成层或可视化层。没有权限限制的自主代理，是自动化了的风险。缺有效域检查的代理模型，只会更快地把工程决策做错。
+Without these, industrial AI easily becomes a faster way of making unfounded technical decisions. A digital twin without validated boundaries is mostly just an integration layer or a visualization layer. An autonomous agent without permission limits is automated risk. A surrogate model missing validity-domain checks only gets the engineering decision wrong faster.
 
-## 写在后面
+## A Few Words at the End
 
-这套分法用了几个月，边界上的毛病也慢慢露出来。供应链孪生我在表里写了“业务和／或工业”，这其实是在躲问题。生产排程 AI 也不好放：它调的是机器和物料，决策后果落在车间里，可它本身不碰物理规律。还有维护问答机器人，读的是设备手册，服务的是维修工，按我的标准它该算工业 AI，但它和总结人事政策的那个机器人在技术上几乎没有差别。
+After a few months of using this classification, the problems at the edges have gradually shown themselves. In the table I wrote "Business AI and/or Industrial AI" for the supply chain twin, which is really just dodging the question. Production scheduling AI is also hard to place: it dispatches machines and materials, and the consequences of its decisions land on the shop floor, yet it doesn't itself touch the laws of physics. Then there's the maintenance Q&A bot — it reads equipment manuals and serves maintenance technicians, so by my criterion it should count as industrial AI, but technically it's almost indistinguishable from the bot that summarizes HR policies.
 
-我现在的处理是看决策后果落在哪，落在物理系统上就按工业 AI 的证据标准来要求。这个办法不漂亮，但比按技术架构分要好用。到底该不该为这些中间地带再加一层，还是接受分类本来就有模糊地带，我还没想好。各位在自己的组织里是怎么划的？
+My current approach is to look at where the consequences of the decision land: if they land on a physical system, hold it to industrial AI's standard of evidence. It's not elegant, but it works better than classifying by technical architecture. Whether these middle grounds deserve an extra layer in the classification, or whether I should just accept that classification is inherently fuzzy at the edges, I haven't decided yet. How do you draw the line in your own organization?
 
-## 来源与背景
+## Sources and Background
 
-本文用的分类是实用性质的，没有对应的正式标准分类体系。消费级人工智能、企业级人工智能、业务人工智能与工业人工智能的区分，是一个用来把业务工作流与工程化物理系统决策分开的工作框架。
+The classification used in this article is pragmatic in nature; there is no corresponding formal standard taxonomy. The distinction between consumer AI, enterprise AI, business AI, and industrial AI is a working framework for separating business workflows from decisions on engineered physical systems.
 
-关于工业人工智能、数字孪生、可信人工智能以及融入物理规律的建模，有用的参考文献包括：
+Useful references on industrial AI, digital twins, trustworthy AI, and physics-informed modeling include:
 
-<a id="ref-1"></a>【1】 National Institute of Standards and Technology. *Industrial Artificial Intelligence Management and Metrology (IAIMM).* https://www.nist.gov/programs-projects/industrial-artificial-intelligence-management-and-metrology-iaimm
+<a id="ref-1"></a>[1] National Institute of Standards and Technology. *Industrial Artificial Intelligence Management and Metrology (IAIMM).* https://www.nist.gov/programs-projects/industrial-artificial-intelligence-management-and-metrology-iaimm
 
-<a id="ref-2"></a>【2】 ISO. *ISO 23247-1:2021, Automation systems and integration - Digital twin framework for manufacturing - Part 1: Overview and general principles.* https://www.iso.org/standard/75066.html
+<a id="ref-2"></a>[2] ISO. *ISO 23247-1:2021, Automation systems and integration - Digital twin framework for manufacturing - Part 1: Overview and general principles.* https://www.iso.org/standard/75066.html
 
-<a id="ref-3"></a>【3】 National Institute of Standards and Technology. *Digital Twins for Advanced Manufacturing.* https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing
+<a id="ref-3"></a>[3] National Institute of Standards and Technology. *Digital Twins for Advanced Manufacturing.* https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing
 
-<a id="ref-4"></a>【4】 National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0).* https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10
+<a id="ref-4"></a>[4] National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0).* https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10
 
-<a id="ref-5"></a>【5】 Lee, J., Davari, H., Singh, J., and Pandhare, V. (2018). *Industrial Artificial Intelligence for Industry 4.0-based Manufacturing Systems.* Manufacturing Letters, 18, 20-23. https://doi.org/10.1016/j.mfglet.2018.09.002
+<a id="ref-5"></a>[5] Lee, J., Davari, H., Singh, J., and Pandhare, V. (2018). *Industrial Artificial Intelligence for Industry 4.0-based Manufacturing Systems.* Manufacturing Letters, 18, 20-23. https://doi.org/10.1016/j.mfglet.2018.09.002
 
-<a id="ref-6"></a>【6】 Raissi, M., Perdikaris, P., and Karniadakis, G. E. (2019). *Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations.* Journal of Computational Physics, 378, 686-707. https://doi.org/10.1016/j.jcp.2018.10.045
+<a id="ref-6"></a>[6] Raissi, M., Perdikaris, P., and Karniadakis, G. E. (2019). *Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations.* Journal of Computational Physics, 378, 686-707. https://doi.org/10.1016/j.jcp.2018.10.045
 
 ---
 
-**系列导航：** 本篇（定义） → [下一篇：工业 AI 为什么难以规模化](/posts/08-industrial-ai-scaling-gap.html)
+**Series navigation:** This post (definitions) → [Next: Why Industrial AI Is Hard to Scale](/posts/08-industrial-ai-scaling-gap.html)

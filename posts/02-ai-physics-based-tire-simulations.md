@@ -1,348 +1,351 @@
 ---
 layout: default
-title: "不存在唯一的“轮胎模型”：从硫化设计意图到服役现实的数字轮胎架构"
-description: "讨论“设计态轮胎模型（as-designed tire model）”与“制造态轮胎模型（as-built tire model）”时，人们很容易把它理解为两种相互竞争的建模理念。这个框架过于简单。"
+title: "There Is No Single \"Tire Model\": A Digital Tire Architecture from Cured Design Intent to In-Service Reality"
+description: "Which is better, the \"as-designed tire model\" or the \"as-built tire model\"? I have been asked this question quite a few times, and I have sat through several discussions that circled around it. Every time I listened c..."
 content_type: essay
+lang: en
+translation_key: "essay-02-ai-physics-based-tire-simulations"
+translation_url: "/zh/posts/02-ai-physics-based-tire-simulations.html"
 published: 2026-09-26
-updated: 2026-10-06
+updated: 2026-11-03
 permalink: /posts/02-ai-physics-based-tire-simulations.html
 nav: essays
 page_class: article-page
 ---
 
-# 不存在唯一的“轮胎模型”：从硫化设计意图到服役现实的数字轮胎架构
+# There Is No Single "Tire Model": A Digital Tire Architecture from Cured Design Intent to In-Service Reality
 
-_最后更新：2026-10-01_
+_Last updated: 2026-10-01_
 
-## 写在前面
+## Preface
 
-“设计态模型（as-designed tire model）”和“制造态模型（as-built tire model）”哪个更好，这个问题我被问过不少次，也坐在旁边听过几场围着它打转的讨论。每次听下去都会发现，争论的两边其实在说不同的东西。有人说的“设计态”是还没定工厂的硫化设计，有人说的是已经转成某个工厂规格的设计；有人说的“制造态”是切了断面量出来的几何，有人说的是生产仿真算出来的预测。大家都叫它“轮胎模型”，于是争了半天谁也没说服谁。【待补：一次具体的会议或项目例子，说明当时各方分别指的是哪种状态】
+Which is better, the "as-designed tire model" or the "as-built tire model"? I have been asked this question quite a few times, and I have sat through several discussions that circled around it. Every time I listened closely, I found that the two sides of the argument were actually talking about different things. For some people, "as-designed" meant the cured design before a plant had been selected; for others, it meant the design after conversion to a specific plant's specification. Some people's "as-built" was the geometry measured from a cut cross-section; others meant the prediction computed by a production simulation. Everyone called it a "tire model," so the argument went on and on without anyone convincing anyone else. 【To be added: a concrete meeting or project example showing which state each party meant at the time】
 
-我后来想明白的一点是，把这两个词当成两种相互竞争的建模理念，本身就是错的。一条轮胎从头到尾会经历好几个物理状态和数字状态。没选定工厂之前的硫化设计，和转换到某个工厂之后的硫化设计，已经是两个对象；它们又都和工厂真正做出来的那条胎不一样。拿这条胎去做计算机断层扫描（computed tomography，CT），重建出来的是对它的一次数字化观测；拿它的设计和工艺去跑生产仿真，得到的是对制造后状态的一个物理预测。降阶模型又是另一类东西，它从一个或几个父状态派生出来，只为某个用途服务。
+What I eventually figured out is that treating these two terms as two competing modeling philosophies is itself the mistake. A tire passes through several physical states and digital states from beginning to end. The cured design before a plant has been selected and the cured design after conversion to a specific plant are already two different objects, and both of them differ from the tire the plant actually makes. Take that tire and run a computed tomography (CT) scan, and the reconstruction is one digital observation of it; take its design and process and run a production simulation, and you get one physics-based prediction of the post-manufacturing state. Reduced-order models are yet another kind of thing: they are derived from one or several parent states and serve only a specific purpose.
 
-把这些对象统称为“轮胎模型”，来源关系就被盖住了，各种“闭环”看起来也像是一回事。力和力矩模型把操纵性能试验拟合得很好，内部结构却未必对；有限元（finite element，FE）输出可以修到和试验一致，底层的结构状态仍然可能是错的；实测断面能精确复现某条样胎，原始设计参数那种清晰的因果意义却可能没了。这三种情况我都不陌生。
+Calling all of these objects "tire models" buries the provenance relationships, and every kind of "closed loop" starts to look like the same thing. A force-and-moment model can fit handling tests very well while the internal structure is wrong; finite element (FE) outputs can be corrected to match tests while the underlying structural state is still wrong; a measured cross-section can precisely reproduce a specific sample tire while the clear causal meaning of the original design parameters is gone. I am familiar with all three situations.
 
-所以这篇笔记给不出一个答案，只想给一套术语。我现在的看法是：数字轮胎（Digital Tire）应当是一个可追溯的轮胎身份加上它的多个明确状态，而不是一个来历不明的“最佳模型”。
+So this note does not offer an answer; it only offers a vocabulary. My current view is this: a Digital Tire should be a traceable tire identity plus its multiple explicit states, not a "best model" of unknown origin.
 
-先交代一个词的用法。文中说的**数字孪生（Digital Twin）**，指的是和实测状态连在一起、并且真正进入更新或决策闭环的数字表示。一个单独存在的仿真，叫数字模型或者数字影子（Digital Shadow）更准确。
+Let me first clarify one term. In this essay, a **Digital Twin** means a digital representation that is connected to measured states and genuinely enters an update or decision loop. A simulation that exists on its own is more accurately called a digital model or a Digital Shadow.
 
-每个模型都应该说清自己在三条互不相关的轴上的位置。设计 → 制造这条轴上，它表示哪一种设计状态或物理状态；保真度与抽象程度这条轴上，它是高保真 FE、降阶模型还是实时模型；生命周期这条轴上，它表示的是新胎、磨损胎、老化胎、热态轮胎还是损伤轮胎。
+Every model should state its position on three mutually independent axes. On the design → manufacturing axis, which design state or physical state does it represent? On the fidelity-and-abstraction axis, is it high-fidelity FE, a reduced-order model, or a real-time model? On the lifecycle axis, does it represent a new tire, a worn tire, an aged tire, a hot tire, or a damaged tire?
 
-这套术语能帮我们把一个有百年历史的工程问题重新看清楚，也能用来检查当下行业里各种“数字轮胎”的说法到底在说什么。AI 在其中有一个角色，但比宣传里的小得多，也具体得多。
+This vocabulary helps us see a century-old engineering problem clearly again, and it also lets us examine what the industry's various "digital tire" claims are actually saying. AI has a role in this, but it is much smaller — and much more specific — than the marketing suggests.
 
-## 目录
+## Table of Contents
 
-- [术语为什么重要](#术语为什么重要)
-- [一套状态明确的术语](#一套状态明确的术语)
-- [状态之间的转换，和状态一样重要](#状态之间的转换和状态一样重要)
-- [三个不该混在一起的闭环](#三个不该混在一起的闭环)
-- [这是个老问题，早于数字孪生这个词](#这是个老问题早于数字孪生这个词)
-- [现有方法落在框架的什么位置](#现有方法落在框架的什么位置)
-- [为什么要一套和供应商无关的状态架构，怎么建](#为什么要一套和供应商无关的状态架构怎么建)
-- [写在后面](#写在后面)
-- [参考文献](#参考文献)
-
----
-
-## 术语为什么重要
-
-假设一个模型把某项实测轮胎响应预测得很准。我们到底验证了什么？
-
-可能只是输出被标定过了，内部结构照旧不对。也可能模型表示的是理论硫化设计，而生成生胎规格用的是工厂特定设计，两者没对上。几何可能来自实测样胎，材料却还是设计数据库里的那套。一组降阶参数里，FE 数据和物理试验数据可能已经混在一起，没人记下每个参数来自哪个父状态。或者模型只更新了磨损轮廓，温度历史、老化、损伤和材料演化一个都没动。
-
-这些都不是文档管理的小事。一个模型能不能跨规格、跨结构、跨工厂、跨批次、跨工况、跨性能响应拿去用，就取决于这些。
-
-真正要回答的是三个问题：当前的工程决策需要哪一种状态？它是怎么生成的？有哪些证据把它和其他状态连起来？
+- [Why terminology matters](#why-terminology-matters)
+- [A state-explicit vocabulary](#a-state-explicit-vocabulary)
+- [Transitions between states matter as much as the states](#transitions-between-states-matter-as-much-as-the-states)
+- [Three closed loops that should not be conflated](#three-closed-loops-that-should-not-be-conflated)
+- [This is an old problem, older than the term digital twin](#this-is-an-old-problem-older-than-the-term-digital-twin)
+- [Where existing approaches fall in the framework](#where-existing-approaches-fall-in-the-framework)
+- [Why a vendor-neutral state architecture, and how to build one](#why-a-vendor-neutral-state-architecture-and-how-to-build-one)
+- [Closing thoughts](#closing-thoughts)
+- [References](#references)
 
 ---
 
-## 一套状态明确的术语
+## Why terminology matters
 
-### 理论硫化设计模型（Theoretical Cured Design Model）
+Suppose a model predicts some measured tire response very accurately. What exactly have we validated?
 
-**理论硫化设计模型**表示的是还没有选定制造工厂时的硫化态设计意图。它在硫化空间里定义目标几何、结构和材料。“硫化空间”指的是入模并完成硫化后的目标状态，不是未硫化胎胚的尺寸。
+Perhaps only the output was calibrated, while the internal structure remains wrong. Perhaps the model represents the theoretical cured design, while the green-tire specification was generated from a plant-specific design, and the two never matched. The geometry may come from a measured sample tire while the materials are still the set from the design database. In a set of reduced-order parameters, FE data and physical test data may already be mixed together, with no one recording which parent state each parameter came from. Or the model may have updated only the worn profile, leaving temperature history, aging, damage, and material evolution all untouched.
 
-它代表硫化空间中的设计意图，不代表对任何一条已制造轮胎的测量结果。
+None of these are minor documentation issues. Whether a model can be used across specifications, constructions, plants, batches, operating conditions, and performance responses depends on exactly these things.
 
-早期设计探索和优化用这个状态最顺手，因为几何和部件定义跟工程师手里的设计变量还保持着明确的语义联系。这种因果清晰很值钱。但它不能当作工厂一定会做出同样东西的证据，这一点很多人嘴上同意，用的时候就忘了。
+The real questions to answer are three: Which state does the current engineering decision need? How was it generated? What evidence connects it to the other states?
 
-### 工厂特定硫化设计模型（Plant-Specific Cured Design Model）
+---
 
-**工厂特定硫化设计模型**从理论硫化设计模型转换过来，针对选定的工厂做了适配。转换时要考虑的东西包括成型设备、成型鼓、可用的部件目录、材料与处理方式、工艺限制，还有工厂规则和工程最佳实践。
+## A state-explicit vocabulary
 
-它用来支持生胎（未硫化轮胎）的规格定义，表示一个预期能在所选工厂做出来的设计。
+### Theoretical Cured Design Model
 
-它代表的是针对特定工厂、具备制造可行性的硫化态设计表示。它仍然不是物理轮胎，也证明不了最终做出来的几何和材料状态一定跟模型一样。
+The **Theoretical Cured Design Model** represents the cured design intent before a manufacturing plant has been selected. It defines the target geometry, construction, and materials in cured space. "Cured space" means the target state after the tire enters the mold and curing is complete — not the dimensions of the uncured green tire.
 
-这个区别看起来细，但很要紧。工厂特定化拉近了设计和制造的距离，设计意图却不会因此自动变成测量事实。
+It represents design intent in cured space; it does not represent a measurement of any manufactured tire.
 
-### 实际制造硫化轮胎（Actual As-Built Cured Tire）
+Early design exploration and optimization are most convenient in this state, because the geometry and component definitions still maintain a clear semantic link to the design variables the engineer holds. That causal clarity is valuable. But it cannot be taken as evidence that the plant will actually produce the same thing — a point many people agree with in principle and forget in practice.
 
-**实际制造硫化轮胎**是工厂真正生产出来的那个物理对象。它身上有真实形成的几何、部件位置、硫化状态、材料状态、残余应力与变形历史，以及工艺波动。
+### Plant-Specific Cured Design Model
 
-它代表某一条具体轮胎、在某个批次、某个工厂、某条工艺路线和某个时间点上的物理现实。它不是数字模型。
+The **Plant-Specific Cured Design Model** is converted from the Theoretical Cured Design Model and adapted for the selected plant. Things to consider in the conversion include building equipment, building drums, the available component catalog, materials and treatments, process constraints, plus plant rules and engineering best practices.
 
-为什么要把一个物理对象放进模型分类里？因为所有数字表示最终都在试图描述它。但也别把一条轮胎捧成普适的“绝对真值”。单条轮胎只是一个带有制造波动的生产过程的一次实现，换一条就不一样。
+It is used to support specification of the green tire (the uncured tire) and represents a design expected to be manufacturable at the selected plant.
 
-### 实测制造态硫化模型（Measured As-Built Cured Model）
+It represents a plant-specific, manufacturable cured-state design representation. It is still not a physical tire, and it cannot prove that the final geometry and material state will match the model.
 
-**实测制造态硫化模型**通过尺寸检测、断面切割、光学扫描、X 射线或 CT 等手段，从实际轮胎重建出来。
+The distinction looks subtle, but it matters a great deal. Plant-specific conversion narrows the gap between design and manufacturing, but design intent does not thereby automatically become measured fact.
 
-它代表的是在测量、配准、分割和重建误差范围内，对被测样胎的一次数字化观测。它不会自动保留原始设计参数那种清晰的因果意义。
+### Actual As-Built Cured Tire
 
-断面切割能看到真实厚度和增强层位置，但切开的同时也可能改变了无载荷参考构型。CT 能保留总成状态，可后面还要做图像分割、材料识别，再和设计实体配准。所以每个实测模型都得记下压力、载荷、温度、夹具、切割方法和其他参考条件，少一项，后面的人就没法判断这个几何在说什么。
+The **Actual As-Built Cured Tire** is the physical object the plant actually produced. It carries the geometry as actually formed, component positions, cure state, material state, residual stress and deformation history, and process variation.
 
-设计意义丢掉并不是必然的。把实测特征重新配准到设计部件的身份上，模型就能同时留住物理证据和工程语义。这一步很少有人认真做，我觉得是整条链里最被低估的工作。
+It represents the physical reality of one specific tire, in a specific batch, at a specific plant, through a specific process route, at a specific point in time. It is not a digital model.
 
-### 生产仿真轮胎模型（Production-Simulated Tire Model）
+Why put a physical object into a model taxonomy? Because every digital representation is ultimately trying to describe it. But do not elevate a single tire to universal "absolute ground truth" either. A single tire is just one realization of a production process with manufacturing variation; take another one and it will be different.
 
-**生产仿真轮胎模型**通过模拟制造过程中的部分或全部步骤，预测制造后的状态。这些步骤包括生胎部件装配、成型与定型、入模与硫化胶囊接触、传热与硫化、热收缩与化学收缩、帘线或纺织增强材料响应，以及冷却与硫化后充气。
+### Measured As-Built Cured Model
 
-它代表对制造后状态的物理预测。它不会自动等于实际制造出来的轮胎，仍然是一个需要验证的预测。
+The **Measured As-Built Cured Model** is reconstructed from an actual tire through means such as dimensional inspection, cross-section cutting, optical scanning, X-ray, or CT.
 
-一个可信的生产仿真，预测的不该只是最终外轮廓。制造历史还会改变增强层位置、硫化状态、材料属性、残余应力和预应力。两条外轮廓长得很像的轮胎，内部状态完全可以不同。
+It represents one digital observation of the measured sample tire, within the errors of measurement, registration, segmentation, and reconstruction. It does not automatically preserve the clear causal meaning of the original design parameters.
 
-### 降阶轮胎模型（Reduced-Order Tire Model，ROM）
+Cross-section cutting reveals real thicknesses and reinforcement positions, but the act of cutting may also change the unloaded reference configuration. CT preserves the assembled state, but it still requires image segmentation and material identification afterward, and then registration to design entities. So every measured model must record pressure, load, temperature, fixturing, cutting method, and other reference conditions — miss one, and the next person cannot tell what the geometry is saying.
 
-**降阶轮胎模型（ROM）**是从 FE、物理试验或两者的组合派生出来的低阶或实时表示。常见的有魔术公式（Magic Formula，MF）模型、CDTire、FTire、响应面、模态降阶模型和学习型代理模型。
+Losing design meaning is not inevitable. Re-register measured features onto the identities of the design components, and the model can retain both the physical evidence and the engineering semantics. This step is rarely done seriously; I consider it the most underrated work in the entire chain.
 
-**它必须声明自己的父状态（parent state）。**
+### Production-Simulated Tire Model
 
-降阶模型自己没有独立的物理状态。它得说清楚：哪个结构状态提供了几何和物理基础，哪些参数来自 FE，哪些来自物理试验，哪些经过了标定或修正，以及它在哪个运行域内有效。
+The **Production-Simulated Tire Model** predicts the post-manufacturing state by simulating some or all of the steps of the manufacturing process. These steps include green-tire component assembly, building and shaping, mold entry and curing-bladder contact, heat transfer and curing, thermal and chemical shrinkage, cord or textile reinforcement response, and cooling plus post-cure inflation.
 
-“FE 派生”“试验派生”和“混合派生”的 ROM 可以暴露一模一样的运行接口，本质上仍是三种不同的模型资产。接口相同最容易让人放松警惕。
+It represents a physics-based prediction of the post-manufacturing state. It does not automatically equal the tire actually built; it remains a prediction that needs validation.
 
-### 服役态轮胎模型（In-Service Tire State Model）
+A credible production simulation should predict more than just the final outer profile. Manufacturing history also changes reinforcement positions, cure state, material properties, residual stress, and pre-stress. Two tires whose outer profiles look very similar can have completely different internal states.
 
-**服役态轮胎模型**表示轮胎在服役过程中某一时刻的状态。看用途，它可能包含磨损几何、温度状态与温度历史、老化、压力与载荷历史、材料演化、损伤，以及道路、天气和任务暴露。
+### Reduced-Order Tire Model (ROM)
 
-只把磨损轮廓更新一下，算不上建立了服役态模型。剩余花纹深度对了，热状态、老化状态或损伤状态错了，预测照样会错。
+A **Reduced-Order Tire Model (ROM)** is a lower-order or real-time representation derived from FE, physical testing, or a combination of the two. Common examples are Magic Formula (MF) models, CDTire, FTire, response surfaces, modal reduced-order models, and learned surrogate models.
 
-服役态模型还得说明它是从哪个结构状态演化来的。在理论设计上施加磨损，和在实测制造态上施加磨损，是两回事。
+**It must declare its parent state.**
 
-### 三条互相独立的轴
+A reduced-order model has no independent physical state of its own. It has to state clearly: which structural state provided the geometric and physical basis, which parameters came from FE, which came from physical testing, which were calibrated or corrected, and within which operating domain it is valid.
 
-把上面这些模型类型放到三条轴上，关系就清楚了。
+"FE-derived," "test-derived," and "hybrid-derived" ROMs can expose identical operating interfaces while remaining three fundamentally different model assets. Identical interfaces are exactly what lulls people into dropping their guard.
 
-| 轴 | 回答的问题 | 典型位置 |
+### In-Service Tire State Model
+
+The **In-Service Tire State Model** represents the state of a tire at some moment during service. Depending on purpose, it may include worn geometry, temperature state and temperature history, aging, pressure and load history, material evolution, damage, and exposure to road, weather, and mission.
+
+Merely updating the worn profile does not amount to establishing an in-service state model. If the remaining tread depth is right but the thermal state, aging state, or damage state is wrong, the predictions will still be wrong.
+
+The in-service model also has to state which structural state it evolved from. Applying wear on a theoretical design and applying wear on a measured as-built state are two different things.
+
+### Three mutually independent axes
+
+Place the model types above on three axes and the relationships become clear.
+
+| Axis | Question it answers | Typical positions |
 |---|---|---|
-| **1. 设计 → 制造** | 表示的是哪一种设计状态或物理状态？ | 理论设计；工厂特定设计；生产仿真态；实际制造态；实测制造态 |
-| **2. 保真度／抽象程度** | 该状态以什么计算形式表示？ | 高保真 FE；降阶；实时 |
-| **3. 生命周期** | 该状态对应轮胎寿命中的哪个阶段？ | 新胎；磨损；老化；热态；损伤 |
+| **1. Design → Manufacturing** | Which design state or physical state is represented? | Theoretical design; plant-specific design; production-simulated state; actual as-built; measured as-built |
+| **2. Fidelity / abstraction** | In what computational form is the state represented? | High-fidelity FE; reduced-order; real-time |
+| **3. Lifecycle** | Which stage of the tire's life does the state correspond to? | New; worn; aged; hot; damaged |
 
-轴 1 不是一条简单的直线。从工厂特定设计出发，生产仿真和物理制造是两条并行的路：
+Axis 1 is not a simple straight line. Starting from the plant-specific design, production simulation and physical manufacturing are two parallel paths:
 
 ```text
-理论硫化设计
+Theoretical cured design
       │
-      │ 工厂／设备／部件／工艺规则
+      │ plant / equipment / components / process rules
       ▼
-工厂特定硫化设计
-      ├── 生产仿真 ──> 预测制造态 ───────────────┐
-      │                                          │
-      │                                          ├─ 比较／数据同化
-      │                                          │
-      └── 物理制造 ──> 实际制造轮胎             │
-                              │                  │
-                              │ 测量             │
-                              ▼                  │
-                       实测制造态模型 ────────────┘
+Plant-specific cured design
+      ├── production simulation ──> predicted as-built state ─────┐
+      │                                                           │
+      │                                                           ├─ comparison / data assimilation
+      │                                                           │
+      └── physical manufacturing ──> actual as-built tire        │
+                              │                                   │
+                              │ measurement                       │
+                              ▼                                   │
+                       measured as-built model ───────────────────┘
 ```
 
-轴 2 和轴 1 无关。高保真 FE 模型可以基于理论设计、工厂特定设计、生产仿真状态或实测状态中的任何一个，实时模型同样可以从其中任何一个派生。严格说，“实时”是一项延迟要求，不是物理状态，也不是保真度等级。要做到实时通常得降阶，但实时性、精度和模型形式还是应该分开标。
+Axis 2 is independent of Axis 1. A high-fidelity FE model can be based on any of the theoretical design, the plant-specific design, the production-simulated state, or the measured state, and a real-time model can likewise be derived from any of them. Strictly speaking, "real-time" is a latency requirement, not a physical state and not a fidelity level. Achieving real time usually requires order reduction, but real-time capability, accuracy, and model form should still be labeled separately.
 
-轴 3 也独立。新胎的实测模型和磨损胎的实测模型可以有同一条测量谱系，却处在不同的生命周期状态。磨损、老化、热状态和损伤还可能同时演化，所以生命周期这条轴更像一组状态坐标，谈不上什么强制的单向序列。
+Axis 3 is independent too. A measured model of a new tire and a measured model of a worn tire can share the same measurement lineage while sitting in different lifecycle states. Wear, aging, thermal state, and damage can also evolve simultaneously, so the lifecycle axis is more like a set of state coordinates than any enforced one-way sequence.
 
-一个像样的模型声明可以写成这样：
+A decent model declaration could read like this:
 
 ```text
-父状态：          实测制造态硫化状态
-抽象形式：        试验／FE 混合降阶模型
-生命周期：        新胎，热稳定状态
-工厂／批次／轮胎：工厂 A／批次 42／轮胎 07
-参考状态：        无载荷，23 °C，规定的充气历史
-有效域：          规定的载荷、压力、速度、滑移和温度范围
+Parent state:          measured as-built cured state
+Abstraction form:      test / FE hybrid reduced-order model
+Lifecycle:             new tire, thermally stabilized state
+Plant / batch / tire:  Plant A / Batch 42 / Tire 07
+Reference state:       unloaded, 23 °C, specified inflation history
+Valid domain:          specified load, pressure, speed, slip, and temperature ranges
 ```
 
-这几行比“数字轮胎”四个字有用得多。
+These few lines are far more useful than the two words "digital tire."
 
 ---
 
-## 状态之间的转换，和状态一样重要
+## Transitions between states matter as much as the states
 
-连接各个状态的那些箭头，本身也是工程产品。每一种转换都有自己的假设、标定数据、有效范围和不确定性。
+The arrows connecting the states are engineering products in their own right. Each transformation has its own assumptions, calibration data, range of validity, and uncertainty.
 
-### 设计转换
+### Design conversion
 
-从理论设计到工厂特定设计，这一步编码的是制造可行性。它可能调整部件、处理方式、成型鼓设置、生胎尺寸或规格，同时尽量让目标硫化设计不变。
+From the theoretical design to the plant-specific design, this step encodes manufacturability. It may adjust components, treatments, building-drum settings, green-tire dimensions, or specifications, while trying to keep the target cured design unchanged.
 
-这是工程翻译。它没有引入任何测量。
+This is engineering translation. It introduces no measurement.
 
-### 生产预测
+### Production prediction
 
-从工厂特定设计到生产仿真状态，是一个正向物理问题。要有未硫化和已硫化材料的行为、接触、热历史、硫化动力学、增强材料响应、工艺边界条件，还要有能稳住大变形的数值方法。
+From the plant-specific design to the production-simulated state is a forward physics problem. It requires uncured and cured material behavior, contact, thermal history, cure kinetics, reinforcement response, process boundary conditions, and numerical methods that can stabilize large deformations.
 
-这种转换的好处是因果意义留得住：预测偏了，还能追回到设计输入和工艺输入上。
+The virtue of this transformation is that causal meaning is preserved: if the prediction is off, the error can still be traced back to design inputs and process inputs.
 
-### 物理制造
+### Physical manufacturing
 
-从工厂特定设计到实际轮胎，这一步由工厂完成。制造中的波动，设计规则和生产仿真未必都表示了。
+From the plant-specific design to the actual tire, this step is carried out by the plant. Manufacturing variation is not necessarily represented in either the design rules or the production simulation.
 
-所以实际轮胎并不等于“工厂特定设计加一点随机噪声”。系统性的工艺效应和模型里缺失的物理机制，会造成有结构的差异。
+So the actual tire is not simply "the plant-specific design plus a bit of random noise." Systematic process effects and physics missing from the model produce structured differences.
 
-### 测量与重建
+### Measurement and reconstruction
 
-从实际轮胎到实测模型，是一个观测问题。不确定性来自分辨率、图像分割、配准、断面选择、夹具影响、破坏性切割引起的应力释放，还有样本波动。
+From the actual tire to the measured model is an observation problem. Uncertainty comes from resolution, image segmentation, registration, cross-section selection, fixturing effects, stress release caused by destructive cutting, and sample-to-sample variation.
 
-给重建结果贴上“制造态”的标签，这些不确定性一个也不会少。
+Labeling the reconstruction "as-built" removes none of these uncertainties.
 
-### 数据同化
+### Data assimilation
 
-拿生产仿真状态和实测状态比对，可以估计那些不确定的工艺、几何或材料参数。得到的结果要明确标成**同化状态（assimilated state）**，并且保留两个父状态和更新方法。
+Comparing the production-simulated state against the measured state allows estimation of uncertain process, geometric, or material parameters. The result should be explicitly labeled an **assimilated state**, preserving both parent states and the update method.
 
-数据同化不能覆盖原始预测，也不能覆盖原始测量。覆盖了，组织就再也分不清“预测质量”和“修正质量”哪个在起作用。
+Data assimilation must not overwrite the original prediction, nor the original measurement. Once it does, the organization can never again tell whether "prediction quality" or "correction quality" is doing the work.
 
-### 模型派生
+### Model derivation
 
-FE、ROM、MF、CDTire、FTire 和学习型代理模型，都是为特定工程问题派生出来的表示。它们的父结构状态和标定证据必须一直可见。
+FE, ROM, MF, CDTire, FTire, and learned surrogate models are all representations derived for specific engineering problems. Their parent structural state and calibration evidence must remain visible at all times.
 
-同一个结构状态可以合理地产生多个不同保真度的性能模型。反过来，两个数学形式完全相同的模型，物理来源也可能完全不同。
-
----
-
-## 三个不该混在一起的闭环
-
-很多混乱，只要把三种闭环分开就自己消失了。
-
-### 闭环 1：性能验证
-
-模型先预测，拿去跟轮胎试验比，然后要么比较，要么修正输出。
-
-它回答的是：*模型能不能预测某个选定的性能响应？*
-
-它不一定更新内部几何、材料状态或制造历史。
-
-### 闭环 2：模型识别
-
-从测量数据出发做参数识别，得到更新后的行为模型或结构模型。
-
-它回答的是：*哪一组参数最能解释手头的测量？*
-
-解不一定唯一。多个不同的内部结构可以产生相似的外部响应，做过参数识别的人都有体会。
-
-### 闭环 3：制造结构校核
-
-设计加工艺，预测出制造态；拿它跟实测制造态证据对照；最后得到校核过的几何、材料状态、预应力和不确定性。
-
-它回答的是：*设计和工艺是不是产生了预期的结构状态？性能模型用的是不是这个状态？*
-
-一个项目可以在闭环 1 上做得很成熟，闭环 3 却基本没闭上。“与试验相关良好”和“完成了制造态结构校核”，我见过被当成同一句话用的，这是不对的。
+The same structural state can legitimately produce multiple performance models of different fidelities. Conversely, two models with completely identical mathematical forms can have completely different physical origins.
 
 ---
 
-## 这是个老问题，早于数字孪生这个词
+## Three closed loops that should not be conflated
 
-轮胎制造从围着环形芯模构造，转到在圆柱形成型鼓上装配、再膨胀成环形轮胎，设计和制造之间的差异从那时起就摆在明面上了。一张平的帘线结构要变成曲面轮胎，既不能随便折叠，也不能随意改变帘线长度。
+A great deal of confusion disappears by itself once three kinds of closed loop are separated.
 
-[Leibee 和 Schaffers 1969 年关于轮胎膨胀规则的论文](https://doi.org/10.5254/1.3539280)记录了这段制造历史，也记录了怎样用帘线网络几何去算成型鼓设置和硫化后的帘线角度。Gough 在 1971 年 *Mechanics of Pneumatic Tires* 里的那一章，把帘线路径、帘线长度、轮胎结构和膨胀图方法放进了同一套经典论述。
+### Loop 1: Performance validation
 
-经典模型值钱，恰恰因为它们是理想化的。[Day 和 Gehman（1963）](https://doi.org/10.5254/1.3539531)对理想薄壁、柔性、充气且不受外部挠曲的轮胎建立了平衡形状理论。[Frank 和 Hofferberth（1967）](https://doi.org/10.5254/1.3539045)直说，对复杂结构，当时的轮胎力学方法还不完备。[Nicholson（1976）](https://doi.org/10.2346/1.2167227)则证明了经典不可伸长网模型的一项具体限制：轮廓一旦不是凸形，方程就离开了实数解空间。
+The model predicts first, the prediction is compared with tire tests, and then the outputs are either compared or corrected.
 
-这个结果要读得严格一点，也克制一点。它没有否定设计态建模，它说的是某一种设计理想化表达不了所有相关的制造轮廓。
+It answers: *Can the model predict a selected performance response?*
 
-连接设计和制造的计算方法，也比“数字孪生”这个词早得多。[Ridha（1974）](https://doi.org/10.2346/1.2167186)把复合材料理论、有限元和实测的硫化／收缩输入放在一起，把模具形状和轮胎最终形状联系起来。[Warholic 和 Pelle（1988）](https://doi.org/10.2346/1.2148802)给硫化胶囊的定型和接触建了模。[Koishi 和 Govindjee（2001）](https://doi.org/10.2346/1.2135236)把“找一个在规定载荷下能变成目标几何的未变形构型”写成了逆问题。[Kennedy（2001）](https://doi.org/10.2346/1.2135239)指出，硫化后充气造成的几何变化应该进入轮胎性能 FE 分析。
+It does not necessarily update internal geometry, material state, or manufacturing history.
 
-后来的研究把完整的物理过程说得更清楚。[Berger 和 Kaliske 的硫化模型](https://link.springer.com/article/10.1007/s00466-020-01862-w)处理未硫化橡胶响应、硫化状态演化、材料相变和收缩；他们的[生产仿真方法](https://www.sciencedirect.com/science/article/pii/S0168874X22000208)处理大变形和网格控制；之后的[滚动研究](https://www.taylorfrancis.com/chapters/edit/10.1201/9781003516880-29/influence-production-process-tire-rolling-characteristics-berger-meyer-uzeda-kaliske)把制造历史一路传到性能分析里。读完这几篇，我接受的结论是：生产历史不能简化成一个外轮廓变换。
+### Loop 2: Model identification
 
-还有一场相关但不同的老争论：设计者应该追求自然平衡轮廓，还是有意做非平衡轮廓。那是两种设计意图之间的争论，跟设计意图与制造证据之间的差异无关。[Bauer（2013）](https://doi.org/10.2346/tire.13.410203)的价值在于把平衡轮廓理论和模具设计、FE 分析、物理轮胎试验连到了一起；即便如此，这两个问题在概念上还是要分开。
+Starting from measurement data, parameter identification yields an updated behavioral model or structural model.
 
----
+It answers: *Which set of parameters best explains the measurements at hand?*
 
-## 现有方法落在框架的什么位置
+The solution is not necessarily unique. Multiple different internal structures can produce similar external responses — anyone who has done parameter identification knows this firsthand.
 
-“数字轮胎”这个词已经被用在好几种技术上并不相同的方法上。放到三条轴上看，各自在做什么就清楚了。
+### Loop 3: Manufacturing structural verification
 
-### 虚拟优先设计与整车评价
+Design plus process predicts the as-built state; that is checked against measured as-built evidence; and the result is verified geometry, material state, pre-stress, and uncertainty.
 
-[普利司通的 Virtual Tyre Development](https://www.bridgestone.co.uk/stories/mobility/how-bridgestones-virtual-tyre-modelling-is-revolutionising-tyre-development)、[大陆集团的驾驶模拟器流程](https://www.continental.com/en/press/press-releases/20231130-driving-simulator/)、[锦湖的数字孪生开发系统](https://www.kumhotire.com/fileViewer/pdf/1725004522585_2865688758577137474/attr/company/2024_Kumho_Tire_Sustainability_Report.pdf)，以及[佳通的仿真与试验流程](https://www.giti.com/news/advanztech-driving-experience)，走的都是虚拟优先开发。设计参数在物理样胎做出来之前，或者和样胎开发并行，通过 FE、数据驱动预测、力和力矩模型或驾驶员在环仿真来评价。
+It answers: *Did the design and process produce the expected structural state? Is that the state the performance models are using?*
 
-这些方法落在轴 1 的设计侧，在轴 2 上从高保真分析一直覆盖到实时整车模型。物理试验可以验证选定的模型输出，但性能验证本身不会把父结构状态变成实测制造态模型。
-
-### 正向生产仿真路径
-
-[韩泰—德累斯顿工业大学的轮胎制造仿真工作](https://tu-dresden.de/bu/bauingenieurwesen/sdt/das-institut/beschaeftigte/wissenschaftliche-mitarbeiter/berger?b_start_98c8b%3Aint=10)描述了一条 FE 流程：从成型鼓上的部件布局开始，依次过成型、定型、入模、硫化、冷却和硫化后过程。[Berger 和 Kaliske](https://link.springer.com/article/10.1007/s00466-020-01862-w)的相关工作为未硫化到已硫化的材料演化、收缩、增强材料历史以及模内大变形提供了本构和数值方法。
-
-这条路从工厂特定设计加工艺输入出发，先算出生产仿真轮胎模型，再把它送进接地印痕和滚动性能的 FE。它是轴 1 上的正向物理桥梁：在量到物理轮胎之前，先把制造后的结构状态预测出来。
-
-### 测量优先路径
-
-[弗劳恩霍夫 ITWM（Fraunhofer ITWM）的 Tire Section Scanner](https://www.itwm.fraunhofer.de/en/departments/mf/technikum/tire-section-scanner.html)对轮胎断面图像做学习型分割，提取带束层宽度、胎圈几何、各层厚度和增强层位置。TireTool 和 CDTire 流程则把结构测量、行为测量和参数识别结合起来。
-
-这条路从实际制造轮胎出发，先重建出实测制造态硫化模型，再识别出 FE、CDTire 或降阶参数。要把设计因果关系找回来，还得多一步配准，把实测特征连回原始设计和工艺数据模式。
-
-### 工艺孪生与服役态孪生
-
-[米其林的数字孪生概述](https://www.teratec.eu/library/pdf/forum/2024/Presentations/A4_Forum_Teratec_2024_Vivien_Clauzon_Thibault_Dairay_Michelin.pdf)展示了面向制造过程的物理仿真、降阶建模、机器学习和测量更新。其[通用轮胎数字孪生](https://www.michelin.com/en/publications/products-and-services/the-michelin-universal-tire-digital-twin)则用车载信号和模型估计压力、磨损、载荷、抓地力和驾驶条件这些服役态量。
-
-两个都是正当的数字孪生模式，坐标不同。工艺孪生预测或控制制造行为；服役态孪生估计一条正在用的轮胎不断变化的状态。
-
-上面这些例子排不出一条成熟度阶梯，我也不想把它们排成阶梯。它们说明的是，每一个“数字轮胎”主张都应同时回答三个问题：表示的是哪一种状态，用的是什么保真度，轮胎处在生命周期的哪一段。
+A program can be very mature on Loop 1 while Loop 3 is essentially never closed. I have seen "correlates well with tests" and "manufacturing structural verification completed" used as the same sentence, and that is wrong.
 
 ---
 
-## 为什么要一套和供应商无关的状态架构，怎么建
+## This is an old problem, older than the term digital twin
 
-### 为什么：文件能交换，工程含义未必能
+When tire manufacturing moved from building around a toroidal core to assembling on a cylindrical building drum and then expanding into a toroidal tire, the discrepancy between design and manufacturing has been out in the open ever since. A flat cord structure must become a curved tire without arbitrary folding and without arbitrary changes in cord length.
 
-轮胎模型不会待在一个软件里。理论设计通常出自 CAD 或 PLM，工厂转换要经过规格和工艺系统，制造态预测靠 FE 求解器，实际结构的证据来自断面、CT 和质量数据，性能模型还要继续进整车仿真、控制算法或服役监测。每个环节可能用不同供应商的软件，也可能由不同团队、不同工厂甚至不同公司负责。
+[Leibee and Schaffers' 1969 paper on tire expansion rules](https://doi.org/10.5254/1.3539280) documents this manufacturing history, and also how cord-network geometry was used to compute building-drum settings and post-cure cord angles. Gough's 1971 chapter in *Mechanics of Pneumatic Tires* placed cord paths, cord lengths, tire structure, and expansion-diagram methods into one classical treatment.
 
-文件打不开从来不是最大的风险。最大的风险是文件流转一圈之后，工程含义丢了。一个网格可以顺利导进另一套求解器，接收的人却不知道它对应哪个设计版本、哪条工艺路线、什么参考压力和温度，也不知道材料参数是试验来的、反演来的、数据同化来的，还是输出修正来的。几何和参数都传过去了，模型代表的物理状态却已经没法确认。
+The classical models are valuable precisely because they are idealized. [Day and Gehman (1963)](https://doi.org/10.5254/1.3539531) established an equilibrium shape theory for an ideal thin-walled, flexible, inflated tire free of external flexure. [Frank and Hofferberth (1967)](https://doi.org/10.5254/1.3539045) said plainly that for complex constructions, the tire mechanics methods of the time were incomplete. [Nicholson (1976)](https://doi.org/10.2346/1.2167227) then proved a specific limitation of the classical inextensible net model: once the profile is not convex, the equations leave the space of real solutions.
 
-后果很直接。决策没法审计：结果偏了，分不清问题出在设计、工厂转换、生产仿真、测量重建、材料参数还是后续校正。模型没法可靠复用：一个已验证模型拿去用在新规格、新工厂、新批次或新工况上，没人能判断原来的验证还成不成立。换工具会切断知识：如果模型身份、状态和验证证据只存在于某个软件的私有项目结构里，换求解器或换供应商就等于把历史重新解释一遍。还有一条我最担心的，AI 会放大语义错误。人类工程师有时还能凭经验猜出文件名背后的约定，自动化代理和学习系统则会把没声明的假设当成事实，并且以更高的速度跨模型、跨工厂、跨生命周期传播出去。
+That result should be read rigorously, and with restraint. It does not invalidate as-designed modeling; it says that one particular design idealization cannot express all relevant manufactured profiles.
 
-所以状态架构不能当成仿真做完之后再补的“数据治理”。它是模型进入工程决策的前提，得守住设计因果、制造现实、测量证据和性能验证之间的边界，让局部准确的模型能攒成可迁移、可复查的组织能力。
+Computational methods connecting design and manufacturing also predate the term "digital twin" by a long way. [Ridha (1974)](https://doi.org/10.2346/1.2167186) put composite theory, finite elements, and measured cure/shrinkage inputs together to relate the mold shape to the tire's final shape. [Warholic and Pelle (1988)](https://doi.org/10.2346/1.2148802) modeled curing-bladder shaping and contact. [Koishi and Govindjee (2001)](https://doi.org/10.2346/1.2135236) wrote "find an undeformed configuration that deforms into the target geometry under the specified load" as an inverse problem. [Kennedy (2001)](https://doi.org/10.2346/1.2135239) pointed out that the geometry change caused by post-cure inflation should enter FE analysis of tire performance.
 
-“与供应商无关”也不是说要扔掉商业软件、逼所有工具用同一种文件格式，或者建一个包揽全部数据的大平台。它要求的是把两类载体分开。软件原生文件保存几何、网格、材料卡、求解设置和计算结果；一份独立于软件的身份与谱系契约则说明这些文件代表什么、从哪来、经过了什么转换、能支持什么决策。供应商可以拥有计算实现，但不能垄断模型的工程含义。
+Later research stated the complete physics more explicitly. [Berger and Kaliske's curing model](https://link.springer.com/article/10.1007/s00466-020-01862-w) handles uncured rubber response, cure-state evolution, material phase change, and shrinkage; their [production simulation method](https://www.sciencedirect.com/science/article/pii/S0168874X22000208) handles large deformation and mesh control; and the subsequent [rolling study](https://www.taylorfrancis.com/chapters/edit/10.1201/9781003516880-29/influence-production-process-tire-rolling-characteristics-berger-meyer-uzeda-kaliske) carries the manufacturing history all the way into performance analysis. After reading these papers, the conclusion I accept is: production history cannot be reduced to an outer-profile transformation.
 
-### 怎么做：建状态图，别再堆模型文件
+There is also a related but distinct old debate: should designers pursue a natural equilibrium profile, or deliberately make a non-equilibrium profile? That is a debate between two design intents, and it has nothing to do with the discrepancy between design intent and manufacturing evidence. The value of [Bauer (2013)](https://doi.org/10.2346/tire.13.410203) lies in connecting equilibrium-profile theory to mold design, FE analysis, and physical tire tests; even so, the two questions must remain conceptually separate.
 
-第一步跟采购平台没关系。先把**轮胎身份、物理状态和计算表示**分成三类对象。轮胎身份回答“这是哪一个对象”，包括产品族、设计版本、工厂、工艺路线、批次、单胎和生命周期观测。物理状态回答“这个对象处于什么状态”，比如理论硫化设计、工厂特定设计、生产仿真态、实测制造态、同化态或服役态。计算表示回答“用什么方法解决什么问题”，比如 FE、ROM、代理模型或实时模型。
+---
 
-三者不能用同一个文件名、零件号或版本号代替。一个实用的身份层级可以是：
+## Where existing approaches fall in the framework
+
+The term "digital tire" has already been applied to several technically dissimilar approaches. Place them on the three axes and what each one is doing becomes clear.
+
+### Virtual-first design and full-vehicle evaluation
+
+[Bridgestone's Virtual Tyre Development](https://www.bridgestone.co.uk/stories/mobility/how-bridgestones-virtual-tyre-modelling-is-revolutionising-tyre-development), [Continental's driving-simulator process](https://www.continental.com/en/press/press-releases/20231130-driving-simulator/), [Kumho's digital-twin development system](https://www.kumhotire.com/fileViewer/pdf/1725004522585_2865688758577137474/attr/company/2024_Kumho_Tire_Sustainability_Report.pdf), and [Giti's simulation and testing process](https://www.giti.com/news/advanztech-driving-experience) all pursue virtual-first development. Design parameters are evaluated — before physical sample tires are made, or in parallel with sample development — through FE, data-driven prediction, force-and-moment models, or driver-in-the-loop simulation.
+
+These approaches sit on the design side of Axis 1 and span Axis 2 from high-fidelity analysis all the way to real-time full-vehicle models. Physical tests can validate selected model outputs, but performance validation by itself does not turn the parent structural state into a measured as-built model.
+
+### Forward production-simulation path
+
+[The Hankook–TU Dresden tire manufacturing simulation work](https://tu-dresden.de/bu/bauingenieurwesen/sdt/das-institut/beschaeftigte/wissenschaftliche-mitarbeiter/berger?b_start_98c8b%3Aint=10) describes an FE pipeline: starting from component layout on the building drum, then proceeding through building, shaping, mold entry, curing, cooling, and post-cure processes. The related work of [Berger and Kaliske](https://link.springer.com/article/10.1007/s00466-020-01862-w) provides constitutive and numerical methods for uncured-to-cured material evolution, shrinkage, reinforcement history, and large in-mold deformation.
+
+This path starts from the plant-specific design plus process inputs, first computes the production-simulated tire model, and then feeds it into FE of footprint and rolling performance. It is the forward physics bridge on Axis 1: predicting the post-manufacturing structural state before the physical tire is measured.
+
+### Measurement-first path
+
+[Fraunhofer ITWM's Tire Section Scanner](https://www.itwm.fraunhofer.de/en/departments/mf/technikum/tire-section-scanner.html) applies learned segmentation to tire cross-section images, extracting belt widths, bead geometry, layer thicknesses, and reinforcement positions. The TireTool and CDTire pipelines combine structural measurements, behavioral measurements, and parameter identification.
+
+This path starts from the actual as-built tire, first reconstructs the measured as-built cured model, and then identifies FE, CDTire, or reduced-order parameters. Recovering design causality requires one more step: registration that connects the measured features back to the original design and process data schema.
+
+### Process twins and in-service twins
+
+[Michelin's digital twin overview](https://www.teratec.eu/library/pdf/forum/2024/Presentations/A4_Forum_Teratec_2024_Vivien_Clauzon_Thibault_Dairay_Michelin.pdf) shows physics simulation of manufacturing processes, reduced-order modeling, machine learning, and measurement updates. Its [universal tire digital twin](https://www.michelin.com/en/publications/products-and-services/the-michelin-universal-tire-digital-twin) uses on-vehicle signals and models to estimate in-service quantities such as pressure, wear, load, grip, and driving conditions.
+
+Both are legitimate digital-twin patterns, with different coordinates. The process twin predicts or controls manufacturing behavior; the in-service twin estimates the continuously changing state of a tire in use.
+
+The examples above cannot be ranked into a maturity ladder, and I have no intention of ranking them into one. What they show is that every "digital tire" claim should answer three questions at once: which state is represented, what fidelity is used, and where in the lifecycle the tire sits.
+
+---
+
+## Why a vendor-neutral state architecture, and how to build one
+
+### Why: files can be exchanged, but engineering meaning may not survive
+
+Tire models do not stay inside one piece of software. The theoretical design usually comes out of CAD or PLM, the plant conversion passes through specification and process systems, the as-built prediction relies on FE solvers, evidence about the actual structure comes from cross-sections, CT, and quality data, and the performance models then go on into full-vehicle simulation, control algorithms, or in-service monitoring. Each link may use software from a different vendor and may be owned by a different team, a different plant, or even a different company.
+
+A file failing to open has never been the biggest risk. The biggest risk is that after the file makes one full round of handoffs, the engineering meaning is lost. A mesh can be imported smoothly into another solver, while the recipient does not know which design version it corresponds to, which process route, what reference pressure and temperature, or whether the material parameters came from testing, inverse identification, data assimilation, or output correction. The geometry and parameters were all transferred, yet the physical state the model represents can no longer be confirmed.
+
+The consequences are direct. Decisions cannot be audited: when a result is off, no one can tell whether the problem lies in the design, the plant conversion, the production simulation, the measurement reconstruction, the material parameters, or a downstream correction. Models cannot be reused reliably: when a validated model is taken to a new specification, a new plant, a new batch, or a new operating condition, no one can judge whether the original validation still holds. Changing tools severs knowledge: if model identity, state, and validation evidence exist only inside one software's proprietary project structure, switching solvers or vendors means reinterpreting the entire history. And the one that worries me most: AI amplifies semantic errors. Human engineers can sometimes guess the conventions behind a file name from experience; automated agents and learning systems will take undeclared assumptions as fact and propagate them — faster — across models, plants, and lifecycles.
+
+So the state architecture cannot be treated as "data governance" patched on after the simulation is done. It is the precondition for a model to enter engineering decisions. It has to guard the boundaries between design causality, manufacturing reality, measurement evidence, and performance validation, so that locally accurate models can accumulate into transferable, reviewable organizational capability.
+
+"Vendor-neutral" also does not mean discarding commercial software, forcing all tools onto one file format, or building a giant platform that holds all the data. What it demands is separating two kinds of carriers. The software-native files hold the geometry, meshes, material cards, solver settings, and computed results; a software-independent identity-and-lineage contract states what those files represent, where they came from, what transformations they went through, and what decisions they can support. A vendor may own the computational implementation, but it must not monopolize the model's engineering meaning.
+
+### How: build a state graph, stop piling up model files
+
+The first step has nothing to do with procuring a platform. First separate **tire identity, physical state, and computational representation** into three classes of objects. Tire identity answers "which object is this" — product family, design version, plant, process route, batch, individual tire, and lifecycle observations. Physical state answers "what state is this object in" — for example theoretical cured design, plant-specific design, production-simulated state, measured as-built state, assimilated state, or in-service state. Computational representation answers "which method solves which problem" — FE, ROM, surrogate, or real-time model.
+
+The three must not be collapsed into a single file name, part number, or version number. A practical identity hierarchy can be:
 
 ```text
-产品族
-  └─ 设计及版本
-       └─ 工厂特定规格与工艺路线
-            └─ 生产批次
-                 └─ 单条物理轮胎／被测样胎
-                      └─ 生命周期观测
+Product family
+  └─ Design and version
+       └─ Plant-specific specification and process route
+            └─ Production batch
+                 └─ Individual physical tire / measured sample tire
+                      └─ Lifecycle observation
 ```
 
-第二步，把每一次转换登记成独立对象。工厂转换、生产仿真、测量重建、参数识别、数据同化、模型降阶和输出修正，都要保留输入、方法、版本、输出和不确定性。转换不能静默覆盖父状态。它应该生成一个新状态，并且建立明确的父子关系。
+Second step: register every transformation as an independent object. Plant conversion, production simulation, measurement reconstruction, parameter identification, data assimilation, model-order reduction, and output correction must all preserve inputs, method, versions, outputs, and uncertainty. A transformation must not silently overwrite its parent state. It should produce a new state and establish an explicit parent-child relationship.
 
-第三步，把证据和解释分开存。原始 CT、断面图像、试验信号、材料表征和工艺记录是证据；分割结果、识别参数、校正模型和 FE 网格是对证据的解释。解释可以随算法更新，原始证据则必须一直可追溯，不能被新的处理结果顶掉。
+Third step: store evidence and interpretation separately. Raw CT, cross-section images, test signals, material characterization, and process records are evidence; segmentation results, identified parameters, corrected models, and FE meshes are interpretations of that evidence. Interpretations may be updated as algorithms evolve; the raw evidence must remain traceable forever and must never be displaced by new processing results.
 
-第四步，把验证绑到明确的状态和用途上。模型在某个工况下通过了力和力矩验证，不等于内部结构已经校核过；一个在某工厂、某规格上好用的制造代理模型，也不能自动拿到另一条工艺路线上用。每项批准都应注明验证对象、指标、工况、误差范围、适用域和域外处理规则。
+Fourth step: bind validation to explicit states and purposes. A model passing force-and-moment validation under one operating condition does not mean the internal structure has been verified; a manufacturing surrogate model that works at one plant on one specification cannot automatically be taken to another process route. Every approval should state the validated object, the metrics, the operating conditions, the error bounds, the applicable domain, and the out-of-domain handling rules.
 
-这样就形成六项和具体软件无关的逻辑契约：
+This yields six logical contracts independent of any specific software:
 
-| 契约 | 必须回答的问题 | 最低必要内容 |
+| Contract | Question it must answer | Minimum necessary content |
 |---|---|---|
-| **身份契约** | 这是哪一个轮胎对象？ | 产品族、设计版本、工厂、工艺路线、批次、单胎和生命周期记录 |
-| **状态契约** | 它表示哪一种物理状态？ | 状态类型、参考构型，以及设计、保真度和生命周期三个轴上的位置 |
-| **转换契约** | 它是怎样产生的？ | 父状态、输入数据、方法、软件版本、参数、输出和不确定性 |
-| **证据契约** | 哪些观测支持这一状态？ | 原始扫描、试验、材料、工艺和质量数据，以及校准与处理记录 |
-| **模型契约** | 哪种计算表示连接到该状态？ | FE、ROM 或代理模型的版本、接口、父状态和预定用途 |
-| **决策契约** | 它可以支持什么判断？ | 验证门、误差指标、有效域、域外规则和批准状态 |
+| **Identity contract** | Which tire object is this? | Product family, design version, plant, process route, batch, individual tire, and lifecycle records |
+| **State contract** | Which physical state does it represent? | State type, reference configuration, and position on the design, fidelity, and lifecycle axes |
+| **Transformation contract** | How was it produced? | Parent states, input data, method, software versions, parameters, outputs, and uncertainty |
+| **Evidence contract** | Which observations support this state? | Raw scans, tests, material, process, and quality data, plus calibration and processing records |
+| **Model contract** | Which computational representation connects to the state? | FE, ROM, or surrogate version, interface, parent state, and intended use |
+| **Decision contract** | What judgments can it support? | Validation gates, error metrics, valid domain, out-of-domain rules, and approval status |
 
-这些契约不要求数据集中存放。原始文件可以继续留在 PLM、MES、试验数据库、对象存储或供应商平台里；中央注册表只保存持久标识符、版本、校验值和关系。各软件通过适配器读写同一套最小元数据，任何转换都生成新记录，不覆盖已有对象。
+These contracts do not require centralized data storage. Raw files can stay in PLM, MES, test databases, object storage, or vendor platforms; the central registry holds only persistent identifiers, versions, checksums, and relationships. Each piece of software reads and writes the same minimal metadata through adapters, and every transformation creates a new record without overwriting existing objects.
 
-信息流也就从一条不断覆盖旧文件的流水线，变成一张可以检查的状态图：理论硫化设计经工厂转换成为工厂特定硫化设计；从这里分出两支，一支走生产仿真得到生产仿真态，另一支走实际制造再测量得到实测状态；两支汇合做比较或数据同化，得到校核后的结构状态；再往下是结构性能 FE、ROM 或实时模型，最后是带不确定性的已验证性能。
+The information flow then changes from a pipeline that keeps overwriting old files into a state graph that can be inspected: the theoretical cured design becomes the plant-specific cured design through plant conversion; from there two branches split off, one going through production simulation to the production-simulated state, the other going through actual manufacturing and then measurement to the measured state; the two branches merge for comparison or data assimilation, producing the verified structural state; downstream come structural performance FE, ROMs, or real-time models, and finally validated performance with uncertainty.
 
-### 最小模型护照
+### A minimal model passport
 
-每个被交换、计算或发布的模型，都应带一份机器可读的“模型护照”。它一开始不用复杂，但得让接收的人不靠口头解释也能判断模型的身份、来源和边界。比如：
+Every model that is exchanged, computed, or published should carry a machine-readable "model passport." It does not have to be complicated at first, but it must let the recipient judge the model's identity, origin, and boundaries without relying on verbal explanation. For example:
 
 ```yaml
 model_id: tire-model-000184
@@ -364,37 +367,37 @@ known_gaps:
   - aging-state-not-represented
 ```
 
-实际部署时，护照还应记录求解器或代理模型版本、材料参数来源、标定与验证数据的分离方式、不确定性、域外判定标准，以及批准责任人。模型护照不会让不同模型自动等价。它解决的是一个更基础的问题：模型进入下一套工具、交到下一个团队手上时，身份、物理含义和使用边界不会跟着文件格式一起丢。
+In an actual deployment, the passport should also record solver or surrogate versions, the sources of material parameters, how calibration and validation data were kept separate, uncertainty, out-of-domain criteria, and the person responsible for approval. A model passport does not make different models automatically equivalent. What it solves is a more fundamental problem: when a model moves into the next toolchain and into the next team's hands, its identity, physical meaning, and usage boundaries do not get lost along with the file format.
 
-最低可用的架构不要求第一天就把所有状态都高保真地实现。它只要求三条规则从第一天就成立：**不允许匿名模型，不允许静默覆盖状态，不允许脱离适用域批准决策。**有了这个底子，扫描配准、逆向识别、生产仿真代理、降阶和服役状态估计才适合一步步自动化。没有这个底子，AI 提高的只是出结果的速度，工程判断的可信度一点没涨。
-
----
-
-## 写在后面
-
-“不存在唯一的轮胎模型”不是一句修辞。一条轮胎从理论设计、工厂转换、制造、测量到服役，状态一直在变；每一种计算表示又只针对有限的问题、工况和精度要求。想用一个模型覆盖所有状态，差异不会消失，只会被藏起来。
-
-设计态模型和制造态模型因此不是二选一。只留设计态，设计变量清清楚楚，工厂和工艺真正造出来的结构却可能被忽略；只留实测制造态，模型贴近某条物理样胎，能用来做设计迭代的因果语义却可能没了。可信的工程体系得两边都留着，并把工厂转换、生产预测、物理制造、测量重建和数据同化都记成可以检查的转换。
-
-轮胎建模里最让我不安的情形，是一个模型的物理含义已经说不清，输出看起来却还很准。误差大一点倒不要紧，至少大家知道要去查。输出修正可以改善相关性，参数识别可以解释已有数据，降阶模型可以满足实时计算，这些成功没有一个能自动证明内部结构正确、制造状态校核过，或者模型能迁移到新的设计和工厂。
-
-所以评价任何一个数字轮胎模型，我至少会追问四件事：它对应哪一条轮胎、哪个版本、哪一种物理状态？它由哪些父状态、数据和转换过程产生？哪些证据验证了它，哪些部分还只是推断或校正？它能支持什么工程决策，又会在什么条件下失效？
-
-这四个问题答不上来，网格再密、算法再复杂、输出相关性再好，也证明不了模型适合当前这个决策。反过来，身份、状态、谱系、证据和适用域都清楚了，高保真 FE、实测重建、ROM、代理模型和服役态估计就不必抢“唯一正确模型”的位置，各自在明确的职责范围里干活就行。
-
-AI 的位置也得重新摆。我不太信它能替工程组织造出一个解释不清的“最佳模型”，也不觉得那是该追求的东西。它真正能做的是把状态转换、测量配准、参数识别、代理计算和不确定性更新这些事做便宜。没有状态架构，AI 是歧义的放大器；有了状态架构，它才可能变成一台受约束、可审核的工程转换引擎。
-
-一个组织该积累的资产，说到底是一条不会在迭代中丢掉因果和证据的知识链，不是最大的网格、最高的拟合指标或者最多的模型文件。每一次设计、仿真、制造、扫描、试验和服役观测，都应该让这条链更可信。覆盖上一个版本、抹掉模型为什么成立的理由，是在往反方向走。
-
-写到这里，有两件事我没有把握。一是这套术语在真实组织里能推多远。身份、状态、转换、证据、模型、决策六份契约，写在纸上很整齐，落到一个有几十年历史、十几套软件、多个工厂的研发体系里，第一个该从哪里下手，我没有现成答案。【待补：一次实际尝试建立模型谱系或状态登记的经历，哪一步最先卡住】二是模型护照这种东西靠什么活下来。元数据没有人维护就会烂掉，这一点不需要论证；如果填护照的人得不到任何直接好处，它大概也会烂。
-
-在我看来，真正可信的数字轮胎是一条可以被持续追问的证据链：这是谁的轮胎，处于什么状态，由什么过程得到，在哪些条件下被验证，能支持什么决策，什么时候必须停用。答不上这些问题的模型，再复杂也还不能托付工程决策。剩下的问题是，谁来在组织里替这条证据链负责？建模的人，做试验的人，管数据的人，还是一个今天还不存在的角色？这一点我想听听别人怎么看。
+A minimally viable architecture does not require implementing all states at high fidelity on day one. It only requires that three rules hold from day one: **no anonymous models, no silently overwritten states, no decisions approved outside the applicable domain.** With this foundation in place, scan registration, inverse identification, production-simulation surrogates, order reduction, and in-service state estimation become suitable for step-by-step automation. Without it, AI only increases the speed at which results appear; the credibility of engineering judgment does not rise at all.
 
 ---
 
-## 参考文献
+## Closing thoughts
 
-### 历史理论与制造桥梁
+"There is no single tire model" is not a rhetorical flourish. A tire's state keeps changing through theoretical design, plant conversion, manufacturing, measurement, and service; and each computational representation addresses only a limited set of problems, operating conditions, and accuracy requirements. Try to cover all states with one model, and the differences do not disappear — they just get hidden.
+
+The as-designed model and the as-built model are therefore not an either/or choice. Keep only the as-designed side, and the design variables stay crystal clear while the structure the plant and process actually produce may be ignored; keep only the measured as-built side, and the model hugs one physical sample tire while the causal semantics needed for design iteration may be gone. A credible engineering system has to keep both, and record plant conversion, production prediction, physical manufacturing, measurement reconstruction, and data assimilation as inspectable transformations.
+
+The situation in tire modeling that unsettles me most is a model whose physical meaning can no longer be articulated while its outputs still look accurate. A somewhat larger error is actually fine — at least everyone knows to investigate. Output correction can improve correlation, parameter identification can explain existing data, reduced-order models can satisfy real-time computation; none of these successes automatically proves that the internal structure is correct, that the manufactured state has been verified, or that the model transfers to new designs and new plants.
+
+So in evaluating any digital tire model, I will press on at least four things: Which tire, which version, which physical state does it correspond to? From which parent states, data, and transformation processes was it produced? What evidence validates it, and which parts are still only inference or correction? What engineering decisions can it support, and under what conditions does it fail?
+
+If these four questions cannot be answered, then no matter how fine the mesh, how sophisticated the algorithm, or how good the output correlation, none of it proves the model is fit for the decision at hand. Conversely, once identity, state, lineage, evidence, and applicable domain are all clear, high-fidelity FE, measured reconstructions, ROMs, surrogates, and in-service state estimation no longer need to fight over the position of "the one correct model" — each can simply do its work within a clearly defined scope of responsibility.
+
+AI's position needs repositioning too. I do not really believe it can build an inexplicable "best model" on behalf of an engineering organization, nor do I think that is something worth pursuing. What it can genuinely do is make state transformations, measurement registration, parameter identification, surrogate computation, and uncertainty updating cheap. Without a state architecture, AI is an amplifier of ambiguity; with one, it can become a constrained, auditable engine of engineering transformations.
+
+The asset an organization should accumulate is, in the end, a chain of knowledge that does not lose causality and evidence through iteration — not the biggest mesh, the highest fit metric, or the largest pile of model files. Every design, simulation, manufacture, scan, test, and in-service observation should make that chain more trustworthy. Overwriting the previous version and erasing the reasons a model held true is walking in the opposite direction.
+
+Having written this far, there are two things I am not sure about. One is how far this vocabulary can be pushed in a real organization. The six contracts — identity, state, transformation, evidence, model, decision — look tidy on paper; dropped into an R&D system with decades of history, a dozen software packages, and multiple plants, where to start first, I have no ready answer. 【To be added: an actual attempt at building model lineage or a state registry, and which step got stuck first】 The other is what keeps something like the model passport alive. Metadata rots without maintainers — that needs no argument; and if the people filling in the passports get no direct benefit from doing so, the passports will probably rot too.
+
+As I see it, a truly trustworthy digital tire is a chain of evidence that can be continuously interrogated: whose tire is this, in what state, produced by what process, validated under what conditions, able to support what decisions, and when must it be retired. A model that cannot answer these questions, however sophisticated, is not yet fit to be entrusted with engineering decisions. The remaining question is: who takes responsibility for this chain of evidence inside the organization? The people building the models, the people running the tests, the people managing the data, or a role that does not exist yet today? On this point I would like to hear what others think.
+
+---
+
+## References
+
+### Historical theory and manufacturing bridges
 
 1. Leibee, J. B. and Schaffers, W. J., “A New Tire Expansion Rule and Its Use in Tire Design Computations,” *Rubber Chemistry and Technology* 42(4), 1969, pp. 1079–1086. [DOI](https://doi.org/10.5254/1.3539280).
 2. Gough, V. E., “Structure of the Tire,” in Clark, S. K. (ed.), *Mechanics of Pneumatic Tires*, NBS Monograph 122, 1971; reissued as U.S. DOT HS 805 952, 1981.
@@ -407,15 +410,15 @@ AI 的位置也得重新摆。我不太信它能替工程组织造出一个解�
 9. Kennedy, R. H., “Prediction of Tire Shape Change During Post Cure Inflation,” *Tire Science and Technology* 29(4), 2001, pp. 198–215. [DOI](https://doi.org/10.2346/1.2135239).
 10. Bauer, R. F., “Equilibrium Profile of Modern Belted Radial Ply Tires: Its Determination and Performance Benefits,” *Tire Science and Technology* 41(2), 2013, pp. 127–151. [DOI](https://doi.org/10.2346/tire.13.410203).
 
-### 当代行业与研究
+### Contemporary industry and research
 
 11. Michelin R&D Simulation & Datascience, [*Overview of Digital Twins’ Usage at Michelin*](https://www.teratec.eu/library/pdf/forum/2024/Presentations/A4_Forum_Teratec_2024_Vivien_Clauzon_Thibault_Dairay_Michelin.pdf), Teratec 2024.
 12. Michelin, [Universal Tire Digital Twin](https://www.michelin.com/en/publications/products-and-services/the-michelin-universal-tire-digital-twin), 2026.
 13. Bridgestone, [Virtual Tyre Development](https://www.bridgestone.co.uk/stories/mobility/how-bridgestones-virtual-tyre-modelling-is-revolutionising-tyre-development), 2021.
 14. Continental, [Driving Simulator for Tire Development](https://www.continental.com/en/press/press-releases/20231130-driving-simulator/), 2023.
-15. Lee et al., “Simulating Tire Manufacturing,” *Tire Technology International*, 2021, pp. 88–91；收录于[德累斯顿工业大学出版物目录](https://tu-dresden.de/bu/bauingenieurwesen/sdt/das-institut/beschaeftigte/wissenschaftliche-mitarbeiter/berger?b_start_98c8b%3Aint=10)。
-16. Berger and Kaliske, “A Thermo-Mechanical Material Model for Rubber Curing and Tire Manufacturing Simulation,” *Computational Mechanics* 66, 2020. [论文](https://link.springer.com/article/10.1007/s00466-020-01862-w).
-17. Berger and Kaliske, “An Arbitrary Lagrangian Eulerian Formulation for Tire Production Simulation,” *Finite Elements in Analysis and Design* 204, 2022. [论文](https://www.sciencedirect.com/science/article/pii/S0168874X22000208).
+15. Lee et al., “Simulating Tire Manufacturing,” *Tire Technology International*, 2021, pp. 88–91; indexed in the [TU Dresden publications listing](https://tu-dresden.de/bu/bauingenieurwesen/sdt/das-institut/beschaeftigte/wissenschaftliche-mitarbeiter/berger?b_start_98c8b%3Aint=10).
+16. Berger and Kaliske, “A Thermo-Mechanical Material Model for Rubber Curing and Tire Manufacturing Simulation,” *Computational Mechanics* 66, 2020. [Paper](https://link.springer.com/article/10.1007/s00466-020-01862-w).
+17. Berger and Kaliske, “An Arbitrary Lagrangian Eulerian Formulation for Tire Production Simulation,” *Finite Elements in Analysis and Design* 204, 2022. [Paper](https://www.sciencedirect.com/science/article/pii/S0168874X22000208).
 18. Berger et al., [“Influence of the Production Process on Tire Rolling Characteristics”](https://www.taylorfrancis.com/chapters/edit/10.1201/9781003516880-29/influence-production-process-tire-rolling-characteristics-berger-meyer-uzeda-kaliske), 2025.
 19. Kumho, [2023 Sustainability Report](https://www.kumhotire.com/fileViewer/pdf/1693282849612_2002058538052071765/attr/company/2023_Kumho_Tire_Sustainability_Report.pdf) and [2024 Sustainability Report](https://www.kumhotire.com/fileViewer/pdf/1725004522585_2865688758577137474/attr/company/2024_Kumho_Tire_Sustainability_Report.pdf).
 20. Giti, [AdvanZtech R&D Framework](https://www.giti.com/news/advanztech-driving-experience).

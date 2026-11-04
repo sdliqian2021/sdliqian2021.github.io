@@ -1,140 +1,143 @@
 ---
 layout: default
-title: "工程仿真与物理测试：为什么它们不是敌人"
-description: "仿真不会简单消灭物理测试，而是把测试资源转向模型校准、可信度验证、边界确认和高信息量试验。"
+title: "Engineering Simulation and Physical Testing: Why They Are Not Enemies"
+description: "Simulation does not simply eliminate physical testing; it redirects testing resources toward model calibration, credibility validation, boundary confirmation, and high-information experiments."
 content_type: essay
-display_order: 20
+lang: en
+translation_key: "essay-07-simulation-physical-testing-and-validation"
+translation_url: "/zh/posts/07-simulation-physical-testing-and-validation.html"
 published: 2026-09-18
-updated: 2026-10-06
+updated: 2026-11-03
 permalink: /posts/07-simulation-physical-testing-and-validation.html
 nav: essays
 page_class: article-page
+display_order: 20
 topics:
-  - 工程仿真
-  - 物理测试
-  - 模型验证
+  - Engineering Simulation
+  - Physical Testing
+  - Model Validation
 ---
 
-# 工程仿真与物理测试：为什么它们不是敌人
+# Engineering Simulation and Physical Testing: Why They Are Not Enemies
 
-_最后更新：2026-10-01_
+_Last updated: 2026-10-01_
 
-## 写在前面
+## Preface
 
-我在仿真和试验之间来回做了很多年。每隔一段时间，总有人问我同一个问题，问法不太一样，意思差不多：仿真现在这么强了，试验场和试验机是不是迟早要关掉？
+I have spent many years going back and forth between simulation and testing. Every so often, someone asks me the same question, phrased a bit differently but meaning roughly the same thing: now that simulation is this powerful, are the proving grounds and test machines going to be shut down sooner or later?
 
-问的人里有管预算的，有做仿真的，也有做试验的。前两类人问这个问题的时候多少带点期待，第三类人带点担心。
+The people asking include budget managers, simulation engineers, and test engineers. When the first two groups ask, there is a hint of anticipation in the question; when the third group asks, there is a hint of worry.
 
-我理解这个期待。仿真不用做样件，改一个参数几分钟就能看结果，设计早期能扫过的方案数量，试验根本比不了。照这个逻辑推下去，仿真越来越多，试验越来越少，最后试验消失，似乎是一条直线。
+I understand the anticipation. Simulation requires no prototypes; change a parameter and you see results in minutes. The number of design options you can sweep through in early development is something testing simply cannot match. Follow that logic and you get a straight line: more and more simulation, less and less testing, until testing eventually disappears.
 
-可是我看到的不是这条直线。被砍掉的确实有，主要是那些重复做了很多年、结果早就能猜到的筛选试验。省下来的人和设备没有闲着，转去做模型校准、做验证、做极端工况和失效边界，还有花更多力气把测量本身做准。试验没有被淘汰，它换了一个活儿干。
+But that straight line is not what I have seen. Some tests have indeed been cut—mainly the screening tests that had been repeated for years, whose results you could already guess. The people and equipment freed up did not sit idle; they moved to model calibration, to validation, to extreme operating conditions and failure boundaries, and to putting more effort into making the measurements themselves accurate. Testing was not phased out. It changed jobs.
 
-【待补：一次仿真和试验对不上、最后查出问题出在试验一侧的具体经历，写清是哪类试验、怎么发现的】
+【To be added: a specific experience where simulation and test results disagreed and the problem was eventually traced to the test side—spell out which type of test it was and how the issue was discovered】
 
-这篇想把这个关系说清楚。顺便也想说一下，为什么我觉得这件事对今天用人工智能的人也有参考价值。
+This essay is my attempt to lay out that relationship clearly. Along the way, I also want to explain why I think this matters to people using artificial intelligence today.
 
-## 仿真擅长的其实是比较
+## What Simulation Is Really Good At Is Comparison
 
-物理试验一次只能看有限几个样件、有限几种工况。仿真可以不停地换材料参数、换几何、换载荷、换边界条件、换控制策略。所以一个模型哪怕还做不到对每个输出都算得准，它照样能干很多有用的事：把几个方案排个先后，找出对结果影响最大的那几个变量，在开样件之前把明显不靠谱的区域先划掉。
+A physical test can only look at a handful of specimens and a handful of operating conditions at a time. Simulation can keep swapping material parameters, geometry, loads, boundary conditions, and control strategies. So even a model that cannot yet predict every output accurately can still do plenty of useful work: rank a few design options, identify the handful of variables that most influence the result, and rule out the obviously hopeless regions before any prototypes are built.
 
-有了这些，工程师才能把宝贵的样件和台架时间集中在更有希望、风险更高或者最拿不准的地方。
+With that in hand, engineers can concentrate their precious prototypes and test-rig time on the areas that are most promising, highest risk, or most uncertain.
 
-不过这里有个前提，经常被忽略。相对比较也会错。模型漏掉了一个关键的物理机制，或者把某个参数的影响方向算反了，它给出的排序一样不能信。我听过太多次“我只看趋势，不求绝对准”，然后拿这句话当跳过验证的理由。我觉得这个说法站不住。
+But there is a precondition here that is often overlooked. Relative comparisons can be wrong too. If the model is missing a key physical mechanism, or has the direction of some parameter's effect backwards, the ranking it produces cannot be trusted either. I have heard "I only look at trends, I don't need absolute accuracy" far too many times, used as a justification for skipping validation. I don't think that argument holds up.
 
-更稳妥的做法是先说清楚这个模型要支持哪个决策，再去定它需要可信到什么程度。
+The sounder approach is to first state clearly which decision the model is meant to support, and then determine how credible it needs to be.
 
-## 问模型准不准之前，先问它要干什么
+## Before Asking Whether a Model Is Accurate, Ask What It Is For
 
-同一个模型，用来筛概念方案可能够了，用来做安全认证可能差得远。
+The same model may be good enough for screening concepts and nowhere near good enough for safety certification.
 
-NASA 的模型与仿真标准、ASME 的验证与确认框架，都反复强调一个概念：context of use，模型的具体使用情境。模型用来判断哪个方案值得继续研究，和模型用来批准一个出了事后果很严重的设计，需要的证据强度完全不同。[【1】](#ref-1)[【2】](#ref-2)[【3】](#ref-3)
+NASA's standard for models and simulations and ASME's verification and validation frameworks both repeatedly emphasize one concept: context of use—the specific situation in which a model will be used. A model used to judge which design option is worth pursuing further, and a model used to approve a design whose failure would have severe consequences, require completely different strengths of evidence. [[1]](#ref-1)[[2]](#ref-2)[[3]](#ref-3)
 
-所以“模型准不准”这个问题脱离了用途就没法回答。至少得先知道：它要预测哪几个输出，在什么材料、几何、载荷和环境范围内用，能接受多大误差，判断错了后果是什么，以及它对最终决策的分量有多重。
+So the question "is the model accurate?" cannot be answered apart from its purpose. At a minimum, you need to know: which outputs it is supposed to predict; over what range of materials, geometries, loads, and environments it will be used; how much error is acceptable; what the consequences of a wrong call are; and how much weight it carries in the final decision.
 
-验证也不是给模型盖一个永久有效的“准确”章。材料换了批次，制造工艺漂了，软件升了版本，边界条件或者使用环境变了，原来的验证结论都可能不再成立。[【4】](#ref-4)[【5】](#ref-5)
+Nor does validation stamp a model "accurate" with permanent validity. A new material batch, a drift in the manufacturing process, a software version upgrade, a change in boundary conditions or operating environment—any of these can invalidate the original validation conclusions. [[4]](#ref-4)[[5]](#ref-5)
 
-真正要管住的，是模型在什么范围内可信，证据到哪里为止。
+What actually needs to be managed is the range over which the model is credible, and where the evidence runs out.
 
-## 被减掉的是哪些试验
+## Which Tests Get Cut
 
-仿真当然能减少物理试验。研究复杂产品开发的行业文献显示，CAE 和虚拟测试可以减少需要制造的变型数量，扩大可研究的场景，缩短一部分开发周期。[【6】](#ref-6)
+Simulation can, of course, reduce physical testing. Industry literature on complex product development shows that CAE and virtual testing can reduce the number of variants that need to be manufactured, expand the scenarios that can be studied, and shorten parts of the development cycle. [[6]](#ref-6)
 
-举个常见的情形。一个产品系列有几十种配置，企业不必每一种都做完整样件，可以挑少数几种有代表性的做物理试验，用这些数据把模型验证住，再让模型去覆盖剩下的设计空间。【待补：一个真实产品系列的配置数量，以及最后实际做了几种物理试验】
+Take a common situation. A product family has dozens of configurations. A company does not have to build complete prototypes of every one; it can pick a few representative configurations for physical testing, use that data to validate the model, and then let the model cover the rest of the design space. 【To be added: the configuration count of a real product family, and how many physical tests were actually run in the end】
 
-但这跟“所有试验都会消失”是两回事。被减掉的，通常是重复性高的方案筛选，是已经有成熟模型覆盖的常规工况，是对决策贡献不大的低信息量试验，还有那些已有数据就能可靠替代的测试。
+But that is a different thing from "all testing will disappear." What gets cut is usually the highly repetitive design screening, the routine operating conditions already covered by mature models, the low-information tests that contribute little to decisions, and the tests that existing data can reliably replace.
 
-与此同时另一些试验的分量在往上走。参数识别和模型校准要用的试验；和校准数据相互独立的验证试验；极端工况和失效边界；模型最没有把握的那些区域；新材料、新结构、新制造窗口的确认；还有长期老化、漂移和个体差异，这些以前常常排不上队的研究，现在反而成了模型能不能继续用下去的依据。
+Meanwhile, the weight of other tests is going up: the tests needed for parameter identification and model calibration; validation tests independent of the calibration data; extreme conditions and failure boundaries; the regions where the model is least confident; confirmation of new materials, new structures, and new manufacturing windows; and long-term aging, drift, and unit-to-unit variation—studies that used to languish at the bottom of the queue and have now become the basis for whether a model can keep being used at all.
 
-所以我不太愿意说“仿真让测试变多”或者“仿真让测试变少”。仿真改变的不是测试的数量，而是测试的组合。
+So I am reluctant to say "simulation increases testing" or "simulation decreases testing." What simulation changes is not the quantity of testing but the mix.
 
-## 仿真越强，反而可能要新的试验
+## The Stronger the Simulation, the More It May Demand New Tests
 
-仿真只能研究少数几个常规方案的时候，手头的试验设备也许已经够用。可一旦计算能力把我们带到以前从没试过的设计上，新问题就来了。模型是不是被外推到了没验证过的区域？现有传感器能不能测到模型里最关键的那个状态？试验精度够不够把两个很接近的设计分开？瞬态的、局部的、耦合的效应，测量系统抓得住吗？做出来的样件和数字模型之间，对应关系能不能追溯？
+When simulation could only study a few conventional designs, the test equipment on hand may well have been sufficient. But once computing power takes us to designs no one has ever tried before, new questions arise. Is the model being extrapolated into regions it was never validated in? Can the existing sensors even measure the state that matters most inside the model? Is the test precision good enough to tell two very similar designs apart? Can the measurement system capture transient, local, coupled effects? Can the correspondence between the physical specimen and the digital model be traced?
 
-要回答这些问题，企业可能得买更准的仪器，装更多传感器，把样件谱系管得更细，甚至开发新的试验方法。这也是为什么仿真能力上去之后，试验团队的活儿不一定变少。他们不再只是照着固定程序跑，而是在设计试验，让每一次试验尽可能多地消掉关键的不确定性。[【7】](#ref-7)
+Answering these questions may require a company to buy more accurate instruments, install more sensors, manage specimen pedigrees more carefully, even develop new test methods. This is also why, once simulation capability rises, the test team's workload does not necessarily shrink. They are no longer just running fixed procedures; they are designing experiments so that each test eliminates as much critical uncertainty as possible. [[7]](#ref-7)
 
-这仍然不等于试验总数一定会涨。一个成熟项目完全可能用更少的试验拿到更多有效信息。真正值得盯的指标是：每做一次试验，消掉了多少关键的不确定性，决策的把握又提高了多少。
+This still does not mean the total number of tests must go up. A mature program can perfectly well extract more useful information from fewer tests. The metric actually worth watching is: for each test performed, how much critical uncertainty was eliminated, and how much did the confidence in the decision improve?
 
-## 试验也不是真相本身
+## Testing Is Not the Truth Itself Either
 
-工程讨论里习惯把仿真叫预测，把试验结果叫 ground truth。这个叫法好用，但容易让人以为试验本身没有假设、没有误差。
+In engineering discussions, it is customary to call simulation "prediction" and test results "ground truth." The label is convenient, but it easily leads people to assume that the test itself carries no assumptions and no errors.
 
-现实中的物理试验受很多东西影响。传感器的精度、漂移和安装方式，夹具和边界条件，样件的制造变差，温度、湿度和历史载荷，数据同步、滤波和处理方法，还有一个最容易被忽略的：手里这几个样本到底能不能代表真实使用的分布。
+Real-world physical tests are affected by many things: sensor accuracy, drift, and mounting; fixtures and boundary conditions; manufacturing variation in the specimens; temperature, humidity, and load history; data synchronization, filtering, and processing methods; and the one most easily overlooked—whether the few samples in hand actually represent the distribution of real-world use.
 
-仿真和试验对不上的时候，问题可能在模型，也可能在试验装置、样件、边界条件或者数据管道。好的验证流程不会一上来就假定哪一方一定对，而是把两边的假设和不确定性都拿出来检查。我自己以前也习惯默认试验那边是对的，后来改了。
+When simulation and test disagree, the problem may lie in the model, but it may also lie in the test rig, the specimen, the boundary conditions, or the data pipeline. A good validation process does not start by assuming one side must be right; it puts the assumptions and uncertainties of both sides on the table for examination. I myself used to default to assuming the test side was right. I changed.
 
-物理试验仍然没有东西能替代，因为只有它能暴露出模型漏掉的物理机制、没想到的耦合，还有现实世界里的变差。它最值钱的时候，是帮我们弄明白模型为什么在这里成立、到那里就失效了。只拿它给仿真打分，太浪费。
+There is still nothing that can replace physical testing, because only it can expose the physical mechanisms the model missed, the couplings nobody anticipated, and the variation of the real world. It is at its most valuable when it helps us understand why the model holds here and breaks down there. Using it only to grade the simulation is a waste.
 
-## 把两个部门接成一个环
+## Connecting Two Departments into One Loop
 
-与其把仿真部门和试验部门看成抢预算的两家，不如把它们接成一条连续的证据链。
+Rather than seeing the simulation department and the test department as two rivals fighting over budget, it is better to connect them into a continuous chain of evidence.
 
-先定决策：这个模型要支持什么判断，判断错了后果多大。再定范围：材料、几何、载荷、环境、输出、允许误差，写在纸上。然后让仿真去探索，找敏感变量、找高价值设计、找最没把握的区域。接着设计试验，挑那些最能区分模型、最能暴露边界、最能减少不确定性的物理测试去做。拿到结果之后比较并诊断，模型、试验装置、样件、数据处理一起查。调几个参数让曲线对上就算完，这种事我见得太多了。最后更新证据边界：模型在哪些范围里可信，已知的失效模式是什么，什么变化会触发重新验证。
+First, define the decision: what judgment is this model supposed to support, and how bad are the consequences if the judgment is wrong? Then define the scope: materials, geometry, loads, environment, outputs, allowable error—written down on paper. Then let simulation explore: find the sensitive variables, the high-value designs, the regions of greatest uncertainty. Next, design the experiments: pick the physical tests that best discriminate between models, best expose the boundaries, and best reduce uncertainty. Once the results come in, compare and diagnose—checking the model, the test rig, the specimen, and the data processing together. Tweaking a few parameters until the curves line up and calling it done—I have seen that far too many times. Finally, update the evidence boundary: over what ranges the model is credible, what the known failure modes are, and what changes trigger revalidation.
 
-这个环的输出不该只是一个“校准完成”的模型。数据谱系、版本、适用范围、不确定性、验证时间、回退条件，都得在里面。
+The output of this loop should not be just a model marked "calibration complete." Data lineage, versions, range of applicability, uncertainty, validation date, fallback conditions—all of it has to be in there.
 
-这些东西一旦缺了，模型会越来越复杂，组织对它的理解却越来越少。
+Once these things go missing, the model keeps getting more complex while the organization understands it less and less.
 
-## 顺便说说人工智能
+## A Word About Artificial Intelligence
 
-仿真和人工智能之间有一个有用的类比，但不能用过头。
+There is a useful analogy between simulation and artificial intelligence, but it must not be pushed too far.
 
-两者都能很快生成候选方案，扩大搜索空间，在常见工况或者数据分布之内效率很高；两者也都会在边界条件、分布变化和高后果决策上出问题。所以人工智能同样得定义使用情境、建立评估证据、监控失效，并且留一条升级到人的路径。
+Both can generate candidate solutions quickly, expand the search space, and operate very efficiently within common operating conditions or within the data distribution; both also run into trouble at boundary conditions, under distribution shift, and in high-consequence decisions. So artificial intelligence likewise needs a defined context of use, established evaluation evidence, failure monitoring, and an escalation path to a human.
 
-但人工智能毕竟不是物理仿真。物理模型里有显式的方程、材料模型和边界条件；生成式 AI 的内部表示、随机性和证据追溯方式都不一样。验证与确认里那套按风险分配证据的思路可以借，整套方法照搬过去不行。
+But artificial intelligence is, after all, not physical simulation. A physical model contains explicit equations, material models, and boundary conditions; the internal representations, stochasticity, and evidence traceability of generative AI are all different. The risk-based allocation of evidence from verification and validation can be borrowed; wholesale transplantation of the entire methodology cannot.
 
-我最看重的共同点是这一条：生成变便宜了，验证不会自动跟着变便宜。
+The common thread I value most is this one: generation has become cheap, but validation does not automatically become cheap along with it.
 
-仿真让工程师能提出更多设计，人工智能让人能写出更多分析、代码和报告。产出能力越强，就越要把有限的验证资源放到真正影响决策的地方去。
+Simulation lets engineers propose more designs; artificial intelligence lets people produce more analyses, code, and reports. The stronger the capacity to produce, the more important it becomes to direct limited validation resources to the places that truly affect decisions.
 
-这和另一篇讨论工业长尾问题的文章说的是一回事：系统能力扩大之后，人的价值从高频执行往边界定义、异常判断、验证和承担责任那边移。
+This is the same point made in another essay on the industrial long-tail problem: as a system's capability expands, human value shifts from high-frequency execution toward boundary definition, anomaly judgment, validation, and the bearing of responsibility.
 
-## 写在后面
+## Closing Thoughts
 
-写完回头看，这篇其实只在反复说一件事：仿真和试验是两套各有假设、各有误差的证据，用途决定了需要多强的证据，没有哪一方天然更接近真相。
+Looking back after writing this, the essay really just keeps saying one thing: simulation and testing are two bodies of evidence, each with its own assumptions and its own errors; the intended use determines how strong the evidence needs to be, and neither side is inherently closer to the truth.
 
-有两件事我没有把握。一是“每次试验消掉多少不确定性”这个指标，说起来很顺，真要在一个项目里算出来并且拿它去排试验计划，我还没见过谁做得很彻底。二是把验证与确认的思路借给人工智能，边界在哪里我只是大概有个感觉，具体到生成式模型的“适用范围”该怎么写，我写不出来。
+There are two things I am not sure about. First, the metric "how much uncertainty does each test eliminate"—it sounds smooth when you say it, but actually computing it on a project and using it to prioritize a test plan, I have never seen anyone do thoroughly. Second, borrowing the verification-and-validation mindset for artificial intelligence—I only have a rough sense of where the boundary lies; as for how to actually write the "range of applicability" for a generative model, I cannot write it.
 
-还有一个问题留给读者。你们那里被砍掉的试验，省下来的资源后来去了哪儿？是真的转去做校准和边界了，还是就这么没了？
+And one question I leave for the reader. The tests that were cut at your organization—where did the freed-up resources go afterward? Did they really move to calibration and boundary work, or did they just vanish?
 
-## 参考文献
+## References
 
-英文文献的标题与出版信息保留原文，便于核对与引用。
+Titles and publication details of English-language references are kept in the original for ease of verification and citation.
 
-<a id="ref-1"></a>【1】 NASA. *NASA-STD-7009B: Standard for Models and Simulations*. 2024. <https://standards.nasa.gov/node/263>
+<a id="ref-1"></a>[1] NASA. *NASA-STD-7009B: Standard for Models and Simulations*. 2024. <https://standards.nasa.gov/node/263>
 
-<a id="ref-2"></a>【2】 ASME. *Assessing Credibility of Computational Modeling through Verification and Validation: Application to Medical Devices (V&V 40)*. <https://www.asme.org/codes-standards/find-codes-standards/assessing-credibility-of-computational-modeling-through-verification-and-validation-application-to-medical-devices>
+<a id="ref-2"></a>[2] ASME. *Assessing Credibility of Computational Modeling through Verification and Validation: Application to Medical Devices (V&V 40)*. <https://www.asme.org/codes-standards/find-codes-standards/assessing-credibility-of-computational-modeling-through-verification-and-validation-application-to-medical-devices>
 
-<a id="ref-3"></a>【3】 ASME. *Verification, Validation and Uncertainty Quantification*. <https://www.asme.org/codes-standards/publications-information/verification-validation-uncertainty>
+<a id="ref-3"></a>[3] ASME. *Verification, Validation and Uncertainty Quantification*. <https://www.asme.org/codes-standards/publications-information/verification-validation-uncertainty>
 
-<a id="ref-4"></a>【4】 Shao, G., Hightower, J., & Schindel, W. (2023). *Credibility Consideration for Digital Twins in Manufacturing*. Manufacturing Letters, 35, 24–28. <https://www.nist.gov/publications/credibility-consideration-digital-twins-manufacturing>
+<a id="ref-4"></a>[4] Shao, G., Hightower, J., & Schindel, W. (2023). *Credibility Consideration for Digital Twins in Manufacturing*. Manufacturing Letters, 35, 24–28. <https://www.nist.gov/publications/credibility-consideration-digital-twins-manufacturing>
 
-<a id="ref-5"></a>【5】 NIST. *Considerations for Digital Twin Technology and Emerging Standards*. NIST IR 8356, 2025. <https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8356.pdf>
+<a id="ref-5"></a>[5] NIST. *Considerations for Digital Twin Technology and Emerging Standards*. NIST IR 8356, 2025. <https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8356.pdf>
 
-<a id="ref-6"></a>【6】 Tahera, K., Wynn, D. C., Earl, C., & Eckert, C. M. (2019). *Testing in the Incremental Design and Development of Complex Products*. Research in Engineering Design, 30, 291–316. <https://doi.org/10.1007/s00163-018-0295-6>
+<a id="ref-6"></a>[6] Tahera, K., Wynn, D. C., Earl, C., & Eckert, C. M. (2019). *Testing in the Incremental Design and Development of Complex Products*. Research in Engineering Design, 30, 291–316. <https://doi.org/10.1007/s00163-018-0295-6>
 
-<a id="ref-7"></a>【7】 Patterson, E. A., & Hack, E. (2023). *Validating out of the Box: Identifying a Campaign of Physical Tests*. The Journal of Strain Analysis for Engineering Design, 58(5), 422–424. <https://doi.org/10.1177/03093247221138344>
+<a id="ref-7"></a>[7] Patterson, E. A., & Hack, E. (2023). *Validating out of the Box: Identifying a Campaign of Physical Tests*. The Journal of Strain Analysis for Engineering Design, 58(5), 422–424. <https://doi.org/10.1177/03093247221138344>
 
 ---
 
-延伸阅读：[《工业 AI 与长尾问题：为什么资深工程师仍然重要》](/posts/ai-humans-simulation-and-physical-testing.html)
+Further reading: [*Industrial AI and the Long-Tail Problem: Why Senior Engineers Still Matter*](/posts/ai-humans-simulation-and-physical-testing.html)

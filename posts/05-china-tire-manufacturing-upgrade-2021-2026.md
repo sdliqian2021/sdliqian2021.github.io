@@ -1,302 +1,305 @@
 ---
 layout: default
-title: "中国轮胎制造升级：2021—2026 回顾与 2031 展望"
-description: "以证据等级回顾中国轮胎制造从自动化、装备国产化到工业软件与 AI 应用的升级路径。"
+title: "China's Tire Manufacturing Upgrade: A 2021–2026 Review and a 2031 Outlook"
+description: "An evidence-graded review of China's tire manufacturing upgrade path, from automation and equipment localization to industrial software and AI applications."
 content_type: essay
-display_order: 70
+lang: en
+translation_key: "essay-05-china-tire-manufacturing-upgrade-2021-2026"
+translation_url: "/zh/posts/china-tire-manufacturing-upgrade-2021-2026.html"
 published: 2026-09-01
-updated: 2026-10-06
-topics:
-  - 轮胎产业
-  - 智能制造
-  - 中国
+updated: 2026-11-03
 permalink: /posts/china-tire-manufacturing-upgrade-2021-2026.html
 nav: essays
 page_class: article-page
+display_order: 70
+topics:
+  - Tire Industry
+  - Smart Manufacturing
+  - China
 ---
 
-# 中国轮胎制造升级：2021—2026 回顾与 2031 展望
+# China's Tire Manufacturing Upgrade: A 2021–2026 Review and a 2031 Outlook
 
-## 写在前面
+## Before I Start
 
-这几年看国内轮胎厂的新闻，“智能工厂”“黑灯车间”“无人工厂”这几个词出现得太频繁，我已经有点麻木了。隔几周就有一家厂宣布进了某个名单，配一张空无一人的车间照片，再给几个漂亮的百分比。我做轮胎，知道从混炼到硫化有多少环节是靠老师傅的手感撑着的，所以每次看到这种稿子，第一反应都是：这数字是谁量的，拿什么比的，比的是哪条线。
+Reading the news about Chinese tire plants these past few years, the phrases "smart factory," "lights-out workshop," and "unmanned factory" have appeared so often that I've grown a bit numb to them. Every few weeks another plant announces it has made some list, accompanied by a photo of a workshop empty of people and a few handsome percentages. I work in tires, and I know how many steps from mixing to curing still rest on the feel of experienced operators, so every time I see one of these articles, my first reaction is: who measured this number, against what baseline, and on which line?
 
-【待补：我自己去过的那家新厂，黑灯车间里实际看到的情形，以及那天问车间主任的那个问题】
+【To be added: what I actually saw in the lights-out workshop at the new plant I visited myself, and the question I asked the workshop supervisor that day】
 
-这篇笔记就是想把这个疑问认真回答一遍。我把 2021 年到 2026 年 8 月能找到的中英文公开材料翻了一遍，政策文件、协会报告、企业年报、地方媒体、供应商案例、世界经济论坛的评选，全放到一起，然后给每一条说法标上它到底走到了哪一步、有多可信。结果比我预想的复杂。
+This note is my attempt to answer that doubt seriously. I went through the publicly available Chinese and English materials I could find from 2021 to August 2026 — policy documents, association reports, corporate annual reports, local media, supplier case studies, and the World Economic Forum's selections — put them all together, and then labeled each claim with how far it has actually progressed and how credible it is. The result turned out to be more complicated than I expected.
 
-先说我现在的看法。这五年中国轮胎工业并没有从“手工”一步跨到“自动化”，而是三件事叠在一起同时发生。
+Let me state my current view first. Over these five years, China's tire industry did not leap from "manual" to "automated" in one step; rather, three things have been stacked on top of each other, happening simultaneously.
 
-第一件事在领先工厂已经是日常。物料自动输送、机器人、自动检测、集中控制、MES/WMS/APS，还有端到端的追溯体系。去任何一家头部企业的新厂都能看到，不新鲜了。
+The first is already daily routine at leading plants. Automated material conveying, robots, automated inspection, centralized control, MES/WMS/APS, and end-to-end traceability systems. Visit any new plant of a top-tier company and you'll see it — nothing new anymore.
 
-第二件事正从演示走向部署。数字孪生、工业互联网平台、AI 辅助设计、工艺优化、预测性分析、全厂数据集成。有的厂真做了，有的厂把追溯系统叫成数字孪生，后面会专门说。
+The second is moving from demonstration to deployment. Digital twins, industrial internet platforms, AI-assisted design, process optimization, predictive analytics, plant-wide data integration. Some plants have genuinely done it; some plants call their traceability system a digital twin — more on that later.
 
-第三件事刚开始从试点往生产里挪，工业大模型、AI 代理、自主排产、碳感知制造、以仿真为先导的产品与工艺开发。这一层我见到的多是方向和试点，拿得出运行结果的极少。
+The third has only just begun shifting from pilots into production: industrial large models, AI agents, autonomous scheduling, carbon-aware manufacturing, and simulation-led product and process development. At this layer, what I've seen are mostly directions and pilots; very few can produce operating results.
 
-这个判断和中国橡胶工业协会（CRIA）自己的评估是对得上的：中国在制造硬件和核心工艺装备方面强，在工业软件、大模型和智能体方面相对弱。[【17】](#ref-17)
+This judgment lines up with the China Rubber Industry Association's (CRIA) own assessment: China is strong in manufacturing hardware and core process equipment, and relatively weak in industrial software, large models, and intelligent agents. [[17]](#ref-17)
 
-全文里我最信的一个案例是贵州轮胎（贵阳）。2025 年 1 月它入选世界经济论坛全球灯塔网络。那家厂做的是高度定制化的重载产品，部署了 40 多项第四次工业革命应用，世界经济论坛报告它缺陷率下降 57%、劳动生产率提高 68%、库存下降 34%。这组数字是外部评估出来的，和企业自己宣布的“智能工厂”分量完全不同，所以后面我会反复拿它当标尺。[【5】](#ref-5)
+The single case I trust most in this whole piece is Guizhou Tire (Guiyang). In January 2025 it was selected into the World Economic Forum's Global Lighthouse Network. That plant makes highly customized heavy-duty products, deployed more than 40 Fourth Industrial Revolution applications, and the World Economic Forum reports a 57% reduction in defect rate, a 68% increase in labor productivity, and a 34% reduction in inventory. These numbers came from an external assessment, which carries entirely different weight from a company's self-declared "smart factory," so I will keep coming back to it as a yardstick throughout. [[5]](#ref-5)
 
-至于总的判断，我愿意说这场转型是真实的，但很不均衡。证据在少数领先企业那里最硬，往长尾生产者看就越来越薄。竞争优势确实在挪。原来靠低成本大规模生产，现在靠自动化规模、高设备利用率、更低劳动强度、数字化过程控制、柔性制造、日益国产化的装备、AI 辅助工程、绿色生产，以及做制造技术要求更高的轮胎的能力。可只要把话说到“AI 原生”或“完全自主”制造，我手里的证据就撑不住了。
+As for the overall judgment, I'm willing to say this transformation is real, but very uneven. The evidence is hardest at a handful of leading companies and gets thinner and thinner as you look toward the long tail of producers. Competitive advantage really is shifting. It used to rest on low-cost mass production; now it rests on automated scale, high equipment utilization, lower labor intensity, digital process control, flexible manufacturing, increasingly localized equipment, AI-assisted engineering, green production, and the ability to make tires with more demanding manufacturing requirements. But the moment the claim escalates to "AI-native" or "fully autonomous" manufacturing, the evidence in my hands can no longer support it.
 
 ---
 
-## 我是怎么给证据分级的
+## How I Graded the Evidence
 
-读这类材料最容易犯的错是把宣传当证明。所以我给每条说法打两个标签。
+The easiest mistake when reading this kind of material is to treat publicity as proof. So I give every claim two labels.
 
-第一个标签是实施状态，分四档。
+The first label is implementation status, in four tiers.
 
-| 状态 | 含义 |
+| Status | Meaning |
 |---|---|
-| **已宣布／已规划** | 目标、投资计划或拟采用的技术。不计为已实现。 |
-| **在建／部署中** | 已报道实体建设或系统部署，尚无运行结果。 |
-| **已投产／运行中** | 报道生产线、工厂或软件已在运行，但可能缺少可靠的前后对比指标。 |
-| **已证明结果** | 报道了带定量结果的运行绩效（生产率、缺陷、周期、成本、能耗、库存）。 |
+| **Announced / planned** | A goal, an investment plan, or a technology intended for adoption. Not counted as achieved. |
+| **Under construction / being deployed** | Physical construction or system deployment has been reported, with no operating results yet. |
+| **Commissioned / operating** | A production line, plant, or software is reported as running, but reliable before/after metrics may be missing. |
+| **Proven results** | Operating performance has been reported with quantitative results (productivity, defects, cycle time, cost, energy, inventory). |
 
-第二个标签是可信度。世界经济论坛的验证、政府标准、监管备案和经审计的披露，我给最高权重。企业网站和地方政府的报道在技术细节上有用，能告诉你装了什么系统、上了什么设备，但里面的绩效数字除非有旁证，我一律记成企业自报。供应商案例能确认安装了什么设备，可供应商是要卖东西的，数字我会打折看。
+The second label is credibility. World Economic Forum validation, government standards, regulatory filings, and audited disclosures get the highest weight from me. Company websites and local-government coverage are useful for technical detail — they tell you which systems were installed and which equipment was brought in — but the performance numbers inside them, unless corroborated, I record uniformly as company self-reported. Supplier case studies can confirm what equipment was installed, but suppliers have something to sell, so I discount their numbers.
 
-证据截止 2026 年 8 月 14 日，中英文都查了。
+Evidence cutoff is August 14, 2026, searched in both Chinese and English.
 
 ---
 
-## 自动化、机器人和智能工厂：谁真的做到了
+## Automation, Robots, and Smart Factories: Who Has Actually Done It
 
-先把主要企业摆在一张表里。
+Let me first lay the major companies out in one table.
 
-| 企业 | 工厂 | 状态 | 证据来源 | 可信度 |
+| Company | Plant | Status | Evidence source | Credibility |
 |---|---|---|---|---|
-| **贵州轮胎** | 贵阳 | 已证明结果 | 世界经济论坛灯塔工厂[【5】](#ref-5) | **高** |
-| **中策橡胶** | 杭州钱塘“未来工厂” | 已证明结果 | 地方媒体 + 具名管理层信源；工信部认定[【6】](#ref-6) | **中高** |
-| **浦林成山** | 山东 | 已证明结果 | 地方媒体、企业披露[【10】](#ref-10) | **中** |
-| **双星** | 董家口“工业 4.0” | 已证明结果，验证程度较低 | 行业协会／企业报道[【11】](#ref-11) | **中低** |
-| **森麒麟** | 青岛 | 运行中／部分 | 企业公告 + Cimcorp 供应商案例[【12】](#ref-12)[【13】](#ref-13) | **中** |
-| **玲珑** | 国内 + 兹雷尼亚宁（塞尔维亚） | 已投产／运行中 | 企业 + 工信部入选；整车厂审核[【7】](#ref-7) | **部署中高／效果幅度低** |
-| **赛轮** | 青岛 + 海外 | 运行中，绿色成果已证明 | 可持续发展披露[【8】](#ref-8)[【9】](#ref-9) | **中高（环境）** |
-| **三角** | 高性能乘用胎智能工厂 | 运行中／获认定 | 企业 + 山东省智能工厂名单[【14】](#ref-14) | **能力中／结果低** |
+| **Guizhou Tire** | Guiyang | Proven results | World Economic Forum Lighthouse factory[[5]](#ref-5) | **High** |
+| **Zhongce Rubber** | Hangzhou Qiantang "Future Factory" | Proven results | Local media + named management sources; MIIT recognition[[6]](#ref-6) | **Medium-high** |
+| **Prinx Chengshan** | Shandong | Proven results | Local media, company disclosures[[10]](#ref-10) | **Medium** |
+| **Doublestar** | Dongjiakou "Industry 4.0" | Proven results, less verified | Industry association / company reporting[[11]](#ref-11) | **Medium-low** |
+| **Sentury Tire** | Qingdao | Operating / partial | Company announcements + Cimcorp supplier case study[[12]](#ref-12)[[13]](#ref-13) | **Medium** |
+| **Linglong** | Domestic + Zrenjanin (Serbia) | Commissioned / operating | Company + MIIT selection; OEM audits[[7]](#ref-7) | **Deployment medium-high / effect magnitude low** |
+| **Sailun** | Qingdao + overseas | Operating, green results proven | Sustainability disclosures[[8]](#ref-8)[[9]](#ref-9) | **Medium-high (environmental)** |
+| **Triangle** | High-performance passenger tire smart factory | Operating / certified | Company + Shandong provincial smart factory list[[14]](#ref-14) | **Capability medium / results low** |
 
-### 拿得出 KPI 的几家
+### The Ones Who Can Produce KPIs
 
-贵州轮胎的数字前面说过，可信度最高。[【5】](#ref-5)
-缺陷率 −57%，劳动生产率 +68%，库存 −34%。
-贵阳市政府那边还给过另一组数字：能耗 −43%、产能 +20%、用工 −29%。我觉得可信，但它们不在世界经济论坛验证的那个数据集里，所以分开放。
+Guizhou Tire's numbers were covered above, with the highest credibility. [[5]](#ref-5)
+Defect rate −57%, labor productivity +68%, inventory −34%.
+The Guiyang municipal government has given another set of numbers: energy consumption −43%, capacity +20%, headcount −29%. I find them believable, but they are not in the dataset validated by the World Economic Forum, so I keep them separate.
 
-中策橡胶的“未来工厂”我手里有两组数字，口径不一样，得分开说。[【6】](#ref-6)
-生产线层面：一条代表性生产线从 450 人减到 140 人，日产 13,000 条，合格率提高 0.8 个百分点，每年避免损失超过 1,000 万元，订单切换快了 50%，生产周期从 30 天缩到 15 天。这条线投资约 5 亿元，装了超过 10,000 个传感器，AI 控制的五复合胶料挤出精度做到 0.01 mm。
-全厂层面：用工从约 10,000 人降到约 2,000 人，OEE 92%，成型节拍 35 秒，视觉检测一致性 99.8%，开发周期缩短 50%，效率提高 50%。
-这两组数字描述的范围不同，一条线和一座厂，可能还涉及不同厂区。我更信生产线那组 450→140，来源具体，范围清楚。全厂的 10,000→2,000 我当成范围更宽、可信度更低的企业说法，没有悄悄选一个，两个都摆出来。
+For Zhongce Rubber's "Future Factory" I have two sets of numbers, with different scopes, which need to be discussed separately. [[6]](#ref-6)
+At the production-line level: a representative line went from 450 workers to 140, with a daily output of 13,000 tires, a 0.8-percentage-point improvement in pass rate, more than 10 million yuan in avoided losses per year, 50% faster order changeovers, and a production cycle shortened from 30 days to 15. That line involved an investment of roughly 500 million yuan, carries more than 10,000 sensors, and its AI-controlled five-compound rubber extrusion achieves a precision of 0.01 mm.
+At the plant-wide level: headcount down from about 10,000 to about 2,000, OEE of 92%, a 35-second building takt time, 99.8% vision-inspection consistency, development cycles shortened by 50%, efficiency up 50%.
+These two sets describe different scopes — one line versus one plant — and may even involve different sites. I trust the production-line set of 450→140 more: the source is specific and the scope is clear. The plant-wide 10,000→2,000 I treat as a broader-scope, lower-credibility company claim. I did not quietly pick one; I'm laying out both.
 
-浦林成山：数控化率 >80%，效率 +23.4%，人工成本 −30%，每年节省生产运营成本约 1.2 亿元；2024 年老线改造投入 1.4 亿元。企业经地方媒体披露，可信度中。[【10】](#ref-10)
+Prinx Chengshan: CNC penetration >80%, efficiency +23.4%, labor cost −30%, roughly 120 million yuan per year saved in production and operating costs; 140 million yuan invested in 2024 to retrofit old lines. Company figures disclosed via local media, medium credibility. [[10]](#ref-10)
 
-双星：报道生产效率约 3 倍，缺陷率降低 80% 以上。没有独立审计。那个“3 倍”我不太信，更准确地说，我不知道它是跟什么比出来的。[【11】](#ref-11)
+Doublestar: reported production efficiency roughly 3x, defect rate reduced by more than 80%. No independent audit. I don't quite believe that "3x" — more precisely, I don't know what it was compared against. [[11]](#ref-11)
 
-森麒麟（青岛，经 Cimcorp）：工厂利用率 72% → 96.5%，约 +3,800 条／天，硫化工序生胎 100% 可用。供应商报道，没注明日期，算不上干净的 2021–26 年增量。[【13】](#ref-13)
+Sentury Tire (Qingdao, via Cimcorp): plant utilization 72% → 96.5%, roughly +3,800 tires/day, 100% green-tire availability at the curing step. Supplier-reported, undated, so it doesn't count as a clean 2021–26 increment. [[13]](#ref-13)
 
-工信部给的全国平均（卓越级智能工厂）：开发周期 −28.4%，生产效率 +22.3%，缺陷率 −50.2%，碳排放 −20.4%。
+MIIT's national averages (for Excellence-level smart factories): development cycle −28.4%, production efficiency +22.3%, defect rate −50.2%, carbon emissions −20.4%.
 
-有一点我想反复说。“智能工厂”的奖项证明的是能力装上了，它并不证明生产率或质量真的提高了多少。贵州轮胎之所以突出，正是因为它在技术之外还交出了实测结果。
+There is one point I want to make repeatedly. A "smart factory" award proves that capabilities were installed; it does not prove how much productivity or quality actually improved. Guizhou Tire stands out precisely because, beyond the technology, it delivered measured results.
 
 ---
 
-## AI、数字孪生、MES 和工业软件
+## AI, Digital Twins, MES, and Industrial Software
 
-AI 的应用是真实的，也是参差的。配方／材料优化、过程控制、预测性维护、机器视觉检测、质量／良率预测、需求预测、产品仿真，这些在选定的预测、检测和设计任务上已经成熟。真正自主的端到端生产还在新兴阶段，离标准配置很远。
+AI adoption is real, and it is uneven. Compound/material optimization, process control, predictive maintenance, machine-vision inspection, quality/yield prediction, demand forecasting, product simulation — these are mature for selected prediction, inspection, and design tasks. Truly autonomous end-to-end production is still emergent, far from standard equipment.
 
-数字孪生这个词我想单独说几句。
-中策是全厂级孪生，数万个传感器，实时可视化。[【6】](#ref-6)
-玲珑有一个与生产同步的三维工厂模型。[【7】](#ref-7)
-但公开材料里很多叫“数字孪生”的东西（赛轮的部分引用就是例子）更接近产品追溯或数字化生产记录，离经过充分验证的工程孪生还有一段距离。这个词现在用得太随意了。[【20】](#ref-20)
+The term "digital twin" deserves a few sentences of its own.
+Zhongce has a plant-wide twin, tens of thousands of sensors, real-time visualization. [[6]](#ref-6)
+Linglong has a 3D factory model synchronized with production. [[7]](#ref-7)
+But many things called "digital twins" in public materials (some of Sailun's references are an example) are closer to product traceability or digitized production records, still some distance from a well-validated engineering twin. The term is being used far too loosely these days. [[20]](#ref-20)
 
-工业软件这一块，典型架构是 PLM → APS → MES → WMS → ERP → 质量／QMS，靠工业互联网串起来。各家披露的系统如下。
+On industrial software, the typical architecture is PLM → APS → MES → WMS → ERP → quality/QMS, strung together by the industrial internet. The systems disclosed by each company are as follows.
 
-| 企业 | 披露的系统 |
+| Company | Disclosed systems |
 |---|---|
-| 玲珑 | SAP + SRM + APS + MES + AI 视觉（+ PLM/TDM、QMS、EAMS、TMS） |
-| 三角 | ERP + PLM + MES + WMS + EAM + CRM + 中央控制／云 |
-| 浦林成山 | PLM + MES |
-| 赛轮 | MES + WMS + RFID |
-| 森麒麟 | 五大模块：控制 · 执行 · 仓储物流 · 扫码检测 · 排产 |
+| Linglong | SAP + SRM + APS + MES + AI vision (+ PLM/TDM, QMS, EAMS, TMS) |
+| Triangle | ERP + PLM + MES + WMS + EAM + CRM + central control / cloud |
+| Prinx Chengshan | PLM + MES |
+| Sailun | MES + WMS + RFID |
+| Sentury | Five modules: control · execution · warehousing & logistics · barcode inspection · scheduling |
 
-2024 年 11 月出的 GB/T 45018-2024《轮胎智能制造数据字典》在我看来是这一节最重要的一条。没有统一的数据字典，上面那些系统互相说不上话，数据驱动的应用就无从谈起。[【17】](#ref-17)
-
----
-
-## 工艺与装备
-
-成型这头，软控（MESNAC）的 NPS 一次法成型机报道单胎节拍 35 秒，机器视觉加机器人加自学习软件，一个人看几台机器；称量和硫化车间做成“黑灯”。这些数字出自供应商，我没找到独立的工厂基准来对照。[【15】](#ref-15)
-
-检测上，中策、玲珑、赛轮、贵州轮胎都在用 AI 机器视觉，最高 200 fps，自动缺陷检测，实时质量反馈。
-
-物流是 AGV、空中单轨输送、RFID 追溯、自动化仓库这一套。中策“未来工厂”报的是原材料周转 +40%，库存成本 −30%。
-
-装备国产化我认为是这五年真正的新能力。据中国橡胶工业协会橡机分析（2025 年 11 月，属行业估计，应照此看待）：全球橡机前 10 强中中国企业占 6 家，前 30 强中占 17 家，2024 年约占前 30 强销售额的 53.2%。高端细分市场仍有强势外资企业（如 H-F、VMI）。技术栈还是混合式的，中国制造商正在变成有能力的系统集成商，把国产装备和精选的全球技术拼在一起，森麒麟配 Cimcorp 物流就是一例。[【13】](#ref-13)[【16】](#ref-16)
+GB/T 45018-2024, the "Data Dictionary for Intelligent Tire Manufacturing" issued in November 2024, is in my view the single most important item in this section. Without a unified data dictionary, the systems above cannot talk to each other, and data-driven applications are a non-starter. [[17]](#ref-17)
 
 ---
 
-## 生产率、质量、柔性和用工
+## Process and Equipment
 
-把这些数字放在一起看，我改了一个原来的看法。我以前以为国内厂搞自动化主要是为了减人，工人难招，工资在涨。但贵州轮胎最突出的收益在缺陷和库存，人数的变化反倒排在后面。中策把减人和更快的订单切换、更短的交付周期放在一起讲，重心明显在流动和柔性上。领先工厂越来越多地针对复杂度做优化，不只盯产量：贵州轮胎 60% 以上为定制化重载订单；森麒麟做高混合、大直径产品，17 英寸及以上约占销售额 65%，18 英寸及以上约占 40%。
+On the building side, MESNAC's NPS single-stage tire building machine is reported at a 35-second per-tire takt, with machine vision plus robotics plus self-learning software, one operator overseeing several machines; the weighing and curing workshops are built "lights-out." These figures come from the supplier, and I found no independent factory benchmark to check them against. [[15]](#ref-15)
 
----
+On inspection, Zhongce, Linglong, Sailun, and Guizhou Tire are all using AI machine vision — up to 200 fps, automatic defect detection, real-time quality feedback.
 
-## 绿色制造与脱碳
+Logistics is the familiar package of AGVs, overhead monorail conveying, RFID traceability, and automated warehouses. Zhongce's "Future Factory" reports raw-material turnover +40% and inventory cost −30%.
 
-绿色和智能现在已经分不开了。大多数能耗和碳减排都靠精细化的测量和过程控制，没有后者前者就是口号。
-
-赛轮披露得最细。2030 年目标：可持续材料占比 40%，相对 2022 年基准单位能耗 −30%、单位碳排放 −30%。到 2025 年：可持续材料 31.04%；单位能耗下降 17.54%（半钢）、19.89%（全钢）、30.20%（非公路）；单位碳排放 −22.94% / −24.34% / −37.29%。能源管理系统覆盖全部 10 座工厂；7 座持续运行的工厂通过 ISO 50001 认证。企业自报，但具体到可以拿 2030 年目标回头核验，这一点我很看重。[【9】](#ref-9)
-
-中策橡胶：8.6 MW 屋顶光伏（年发电约 820 万 kWh，年减排约 11,377 吨 CO₂）；低温混炼 165°C → 140°C（节能约 15%）；通过活性炭 + RTO 使 VOC 减排 80.92%。
-
-标准方面，HG/T 6061-2022（绿色工厂评价）和 HG/T 6062-2022（绿色供应链）2023 年 4 月实施。[【4】](#ref-4)赛轮拿了 ISO 14001/50001，浦林成山是国家级绿色工厂加绿色供应链管理企业。
+Equipment localization is, in my view, the genuinely new capability of these five years. According to CRIA's rubber machinery analysis (November 2025 — an industry estimate, and it should be read as such): Chinese companies hold 6 of the global top 10 rubber machinery makers and 17 of the top 30, accounting for roughly 53.2% of top-30 sales in 2024. Strong foreign players remain in high-end segments (e.g., H-F, VMI). The technology stack is still hybrid, with Chinese manufacturers becoming capable system integrators who assemble domestic equipment with selected global technology — Sentury pairing with Cimcorp logistics is one example. [[13]](#ref-13)[[16]](#ref-16)
 
 ---
 
-## 产能：从更多到更好
+## Productivity, Quality, Flexibility, and Labor
 
-这五年的结构性转变，一句话是从更多产能转向更好产能。
-
-新能源汽车和低滚阻方向，中策 EV PRO 滚动阻力 −15%；赛轮 EcoPoint³ 拿到欧盟标签 A/A，配比亚迪及其他中国新能源整车厂。
-
-巨型工程胎和矿用胎方向，赛轮做了 63 英寸矿用胎，风神做出首条国产 60/80R57，浦林成山有 30.00R51。
-
-航空方向，三角轮胎拿到 AS9100D 认证，这是航空级质量管理体系，零缺陷要求。
+Looking at these numbers together, I revised one of my earlier views. I used to assume domestic plants pursued automation mainly to shed headcount — workers are hard to recruit and wages are rising. But Guizhou Tire's most striking gains are in defects and inventory, with headcount changes ranking behind them. Zhongce talks about headcount reduction together with faster order changeovers and shorter delivery cycles, and the emphasis is clearly on flow and flexibility. Leading plants are increasingly optimizing for complexity, not just volume: more than 60% of Guizhou Tire's orders are customized heavy-duty; Sentury does high-mix, large-diameter products, with 17-inch-and-above accounting for roughly 65% of sales and 18-inch-and-above roughly 40%.
 
 ---
 
-## 技术供应商
+## Green Manufacturing and Decarbonization
 
-| 类型 | 供应商 | 角色／用户 |
+Green and smart are now inseparable. Most energy and carbon reductions depend on fine-grained measurement and process control; without the latter, the former is just a slogan.
+
+Sailun discloses in the most detail. 2030 targets: 40% sustainable materials, unit energy consumption −30% and unit carbon emissions −30% against a 2022 baseline. By 2025: sustainable materials at 31.04%; unit energy consumption down 17.54% (passenger/semi-steel), 19.89% (truck/all-steel), 30.20% (off-highway); unit carbon emissions −22.94% / −24.34% / −37.29%. An energy management system covers all 10 plants; the 7 continuously operating plants are ISO 50001 certified. Company self-reported, but specific enough that it can be checked back against the 2030 targets, which I value highly. [[9]](#ref-9)
+
+Zhongce Rubber: 8.6 MW of rooftop solar (roughly 8.2 million kWh per year, roughly 11,377 tonnes of CO₂ avoided per year); low-temperature mixing 165°C → 140°C (roughly 15% energy savings); VOC emissions cut 80.92% via activated carbon + RTO.
+
+On standards, HG/T 6061-2022 (green factory evaluation) and HG/T 6062-2022 (green supply chain) took effect in April 2023. [[4]](#ref-4) Sailun holds ISO 14001/50001; Prinx Chengshan is a national-level green factory plus a green supply chain management enterprise.
+
+---
+
+## Capacity: From More to Better
+
+The structural shift of these five years, in one sentence, is from more capacity to better capacity.
+
+In the NEV and low-rolling-resistance direction, Zhongce's EV PRO cuts rolling resistance by 15%; Sailun's EcoPoint³ earned EU label A/A and supplies BYD and other Chinese NEV makers.
+
+In the giant OTR and mining tire direction, Sailun made a 63-inch mining tire, Aeolus produced the first domestically made 60/80R57, and Prinx Chengshan has a 30.00R51.
+
+In aviation, Triangle Tire obtained AS9100D certification — the aerospace-grade quality management system, with its zero-defect requirement.
+
+---
+
+## Technology Suppliers
+
+| Type | Supplier | Role / users |
 |---|---|---|
-| 中国 | **软控（MESNAC）** | 成型机、硫化、工业软件、物联网 |
-| 中国 | **腾讯云** | 智能制造／工业云（玲珑） |
-| 中国 | **科大讯飞** | AI 制造／预测性分析（赛轮） |
-| 外资 | **西门子** | 硫化系统、PLC 自动化 |
-| 外资 | **Cimcorp** | 机器人物流／仓储控制（森麒麟） |
+| Chinese | **MESNAC** | Building machines, curing, industrial software, IoT |
+| Chinese | **Tencent Cloud** | Smart manufacturing / industrial cloud (Linglong) |
+| Chinese | **iFLYTEK** | AI manufacturing / predictive analytics (Sailun) |
+| Foreign | **Siemens** | Curing systems, PLC automation |
+| Foreign | **Cimcorp** | Robotic logistics / warehouse control (Sentury) |
 
 ---
 
-## 政策在推什么
+## What Policy Is Pushing
 
-往前追，《中国制造 2025》定的是智能制造和自动化这个大方向。
+Tracing back, "Made in China 2025" set the broad direction of smart manufacturing and automation.
 
-2021 年 12 月的《“十四五”智能制造发展规划》具体到示范工厂、智能装备、工业软件、标准，设了 2025 年目标和 2035 年远景。[【2】](#ref-2)
-2024 年开始的智能工厂梯度培育分基础级／先进级／卓越级／领航级四档。2025 年报道的数字是基础级 30,000 余家、先进级 1,200 家、卓越级 230 家。
-2026 年规划纲要草案里的国家“人工智能+”方向，讲的是数字经济与实体经济更深度融合。[【3】](#ref-3)
-我最关注的是中国橡胶工业协会 2026 年 3 月的“十五五”轮胎建议。它要求从规模转向质量／价值、从成本优势转向创新优势；全链条智能化转型；材料／胎面中的 AI 应用；高精度仿真与虚拟验证；全生命周期碳管理；遏制盲目扩产。2030 年产量目标约 10.25 亿条（乘用胎 8.58 亿、卡客车胎 1.41 亿、斜交胎 0.26 亿；年均复合增速约为乘用胎 +4.7%／卡客车胎 +0.5%／斜交胎 −4.3%）。“遏制盲目扩产”这几个字出现在协会文件里，本身就说明问题。[【1】](#ref-1)
-
----
-
-## 卡在哪里
-
-最大的障碍是软件。中国橡胶工业协会自己说得很直白：硬件强，工业软件、大模型、智能体弱。再加上数据安全与隐私、异构系统集成，以及同时懂橡胶工艺和 AI 的人才短缺。最后这一条我有切身体会，这两样东西分别都不难找人，凑到一个人身上就很难。[【17】](#ref-17)
-
-【待补：和做 MES 的朋友聊过一次，国产工业软件在轮胎厂落地时具体卡在哪一步，需要补当时的说法】
-
-第二个障碍是证据本身。许多来源用“智能／无人／黑灯”这些词，却不公布基准 OEE、废品率、一次合格率、换型时间、单胎能耗或单胎成本。最站得住脚的排名并不等于宣传热度的排名，这是我做完这篇笔记最确定的一件事。
-
-经济上，利润率压力、高资本开支、投资回收期长。产能过剩和价格竞争可能把自动化的回报吃掉，中国橡胶工业协会已经在呼吁削减低端产能。[【1】](#ref-1)[【18】](#ref-18)
-
-贸易这一条已经从理论变成现实。2026 年 7 月 7 日，欧盟委员会对来自中国的乘用车和轻卡轮胎征收 4.3%–45.3% 的最终反倾销税；同步进行的反补贴调查仍在进行，计划 2026 年 12 月结案。2024 年中国进口轮胎约 9,300 万条，约占欧盟消费量的 28%。这件事会让高价值产品、品牌升级、市场多元化和海外制造变得更值钱。[【19】](#ref-19)
-
-还有落地本身。许多已宣布的项目仍处于规划或在建状态，有的取消或推迟了，玲珑巴西、玲珑陕西都是例子。
+The 14th Five-Year Plan for Smart Manufacturing Development of December 2021 got specific about demonstration factories, intelligent equipment, industrial software, and standards, setting 2025 targets and a 2035 vision. [[2]](#ref-2)
+The tiered smart-factory cultivation program launched in 2024 has four levels: Basic / Advanced / Excellence / Pioneer. Figures reported in 2025: more than 30,000 Basic-level, 1,200 Advanced-level, and 230 Excellence-level factories.
+The national "AI+" direction in the 2026 draft plan outline is about deeper integration of the digital economy with the real economy. [[3]](#ref-3)
+What I watch most closely is CRIA's March 2026 "15th Five-Year" tire recommendations. They call for a shift from scale to quality/value and from cost advantage to innovation advantage; full-chain intelligent transformation; AI applications in materials/tread; high-precision simulation and virtual validation; full-lifecycle carbon management; and curbing blind capacity expansion. The 2030 output target is roughly 1.025 billion tires (858 million passenger, 141 million truck and bus, 26 million bias-ply; compound annual growth of roughly +4.7% passenger / +0.5% truck and bus / −4.3% bias-ply). That the words "curb blind capacity expansion" appear in an association document says something in itself. [[1]](#ref-1)
 
 ---
 
-## 如果非要排个序
+## Where It's Stuck
 
-按证据的硬度，我会这样分。
+The biggest obstacle is software. CRIA itself puts it bluntly: strong in hardware, weak in industrial software, large models, and intelligent agents. Add to that data security and privacy, heterogeneous system integration, and the shortage of people who understand both rubber processing and AI. That last one I know firsthand — people with either skill are not hard to find separately; finding both in one person is very hard. [[17]](#ref-17)
 
-第一梯队是经过验证的领先者。贵州轮胎有世界经济论坛灯塔工厂的外部评估，KPI 的独立验证最充分。中策橡胶有未来工厂 2.0、AI 智能体部署、工信部认定，量化的经济效益也充分，虽然是企业来源。
+【To be added: a conversation I had with a friend who builds MES — exactly where domestic industrial software gets stuck when landing in tire plants; need to add what he said at the time】
 
-第二梯队先进，但独立验证少一些。浦林成山有量化的效率和成本收益，可信度中。赛轮有工业互联网、EcoPoint³，还有文档最完备的绿色指标。玲珑的集成系统栈复杂，拿到了整车厂验证，部署强，经济效益的幅度没证明。森麒麟有五模块架构，物流提升经过供应商验证。
+The second obstacle is the evidence itself. Many sources use words like "smart / unmanned / lights-out" without publishing baseline OEE, scrap rates, first-pass yield, changeover time, energy per tire, or cost per tire. The most defensible ranking is not the same as the ranking by publicity volume — that is the single thing I'm most certain of after finishing this note.
 
-第三梯队是有特色的专项标杆。双星的工业 4.0，验证程度较低；三角的航空级质量管理体系；风神的巨型工程胎。
+Economically: margin pressure, high capital expenditure, long payback periods. Overcapacity and price competition could eat the returns on automation, and CRIA is already calling for cuts to low-end capacity. [[1]](#ref-1)[[18]](#ref-18)
+
+The trade factor has moved from theory to reality. On July 7, 2026, the European Commission imposed definitive anti-dumping duties of 4.3%–45.3% on passenger car and light truck tires from China; a parallel anti-subsidy investigation is still underway, scheduled to conclude in December 2026. China exported roughly 93 million tires into the EU in 2024, roughly 28% of EU consumption. This will make high-value products, brand upgrading, market diversification, and overseas manufacturing all the more valuable. [[19]](#ref-19)
+
+And then there is execution itself. Many announced projects remain in planning or under construction, and some have been cancelled or delayed — Linglong Brazil and Linglong Shaanxi are both examples.
 
 ---
 
-## 2026 到 2031 年会怎么走
+## If I Had to Rank Them
 
-| 发展方向 | 走向 | 证据强度 |
+By the hardness of the evidence, I would group them like this.
+
+The first tier is the validated leaders. Guizhou Tire has the external assessment of the World Economic Forum Lighthouse factory — the most fully independently verified KPIs. Zhongce Rubber has Future Factory 2.0, AI agent deployments, MIIT recognition, and ample quantified economic benefits, albeit from company sources.
+
+The second tier is advanced but with less independent verification. Prinx Chengshan has quantified efficiency and cost gains, medium credibility. Sailun has the industrial internet, EcoPoint³, and the best-documented green metrics. Linglong's integrated system stack is complex, has OEM validation, strong deployment, but unproven economic-benefit magnitudes. Sentury has the five-module architecture, with logistics improvements verified by the supplier.
+
+The third tier is distinctive specialty benchmarks. Doublestar's Industry 4.0, less verified; Triangle's aerospace-grade quality management system; Aeolus's giant OTR tires.
+
+---
+
+## Where 2026 to 2031 Is Headed
+
+| Development direction | Trajectory | Evidence strength |
 |---|---|---|
-| 自动化 → **半自主**制造 | 互联生产线，越来越多的无人单元 | 自动化方面高；全厂黑灯方面中 |
-| MES → **MES 之上的 AI** | AI 排产、质量预测、维护智能体 | 方向上中高；全行业成熟度中／低 |
-| 实物样件 → **仿真优先的工程** | CAE、数字孪生、虚拟验证、AI 材料／胎面 | 作为战略高；实际节省因企业而异 |
-| 能耗监测 → **闭环碳优化** | 工序级能耗／碳／生产／物料数据 | 高（标准 + 明确的企业目标） |
-| 产能扩张 → **面向价值的置换** | 投资转向乘用胎／新能源／工程胎／航空／高端 | 作为政策高；执行层面中 |
-| 中国装备 → **中国整体解决方案** | 整线方案，包括海外 | 机械方面高；软件方面中 |
-| 工厂数据 → **全生命周期数据** | 碳足迹、可持续材料、回收、数字产品护照 | 中高 |
+| Automation → **semi-autonomous** manufacturing | Connected lines, more and more unmanned cells | High on automation; medium on plant-wide lights-out |
+| MES → **AI on top of MES** | AI scheduling, quality prediction, maintenance agents | Medium-high on direction; medium/low on industry-wide maturity |
+| Physical prototypes → **simulation-first engineering** | CAE, digital twins, virtual validation, AI materials/tread | High as strategy; actual savings vary by company |
+| Energy monitoring → **closed-loop carbon optimization** | Step-level energy/carbon/production/material data | High (standards + explicit company targets) |
+| Capacity expansion → **value-oriented replacement** | Investment shifting to passenger/NEV/OTR/aviation/premium | High as policy; medium at the execution level |
+| Chinese equipment → **Chinese whole solutions** | Full-line offerings, including overseas | High on machinery; medium on software |
+| Factory data → **full-lifecycle data** | Carbon footprint, sustainable materials, recycling, digital product passports | Medium-high |
 
-关于“2031 年”这个时间点要交代一句。我没找到任何官方的中国轮胎工业 2031 年制造规划。主要规划设定的都是 2030 年目标；中国橡胶工业协会的橡机分析里有一个 2031 年市场预测，那是预测，不是政策目标。所以标题里的 2031 只是一个展望时点，别把它当成官方规划去读。[【16】](#ref-16)
-
----
-
-## 总的看法
-
-把这五年串起来，中国轮胎制造走的是这样一条路：低成本劳动密集型规模，到自动化规模，到集成的数字化／智能工厂，到柔性的数据驱动工厂，再到新兴的 AI 辅助、低碳、高价值制造。
-
-前四步在领先企业已经有相当充分的证据。第五步是 2026 到 2031 年的目的地，还在形成中，没有实现。未来五年我会盯的东西只有一件：中国制造商能不能在许多工厂里复制贵州轮胎、中策、浦林成山式的可测量收益，同时补上工业软件的差距、做更多高价值轮胎、降低全生命周期碳排放，并把制造体系本身输出到全球生产基地，而不只是输出轮胎产能。被冠以“智能”之名的工厂数量，我不会再看。
+One thing needs saying about the "2031" timestamp. I found no official 2031 manufacturing plan for China's tire industry. The major plans all set 2030 targets; CRIA's rubber machinery analysis contains a 2031 market forecast, but that is a forecast, not a policy target. So the 2031 in the title is merely an outlook horizon — don't read it as an official plan. [[16]](#ref-16)
 
 ---
 
-## 附录 A：时间线与证据登记
+## The Overall View
 
-| 年份 | 里程碑 | 状态／解读 |
+Stringing these five years together, China's tire manufacturing has walked this path: from low-cost labor-intensive scale, to automated scale, to integrated digital/smart factories, to flexible data-driven factories, and now toward emerging AI-assisted, low-carbon, high-value manufacturing.
+
+The first four steps already have fairly solid evidence at leading companies. The fifth step is the destination for 2026 to 2031 — still taking shape, not achieved. Over the next five years there is only one thing I will watch: whether Chinese manufacturers can replicate Guizhou Tire-, Zhongce-, and Prinx Chengshan-style measurable gains across many plants, while closing the industrial software gap, making more high-value tires, cutting full-lifecycle carbon emissions, and exporting the manufacturing system itself to global production bases rather than just exporting tire capacity. The number of factories carrying the label "smart" I will no longer look at.
+
+---
+
+## Appendix A: Timeline and Evidence Register
+
+| Year | Milestone | Status / interpretation |
 |---|---|---|
-| 2021 | “十四五”智能制造发展规划（示范工厂、装备、软件、标准） | 政策出台（赋能框架） |
-| 2022 | 轮胎绿色工厂和绿色供应链标准获批；森麒麟获工信部示范认定 | 标准 + 能力认定 |
-| 2023 | 全流程工业互联网集成；产能向更高性能产品重新配置 | 规模化／集成阶段 |
-| 2024 | 中策未来工厂量化经济效益；GB/T 45018-2024 数据字典（11 月） | 已证明的经济效益 + 数据标准化 |
-| 2025 | 贵州轮胎入选世界经济论坛灯塔工厂；玲珑入选工信部名单；供应商将无人／黑灯方案商业化 | 转向经验证的 4IR/AI 用例 |
-| 2026 | 中国橡胶工业协会“十五五”轮胎建议；国家“人工智能+”导向 | 规划／展望，不是已实现的结果 |
-| 2027–2029 | 智能体、预测性／自主优化、虚拟验证、少人化车间 | 基于当前部署的推断 |
-| 2030 | 中国橡胶工业协会全链条转型目标；赛轮 40% 材料／−30% 能耗与碳 | 行业／企业目标，尚非结果 |
-| 2031 | 无官方轮胎“2031”目标；仅有橡机市场预测 | 仅为展望 |
+| 2021 | 14th Five-Year Plan for Smart Manufacturing Development (demonstration factories, equipment, software, standards) | Policy issued (enabling framework) |
+| 2022 | Tire green factory and green supply chain standards approved; Sentury receives MIIT demonstration recognition | Standards + capability recognition |
+| 2023 | Full-process industrial internet integration; capacity reallocated toward higher-performance products | Scale-up / integration phase |
+| 2024 | Zhongce Future Factory quantified economic benefits; GB/T 45018-2024 data dictionary (November) | Proven economic benefits + data standardization |
+| 2025 | Guizhou Tire selected as World Economic Forum Lighthouse factory; Linglong selected onto MIIT list; suppliers commercialize unmanned/lights-out solutions | Shift toward validated 4IR/AI use cases |
+| 2026 | CRIA "15th Five-Year" tire recommendations; national "AI+" orientation | Planning / outlook, not achieved results |
+| 2027–2029 | Intelligent agents, predictive/autonomous optimization, virtual validation, low-headcount workshops | Extrapolation from current deployments |
+| 2030 | CRIA full-chain transformation targets; Sailun 40% materials / −30% energy and carbon | Industry/company targets, not yet results |
+| 2031 | No official tire "2031" targets; only a rubber machinery market forecast | Outlook only |
 
-## 附录 B：来源登记（供核验）
+## Appendix B: Source Register (for Verification)
 
-| 编号 | 来源 | 机构／类型 | 日期 | 主要证据 |
+| No. | Source | Institution / type | Date | Key evidence |
 |---|---|---|---|---|
-| <a id="ref-1"></a>【1】  奋进"十五五"·轮胎篇 — [cria.org.cn](https://cria.org.cn/a/2036719595742662657) | 中国橡胶工业协会／规划 | 2026 年 3 月 25 日 | 2030 年目标；高端化、智能化、绿色化；产能政策 |
-| <a id="ref-2"></a>【2】  "十四五"智能制造发展规划 — [ndrc.gov.cn](https://www.ndrc.gov.cn/fzggw/jgsj/cys/sjdt/202112/t20211231_1311203.html) | 国家发改委／政府 | 2021 年 12 月 31 日 | 国家智能制造框架 |
-| <a id="ref-3"></a>【3】  "十五五"规划纲要草案摘要 — [nda.gov.cn](https://www.nda.gov.cn/sjj/swdt/xwfb/0308/20260308145749918872055_mobile.html) | 国家数据局 | 2026 年 3 月 8 日 | “人工智能+”、数实融合 |
-| <a id="ref-4"></a>【4】  2022中国橡胶工业大事记 — [cria.org.cn](https://www.cria.org.cn/a/1766986937847037953) | 中国橡胶工业协会 | 2022 年 | HG/T 6061-2022 与 6062-2022 绿色标准 |
-| <a id="ref-5"></a>【5】  Global Lighthouse Network 2025 — [weforum.org](https://www.weforum.org/press/2025/01/global-lighthouse-network-2025-world-economic-forum-recognizes-companies-transforming-manufacturing-through-innovation/) | 世界经济论坛／独立机构 | 2025 年 1 月 | 贵州轮胎：缺陷 −57%、生产率 +68%、库存 −34% |
-| <a id="ref-6"></a>【6】  中策未来工厂报道 — [hangzhou.com.cn](https://ori.hangzhou.com.cn/ornews/content/2024-04/09/content_8713121.htm) | 地方媒体 | 2024 年 4 月 9 日 | 中策投资、用工、合格率、孪生、周期 |
-| <a id="ref-7"></a>【7】  玲珑数智化工厂入围工信部名单 — [linglong.cn](https://www.linglong.cn/content/details34_298018.html) | 玲珑／企业 | 2025 年 1 月 6 日 | AI 平台、MES/APS/QMS/WMS、工信部入选 |
-| <a id="ref-8"></a>【8】  赛轮轮胎2024年报 — [finance.sina](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11047953&stockid=601058) | 赛轮／公告 | 2025 年 4 月 29 日 | 智能制造战略 |
-| <a id="ref-9"></a>【9】  赛轮生态卓越（Ecological Excellence） — [sailungroup.com](https://www.sailungroup.com/develop/ecology.html) | 赛轮／企业 | 2026 年 8 月 14 日访问 | 2030 年能耗／碳／材料目标 + 2025 年结果 |
-| <a id="ref-10"></a>【10】  成山集团"智造"加持 — [whnews.cn](https://www.whnews.cn/news/node/2025-02/17/content_7351655.htm) | 地方媒体 | 2025 年 2 月 17 日 | 浦林成山资本开支、效率 +23.4%、人工成本 −30% |
-| <a id="ref-11"></a>【11】  双星案例 — [catsi.cn](https://www.catsi.cn/view-c285904a196b4104be660db504eb829a-3e970fc9c86e446eb5e0be44118402eb.html) | 行业协会 | 2026 年 1 月 | MEP/APS；效率约 3 倍，缺陷降低 >80% |
-| <a id="ref-12"></a>【12】  森麒麟2025半年报 — [finance.sina](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11424729&stockid=002984) | 森麒麟／公告 | 2025 年 8 月 30 日 | 五模块模式、产品结构 |
-| <a id="ref-13"></a>【13】  森麒麟青岛物料流 — [cimcorp.com](https://cimcorp.com/case-study/sentury-tire/) | Cimcorp／供应商 | 未注明日期 | 利用率 72%→96.5%，+3,800 条／天 |
-| <a id="ref-14"></a>【14】  三角轮胎山东省先进级智能工厂 — [triangle.com.cn](https://www.triangle.com.cn/cn/index/pageview/catid/11/id/562.html) | 三角／企业 | 2025 年 6 月 30 日 | APS/MES/ERP/PLM/EAM/CRM 集成 |
-| <a id="ref-15"></a>【15】  软控智能装备 — [en.mesnac.com](https://en.mesnac.com/1163.html) | 软控／供应商 | 2025 年 8 月 8 日 | 无人成型、黑灯硫化、35 秒节拍 |
-| <a id="ref-16"></a>【16】  2026全球橡胶机械趋势报告 — [xjmj.cria.org.cn](https://xjmj.cria.org.cn/a/1992832922533597185) | 中国橡胶工业协会橡机分析 | 2025 年 11 月 24 日 | 中国橡机份额、2031 年市场展望 |
-| <a id="ref-17"></a>【17】  智能体助力橡胶工业智能制造 — [cria.org.cn](https://www.cria.org.cn/a/2001927176820199425) | 中国橡胶工业协会／分析 | 2025 年 12 月 16 日 | AI／智能体方向、GB/T 45018-2024、软件差距 |
-| <a id="ref-18"></a>【18】  2025中国橡胶工业十大新闻 — [xjmj.cria.org.cn](https://xjmj.cria.org.cn/a/2008007717483024386) | 中国橡胶工业协会 | 2026 年 1 月 5 日 | 结构转型、贸易压力、反“内卷”式价格竞争 |
-| <a id="ref-19"></a>【19】  欧盟对华轮胎反倾销税 — [ec.europa.eu](https://policy.trade.ec.europa.eu/news/commission-imposes-anti-dumping-duties-passenger-car-and-light-lorry-tyres-china-2026-07-09_en) | 欧盟委员会 | 2026 年 7 月 9 日 | 4.3–45.3% 最终税率；同步反补贴调查 |
-| <a id="ref-20"></a>【20】  Digital Twin in Automotive Industry — [sciltp.com](https://www.sciltp.com/journals/ijamm/articles/2504000125) | Liu 等／学术 | 2025 年 3 月 24 日 | 数字孪生与传感器驱动制造的基础 |
+| <a id="ref-1"></a>[1]  奋进"十五五"·轮胎篇 (Forging Ahead in the 15th Five-Year Plan: Tires) — [cria.org.cn](https://cria.org.cn/a/2036719595742662657) | China Rubber Industry Association / planning | March 25, 2026 | 2030 targets; premiumization, intelligence, greening; capacity policy |
+| <a id="ref-2"></a>[2]  "十四五"智能制造发展规划 (14th Five-Year Plan for Smart Manufacturing Development) — [ndrc.gov.cn](https://www.ndrc.gov.cn/fzggw/jgsj/cys/sjdt/202112/t20211231_1311203.html) | NDRC / government | December 31, 2021 | National smart manufacturing framework |
+| <a id="ref-3"></a>[3]  "十五五"规划纲要草案摘要 (Summary of the Draft 15th Five-Year Plan Outline) — [nda.gov.cn](https://www.nda.gov.cn/sjj/swdt/xwfb/0308/20260308145749918872055_mobile.html) | National Data Administration | March 8, 2026 | "AI+", digital-real economy integration |
+| <a id="ref-4"></a>[4]  2022中国橡胶工业大事记 (2022 China Rubber Industry Chronicle) — [cria.org.cn](https://www.cria.org.cn/a/1766986937847037953) | China Rubber Industry Association | 2022 | HG/T 6061-2022 and 6062-2022 green standards |
+| <a id="ref-5"></a>[5]  Global Lighthouse Network 2025 — [weforum.org](https://www.weforum.org/press/2025/01/global-lighthouse-network-2025-world-economic-forum-recognizes-companies-transforming-manufacturing-through-innovation/) | World Economic Forum / independent body | January 2025 | Guizhou Tire: defects −57%, productivity +68%, inventory −34% |
+| <a id="ref-6"></a>[6]  中策未来工厂报道 (Coverage of Zhongce's Future Factory) — [hangzhou.com.cn](https://ori.hangzhou.com.cn/ornews/content/2024-04/09/content_8713121.htm) | Local media | April 9, 2024 | Zhongce investment, headcount, pass rate, twin, cycle time |
+| <a id="ref-7"></a>[7]  玲珑数智化工厂入围工信部名单 (Linglong's Digital-Intelligent Factory Shortlisted on the MIIT List) — [linglong.cn](https://www.linglong.cn/content/details34_298018.html) | Linglong / company | January 6, 2025 | AI platform, MES/APS/QMS/WMS, MIIT selection |
+| <a id="ref-8"></a>[8]  赛轮轮胎2024年报 (Sailun Tire 2024 Annual Report) — [finance.sina](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11047953&stockid=601058) | Sailun / filing | April 29, 2025 | Smart manufacturing strategy |
+| <a id="ref-9"></a>[9]  赛轮生态卓越（Ecological Excellence） — [sailungroup.com](https://www.sailungroup.com/develop/ecology.html) | Sailun / company | Accessed August 14, 2026 | 2030 energy/carbon/materials targets + 2025 results |
+| <a id="ref-10"></a>[10]  成山集团"智造"加持 (Chengshan Group Powered by "Smart Manufacturing") — [whnews.cn](https://www.whnews.cn/news/node/2025-02/17/content_7351655.htm) | Local media | February 17, 2025 | Prinx Chengshan capex, efficiency +23.4%, labor cost −30% |
+| <a id="ref-11"></a>[11]  双星案例 (Doublestar Case Study) — [catsi.cn](https://www.catsi.cn/view-c285904a196b4104be660db504eb829a-3e970fc9c86e446eb5e0be44118402eb.html) | Industry association | January 2026 | MEP/APS; efficiency roughly 3x, defects reduced >80% |
+| <a id="ref-12"></a>[12]  森麒麟2025半年报 (Sentury Tire 2025 Interim Report) — [finance.sina](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11424729&stockid=002984) | Sentury / filing | August 30, 2025 | Five-module model, product mix |
+| <a id="ref-13"></a>[13]  森麒麟青岛物料流 (Sentury Qingdao Material Flow) — [cimcorp.com](https://cimcorp.com/case-study/sentury-tire/) | Cimcorp / supplier | Undated | Utilization 72%→96.5%, +3,800 tires/day |
+| <a id="ref-14"></a>[14]  三角轮胎山东省先进级智能工厂 (Triangle Tire, Shandong Advanced-Level Smart Factory) — [triangle.com.cn](https://www.triangle.com.cn/cn/index/pageview/catid/11/id/562.html) | Triangle / company | June 30, 2025 | APS/MES/ERP/PLM/EAM/CRM integration |
+| <a id="ref-15"></a>[15]  软控智能装备 (MESNAC Intelligent Equipment) — [en.mesnac.com](https://en.mesnac.com/1163.html) | MESNAC / supplier | August 8, 2025 | Unmanned building, lights-out curing, 35-second takt |
+| <a id="ref-16"></a>[16]  2026全球橡胶机械趋势报告 (2026 Global Rubber Machinery Trends Report) — [xjmj.cria.org.cn](https://xjmj.cria.org.cn/a/1992832922533597185) | China Rubber Industry Association rubber machinery analysis | November 24, 2025 | China's rubber machinery share, 2031 market outlook |
+| <a id="ref-17"></a>[17]  智能体助力橡胶工业智能制造 (Intelligent Agents Empowering Smart Manufacturing in the Rubber Industry) — [cria.org.cn](https://www.cria.org.cn/a/2001927176820199425) | China Rubber Industry Association / analysis | December 16, 2025 | AI/agent directions, GB/T 45018-2024, software gap |
+| <a id="ref-18"></a>[18]  2025中国橡胶工业十大新闻 (Top 10 News Stories of China's Rubber Industry, 2025) — [xjmj.cria.org.cn](https://xjmj.cria.org.cn/a/2008007717483024386) | China Rubber Industry Association | January 5, 2026 | Structural transformation, trade pressure, anti-"involution" price competition |
+| <a id="ref-19"></a>[19]  欧盟对华轮胎反倾销税 (EU Anti-Dumping Duties on Chinese Tires) — [ec.europa.eu](https://policy.trade.ec.europa.eu/news/commission-imposes-anti-dumping-duties-passenger-car-and-light-lorry-tyres-china-2026-07-09_en) | European Commission | July 9, 2026 | 4.3–45.3% definitive duties; parallel anti-subsidy investigation |
+| <a id="ref-20"></a>[20]  Digital Twin in Automotive Industry — [sciltp.com](https://www.sciltp.com/journals/ijamm/articles/2504000125) | Liu et al. / academic | March 24, 2025 | Foundations of digital twins and sensor-driven manufacturing |
 
 ---
 
-## 附录 C：这篇是怎么拼出来的
+## Appendix C: How This Piece Was Assembled
 
-这篇合并自两份稿子，一份提纲稿，一份报告稿。骨架用的是提纲稿的 12 节，便于浏览，这次改写时我把节号去掉了，顺序基本没动。报告稿里的四态成熟度模型被注进来，每项企业说法都标了可信度等级。
+This piece was merged from two drafts: an outline draft and a report draft. The skeleton uses the outline draft's 12 sections for easy browsing; in this rewrite I removed the section numbers and left the order essentially unchanged. The report draft's four-state maturity model was injected in, and every company claim was labeled with a credibility grade.
 
-中策橡胶的用工数据，生产线层面 450→140 和全厂层面 10,000→2,000，两者都标注了，没有悄悄选一个。
+Zhongce Rubber's labor figures — 450→140 at the production-line level and 10,000→2,000 at the plant-wide level — are both annotated; neither was quietly chosen over the other.
 
-提纲稿漏掉的几件重要事补了进来：欧盟反倾销裁定、中国橡胶工业协会“硬件强、软件弱”的判断、GB/T 45018-2024 数据字典、森麒麟／Cimcorp，以及 2030 与 2031 的区分。
+Several important items missing from the outline draft were added: the EU anti-dumping ruling, CRIA's "strong hardware, weak software" judgment, the GB/T 45018-2024 data dictionary, Sentury/Cimcorp, and the distinction between 2030 and 2031.
 
-报告稿里嘈杂的内联引用标记删了，换成干净、可点击的来源登记（附录 B）。双星 3 倍、中策全厂 10,000→2,000 这类宣传级数字做了降权处理，不再和世界经济论坛验证的数据摆在同等视觉权重上。
+The report draft's noisy inline citation markers were deleted and replaced with a clean, clickable source register (Appendix B). Publicity-grade numbers like Doublestar's 3x and Zhongce's plant-wide 10,000→2,000 were down-weighted, no longer given the same visual weight as the World Economic Forum-validated data.
 
-## 写在后面
+## Afterword
 
-写完回头看那张 2026 到 2031 的展望表，我对自己填的“证据强度”那一列并不都有把握。
+Looking back at that 2026-to-2031 outlook table after finishing, I am not confident about everything I put in the "evidence strength" column.
 
-最没把握的是“MES 之上的 AI”这一行。方向我信，排产、质量预测、维护智能体这些事迟早会落到 MES 上面。可它会落在几家领先企业里，还是真的铺开到整个行业，我判断不了。中国橡胶工业协会说的软件差距，我没看到任何五年内能补上的迹象，而这一行恰恰最依赖软件。
+The row I'm least sure of is "AI on top of MES." I believe in the direction — scheduling, quality prediction, maintenance agents will land on top of MES sooner or later. But whether it lands in a handful of leading companies or genuinely spreads across the whole industry, I cannot judge. The software gap CRIA describes — I have seen no sign it can be closed within five years, and this is precisely the row that depends on software the most.
 
-全厂黑灯我也存疑。单元级无人化我见过，整厂无人化我只在供应商的宣传片里见过。它到 2031 年会不会成为常态，还是始终停在几个样板车间，我倾向于后者，但说不出理由以外的证据。
+Plant-wide lights-out I also doubt. Cell-level unmanned operation I have seen; whole-plant unmanned operation I have only seen in supplier promotional videos. Whether it becomes the norm by 2031 or stays confined to a few showcase workshops — I lean toward the latter, but I can't offer evidence beyond a hunch.
 
-“面向价值的置换”写的是政策上高、执行上中。这一行我其实想写得更悲观。协会在文件里写“遏制盲目扩产”，欧盟的反倾销税又刚刚落地，价格战能不能停下来，决定了前面所有自动化投入到底是赚回来还是沉掉。这不是技术问题，技术问题我反而不太担心。
+"Value-oriented replacement" I marked as high on policy and medium on execution. I actually wanted to write that row more pessimistically. The association wrote "curb blind capacity expansion" into its document, and the EU anti-dumping duties have just landed. Whether the price war can be stopped determines whether all the automation investment described above pays itself back or sinks. That is not a technology problem — the technology problems are the ones I worry about least.
 
-还有一件事我一直没想通。贵州轮胎拿到的那组数字，缺陷 −57%、生产率 +68%、库存 −34%，是在一个 60% 以上订单都是定制化重载的厂里做出来的。这到底说明高复杂度的产品更适合做智能制造，还是说明只有把复杂度做上去智能制造才划算？如果是后者，那大批做标准乘用胎的厂该怎么办。我想听听在那些厂里干活的人怎么说。
+And there is one thing I still haven't figured out. The numbers Guizhou Tire earned — defects −57%, productivity +68%, inventory −34% — were achieved at a plant where more than 60% of orders are customized heavy-duty. Does that show that high-complexity products are better suited to smart manufacturing, or that smart manufacturing only pays off once you push complexity up? If it's the latter, what should the many plants making standard passenger tires do? I'd like to hear from the people who work in those plants.

@@ -3,7 +3,10 @@
 This public repository is the umbrella GitHub Pages site for Qian Li's
 technical blogs.
 
-- Technical essays are published directly from this repository.
+- Technical essays are published directly from this repository. Every essay is
+  written in Chinese first and published as a bilingual pair: the Chinese page
+  under `/zh/posts/` and the English page under `/posts/`. Each page links to
+  its companion through the language switch.
 - Tire & Rubber Intelligence remains a separate project site at
   `/tire-and-rubber-weekly-intelligence-report/`.
 - Engineering AI Intelligence remains a separate project site at
@@ -12,7 +15,7 @@ technical blogs.
   combining their private editorial workflows.
 
 Only publication-ready files belong here. Working notes and private assets are
-maintained in the separate Industrial AI workspace. A single named note is
+maintained in the separate Industrial AI workspace. A single named essay pair is
 copied into this repository whenever the author chooses to publish or update
 it.
 
@@ -44,5 +47,5 @@ change and refresh the browser. Press `Ctrl+C` to stop. No commit, push, deploy,
 or story-index change occurs.
 
 ## To do List
-- 把网站做成双语
+
 - 在每篇信息文章的前面加入一些自己的讨论

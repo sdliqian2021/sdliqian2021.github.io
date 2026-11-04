@@ -1,151 +1,148 @@
 ---
 layout: default
-title: "工业 AI 与长尾问题：为什么资深工程师仍然重要"
-description: "AI 自动化会不断移动常规与异常的边界；工业组织需要重新设计长尾异常、人工接管和责任机制。"
+title: "Industrial AI and the Long Tail: Why Senior Engineers Still Matter"
+description: "AI automation will keep shifting the boundary between routine and exception; industrial organizations need to redesign their mechanisms for long-tail anomalies, human takeover, and accountability."
 content_type: essay
-display_order: 10
+lang: en
+translation_key: "essay-01-ai-humans-simulation-and-physical-testing"
+translation_url: "/zh/posts/ai-humans-simulation-and-physical-testing.html"
 published: 2026-07-08
-updated: 2026-10-06
-topics:
-  - 工业 AI
-  - 人因工程
-  - 自动化
-  - 长尾风险
+updated: 2026-11-03
 permalink: /posts/ai-humans-simulation-and-physical-testing.html
 nav: essays
 page_class: article-page
+display_order: 10
+topics:
+  - Industrial AI
+  - Human factors engineering
+  - Automation
+  - Long-tail risk
 ---
 
-# 工业 AI 与长尾问题：为什么资深工程师仍然重要
+# Industrial AI and the Long Tail: Why Senior Engineers Still Matter
 
-_最后更新：2026-10-01_
+_Last updated: 2026-10-01_
 
-## 写在前面
+## Preface
 
-几天前，我和一位在化工行业工作多年的朋友聊天。他提出一个很有意思的问题：为什么大公司愿意用很高的工资招聘资深工程师，却又经常让他们从事看起来重复、枯燥，甚至交给年轻工程师或技术员也能完成的工作？
+A few days ago, I was chatting with a friend who has worked in the chemical industry for many years. He raised an interesting question: why are large companies willing to keep highly paid senior engineers on work that looks repetitive, tedious, and could seemingly be handed off to junior engineers or technicians? This seems quite common at big manufacturing companies. Large enterprises have spent decades, even a century, building standardized processes, and most of the time those processes run stably — individual ability doesn't seem to stand out in these settings. But I suspect the real reason companies put senior people in these roles is usually not for how the process runs in its normal state, but to handle anomalies that are rare, hard to predict, and severe in consequence.
 
-这个问题在制造业尤其常见。成熟企业花了几十年甚至上百年建立标准化流程。大部分时间里，流程稳定运转，个人能力似乎并不突出。可是企业真正担心的，往往不是正常状态，而是极少发生、难以预测、后果严重的异常。
+## Why the Value of Senior Engineers Is Easily Underestimated
 
-这让我想到人工智能。AI 越来越擅长处理常规任务，但我不觉得人会因此自然退出系统。更可能发生的是：常规工作的边界不断收缩，剩下的人工工作频率更低，却更依赖整体判断、现场经验和责任承担。
+During the 99% of the time when things are normal, a mature process may not need a senior engineer at all. What the company fears is the remaining 1%: one line stoppage, one quality incident, one safety event, or one wrong judgment call, and the losses far exceed the extra salary paid day to day.
 
-这里的“99% 与最后 1%”只是一个比喻，不是经过测量的行业比例。真正的问题是：当越来越多工作被自动化以后，我们是否还保留了处理未知问题的能力？
+So the value of senior people doesn't necessarily show up in how many work orders they complete each day. It shows up more in whether, when something goes wrong, they can quickly judge what happened, where the impact will propagate, and how the system can recover safely.
 
-## 资深工程师的价值为什么容易被看低
+This kind of value works much like insurance, or an option. You don't see it in normal times; only when you actually need it do you learn what it's worth. If an organization looks only at average handling time, daily operation counts, or utilization, it can easily conclude that "this role doesn't produce enough."
 
-在 99% 的正常时间里，一套成熟流程也许根本用不上资深工程师。公司怕的是剩下那 1%：一次停线、一次质量事故、一次安全事件，或者一个判断错了，损失就远远高过平时多付的那点工资。【待补：一个自己经历或听说过的具体异常，哪条线、停了多久、最后是谁找出原因的】
+I should add: this doesn't mean every senior position is automatically justified, nor that a company can run indefinitely on a few "firefighting heroes." If only one person knows how to bring a process back up, that person is themselves a single point of failure.
 
-所以资深人员的价值，不一定体现在每天完成多少工单。更多是在出事的时候，他能不能很快判断发生了什么、影响会传到哪里、系统怎样安全恢复。
+A mature organization should do both: retain the expert capability to handle unknown problems, while turning problems that have already been solved into reusable diagnostic paths, fallback plans, training materials, and design improvements.
 
-这种价值很像保险，或者期权。平时看不见，真正用到的时候才知道值多少钱。组织要是只看平均处理时间、日常操作数量或利用率，很容易得出“这个岗位产出不够”的结论。
+## Automation Keeps Pushing the Boundary Between Routine and Exception
 
-我要补一句，这不等于每一个资深岗位都天然合理，也不等于企业可以长期靠几个“救火英雄”过日子。如果只有某一个人知道怎样把流程恢复过来，这个人本身就是一个单点故障。
+Artificial intelligence can take on more and more routine work. Organizing documents, generating code, analyzing data, writing first drafts — and once connected to enterprise knowledge bases, sensors, and software tools, it can run end-to-end processes that used to require a human to operate step by step.
 
-成熟的组织应该两头都做：留住处理未知问题的专家能力，同时把已经解决过的问题变成可复用的诊断路径、回退方案、训练材料和设计改进。
+As capability improves, today's exception may become tomorrow's routine. The "last 1%" is not a fixed set of problems, let alone a territory permanently reserved for humans. It is a boundary that keeps moving.
 
-## 自动化会把常规和异常的边界往前推
+People in the automation field noticed a paradox long ago: systems typically automate the parts that are easy to describe and happen frequently first, leaving the hardest-to-predict states, recovery after system failure, and accountability to humans. Bainbridge called this the "ironies of automation" in 1983. [[1]](#ref-1)
 
-人工智能可以承担越来越多的常规工作。整理资料、生成代码、分析数据、写初稿，接上企业知识库、传感器和软件工具之后，还能把过去需要人一步步操作的流程跑完。
+This cannot be used to prove that AI will only ever do simple things. What it says is that any automated system has a range of applicability, and beyond that range, the system must know it is no longer reliable and hand the problem over to someone with sufficient information and authority.
 
-能力一提升，今天的异常可能就变成明天的常规。“最后的 1%”并不是一组固定的问题，更谈不上是人类永久保留的领地。它是一条一直在移动的边界。
+That's why I'm not very interested in debating "whether AI will replace humans." The more useful questions are: in which situations can AI execute on its own, which require it to request confirmation first, which signals must be escalated mandatorily, how does the system fall back safely when it fails, and where are the final decision and accountability recorded.
 
-自动化领域很早就有人注意到一个悖论：系统通常先自动化那些容易描述、经常发生的部分，把最难预测的状态、系统失效后的恢复以及责任留给人。Bainbridge 在 1983 年把这叫作“自动化的讽刺”。[【1】](#ref-1)
+## The Work That Remains Will Only Get Harder
 
-这不能用来证明 AI 只会做简单的事。它说的是任何自动化系统都有一个适用范围，越过这个范围之后，系统得知道自己不再可靠，并且把问题交给有足够信息和权限的人。
+Once people are no longer involved in operations every day, taking over during anomalies does not automatically become easier.
 
-所以我不太愿意讨论“AI 会不会取代人”。更有用的问题是：哪些情况可以让 AI 自己执行，哪些需要先请求确认，哪些信号必须强制升级，系统失败时怎样安全回退，最终的决策和责任记在哪里。
+Human factors research calls this the out-of-the-loop performance problem. Experiments by Endsley and Kiris showed that the higher the degree of automation, the worse an operator's situation awareness may become; when the automation suddenly fails and a human has to take over, human performance may actually be worse. [[2]](#ref-2)
 
-## 剩下的工作只会更难
+The reason is not mysterious. A person who normally only approves the system's recommendations will gradually lose three things: a continuous understanding of the system's current state, hands-on proficiency in diagnosis and operation, and sensitivity to the early signs of anomalies.
 
-人不再每天参与操作之后，接管异常并不会自动变得容易。
+A 2026 systematic review on automation, AI, skill degradation, and organizational resilience puts it even more bluntly: when technology substitutes for skills that still need to be retained, the organization's ability to implement manual alternatives after a technology disruption is also weakened. [[5]](#ref-5)
 
-人因研究把这叫作 out-of-the-loop performance problem。Endsley 与 Kiris 的实验表明，自动化程度越高，操作者的情境感知可能越差；自动化突然失效、需要人接手的时候，人的表现反而可能更糟。[【2】](#ref-2)
+This means an automation project can't be justified only by counting how much operating time it saves. You also have to ask some uncomfortable questions. How often does a person need to actually operate the system to keep their skills from decaying? Are there regular failure simulations and takeover drills? Can the person taking over see all the information needed to form a judgment? Do they have the authority to actually stop the process and override the system? Does incident experience flow back into the models, rules, and training?
 
-原因不神秘。一个人平时只负责批准系统给的建议，慢慢就会丢掉三样东西：对系统当前状态的连续理解，亲手诊断和操作的熟练度，还有对异常前兆的敏感。
+If none of these conditions are met, "human in the loop" is just a box on a process diagram.
 
-2026 年一篇关于自动化、AI、技能退化与组织韧性的系统综述说得更直接：当技术替代了那些本来仍然需要保留的技能，组织在技术中断之后实施人工替代方案的能力也会被削弱。[【5】](#ref-5)
+## AI as a New Hire: A Metaphor I Now Only Half Believe
 
-这样一来，自动化项目就不能只算省了多少操作时间。还得问几个不好回答的问题。人多久得实际操作一次，能力才不会退？有没有定期做故障模拟和接管演练？接管的人能不能看到形成判断所需要的全部信息？他有没有权力真的停下流程、否决系统？事故经验会不会回到模型、规则和培训里？
+I used to compare today's artificial intelligence to a highly capable but inexperienced new hire. It can quickly handle a large volume of routine tasks, but doesn't necessarily understand the historical context, implicit constraints, and lines of accountability in complex legacy processes.
 
-这些条件一个都不具备的话，“human in the loop”就只是流程图上的一个方框。
+I still use this metaphor, but it needs two patches.
 
-## AI 像新人，这个比喻我现在只信一半
+One is that AI does not grow its experience through lived, on-site exposure. It may exceed most new hires or even experts on certain specialized tasks, yet fail on a boundary condition that looks trivial. Its capability distribution is extremely uneven; new hires are not like that.
 
-我过去常把当前的人工智能比作一个能力很强、经验尚浅的新人。它能很快处理大量常规任务，却不一定理解复杂遗留流程里的历史背景、隐含约束和责任关系。
+The other is that AI does not bear responsibility in the organizational or legal sense. The model gives a recommendation, but the company still has to decide who approves the action, on what basis, and how consequences are traced afterwards.
 
-这个比喻我还在用，但要打两个补丁。
+So trusting AI can't be based only on whether the answer reads fluently. NIST's AI Risk Management Framework places validity, reliability, safety, transparency, explainability, and accountability within a single governance system; the more severe the consequences of a scenario, the stronger the evidence, monitoring, and human intervention capability it demands. [[3]](#ref-3)[[4]](#ref-4)
 
-一个是，AI 不是通过现场经历长出经验的。它可能在某些专业任务上超过大多数新人甚至专家，又会在一个看起来很简单的边界条件上出错。它的能力分布非常不均匀，新人不是这样的。
+I'm not saying humans must always make the final decision. For low-risk tasks with clear boundaries and ample evidence, a very high level of automation authority is entirely appropriate. The key is that decision authority must be matched to risk, evidence, and recoverability.
 
-另一个是，AI 不承担组织和法律意义上的责任。模型给了建议，企业还是要决定谁批准行动、依据是什么、出了后果怎样追溯。
+## Legacy Processes Are the Most Realistic Test
 
-所以信任 AI，不能只看答案读起来是否流畅。NIST 的 AI 风险管理框架把有效性、可靠性、安全、透明度、可解释性和问责放在同一个治理体系里，后果越严重的场景，要求的证据、监控和人工干预能力也越强。[【3】](#ref-3)[【4】](#ref-4)
+There is a phenomenon everyone in industry knows: when a process breaks, the most effective fix is often to find the person who originally developed it. The people who use it every day now often can't explain why it was built that way. When the original developer can't be found, the time later engineers spend modifying and debugging the legacy system is sometimes greater than building a new one. 【To be added: an example of a legacy process that was only fixed by finding the original developer】
 
-我不是说人永远得做最后决定。低风险、边界清楚、证据充分的任务，完全可以给很高的自动化权限。关键是决策权要和风险、证据、可恢复性配得上。
+AI can do two very different things here.
 
-## 遗留流程是最现实的考验
+One is to keep patching old processes: automatically organizing documentation, generating interfaces, assisting diagnosis, keeping existing systems running. For established companies with enormous investments in equipment and processes, this is usually the most realistic starting point.
 
-工业界有一个大家都知道的现象：流程出了问题，最有效的办法常常是找到当初开发它的人。现在每天用它的人，往往说不清为什么要这么做。找不到原开发者，后来者修改和调试遗留系统花的时间，有时候比重新建一套还多。【待补：一个找原开发者才修好的遗留流程例子】
+The other is to help engineers understand old systems, extract rules, and rebuild data relationships, then design new ways of working step by step. Small companies, new plants, or teams that have just brought in new equipment carry less historical baggage and have a better chance of building AI-native processes from the start.
 
-AI 在这里可以干两件很不一样的事。
+But the claim that "established companies can only patch, while small companies can surely rebuild" is something I myself treat only as a hypothesis to be tested. What really determines the outcome may be the degree of system modularity, data quality, decision authority, downtime tolerance, and the transformation budget — company size comes second.
 
-一件是继续给旧流程打补丁：自动整理文档、生成接口、辅助诊断，让已有系统接着跑。对于在设备和流程上投入巨大的成熟企业，这通常是最现实的起点。
+One more thing to be wary of: don't treat all "legacy knowledge" as treasure. Some of that experience genuinely protects critical processes; some of it is just technical debt, historical compromise, or habits that stopped making sense long ago. One of the values of an AI project is precisely to help the organization sort out which knowledge should be kept and which complexity should simply be deleted.
 
-另一件是帮工程师理解旧系统、提取规则、重建数据关系，然后一步步设计新的工作方式。小公司、新工厂或者刚引进新设备的团队，历史负担少，更有机会从一开始就建立 AI 原生的流程。
+## Don't Keep a "Human in the Loop" in Name Only
 
-但“成熟企业只能修补、小公司一定能重建”这个说法，我自己也只当作一个待验证的假设。真正决定结果的，可能是系统模块化程度、数据质量、决策权限、停机容忍度和改造预算，企业大小倒在其次。
+A common practice in high-risk scenarios is to "retain human review." But if the human can only see the AI's final answer — not the inputs, evidence, confidence bounds, and alternatives — that so-called review quickly degenerates into rubber-stamping.
 
-还有一点要警惕，别把所有“遗留知识”都当成宝。有些经验确实在保护关键流程，另一些只是技术债、历史妥协，或者早就失效的习惯。AI 项目的价值之一，恰恰是帮组织分清哪些知识该留下，哪些复杂性应该干脆删掉。
+I think effective human-machine collaboration must satisfy at least five conditions.
 
-## 别只留一个形式上的“人在回路”
+The person must be able to see what state the system is in right now, what the key inputs are, and what anomaly signals exist. Without visibility there is no judgment.
 
-高风险场景里常见的做法是“保留人工审核”。可要是人只能看到 AI 的最终答案，看不到输入、证据、置信边界和替代方案，所谓审核很快就会变成机械批准。
+The system's output must be challengeable. Sources, assumptions, and known limitations all have to come with it; an output that gives only a conclusion cannot be challenged.
 
-我觉得有效的人机协作至少要满足五个条件。
+The person must have real intervention authority: pause, modify, veto, safe rollback — missing any one of these means they don't have it.
 
-人得能看见系统现在是什么状态、关键输入是什么、有哪些异常信号。看不见就谈不上判断。
+The team must regularly drill automation failures and extreme scenarios; practicing only after an incident arrives is too late.
 
-系统的输出要能被质疑。来源、假设、已知限制都得带上，只给一个结论的输出是没法质疑的。
+Every exception handled should update the processes, models, knowledge base, and training materials. This is the condition most easily skipped, and the one most regrettable to skip.
 
-人要有真实的干预权限：暂停、修改、否决、安全回退，缺一个都不算。
+Only when these five things come together does "human in the loop" turn from an approval step into an organizational capability for handling anomalies.
 
-团队得定期演练自动化失效和极端场景，等事故来了再练就晚了。
+## Where Senior Engineers Should Go
 
-每一次例外处理，都应该更新流程、模型、知识库和训练材料。这是最容易被省掉的一条，也是最可惜的一条。
+If AI takes over more and more high-frequency execution work, senior engineers shouldn't just stay at the end of the process signing off on models. Their more valuable position is as designers of the exception system.
 
-这五件事合起来，才把“人在回路”从一个审批动作变成组织的异常处理能力。
+Concretely, that means: defining AI's range of applicability and escalation conditions, identifying high-consequence failure modes, designing observable and recoverable processes, building diagnostic trees, fallback paths, and takeover drills, turning tacit experience into reusable organizational knowledge, establishing traceable chains of accountability for critical judgments, and continuously adjusting the boundaries of automation using anomalies that actually occur.
 
-## 资深工程师该往哪里走
+How companies measure them has to change accordingly. Beyond day-to-day output, you can also look at mean time to recovery, repeat failure rate, escalation success rate, coverage of critical knowledge, and whether the system genuinely improves after major incidents.
 
-如果 AI 接过越来越多高频执行工作，资深工程师不该只留在流程末端给模型签字。他们更有价值的位置，是例外系统的设计者。
+I'm not trying to shield certain jobs from automation. What worries me is that, in pursuing efficiency in the normal state, companies casually delete their capability to face unknown problems along with it.
 
-具体说，是这些事：定义 AI 的适用范围和升级条件，识别高后果的失效模式，设计可观察、可恢复的流程，建立诊断树、回退路径和接管演练，把隐性经验变成可复用的组织知识，给关键判断建立可追溯的责任链，再用真实发生的异常不断修正自动化的边界。
+## Afterword
 
-企业衡量他们的方式也得跟着变。日常产出之外，还可以看平均恢复时间、重复故障率、升级成功率、关键知识覆盖率，以及重大事件之后系统有没有真的改进。
+This note started from my friend's question, and having written this far, my own answer is roughly this. The long-tail value of senior engineers is real, and it is indeed easily underestimated, but it cannot be used to excuse individual heroics. Automation will make the work left to humans harder; situation awareness, skill retention, and takeover capability all have to be deliberately designed. Keeping a human approval step is not the same as keeping safety — that person needs information, capability, authority, and practice. Legacy processes contain both valuable experience and technical debt, and AI should help us sort out what to extract and what to refactor. Endless patching, I don't believe, is a way forward.
 
-我并不想替某些岗位挡住自动化。我担心的是企业在追求正常状态效率的时候，顺手把面对未知问题的能力也删掉了。
+There are two things I'm unsure about. One is how much the "99% versus 1%" metaphor varies across industries. The frequency and consequences of anomalies in chemicals, tires, and semiconductors are obviously different, and so is the speed at which the boundary moves — I don't have the data. The other is how fast skill degradation actually happens. Experiments like Endsley's were done in controlled environments; whether an engineer who approves AI recommendations every day can still bring a process back up by hand a few years later — I haven't seen longitudinal results on that.
 
-## 写在后面
+AI is not just replacing tasks. It is forcing companies to re-answer an old question: when something goes wrong, who knows what to do, who has the authority to act, and who is responsible. That question used to be held up by the minds of a few veteran engineers. What holds it up next, I'd like to hear what others think.
 
-这篇笔记从朋友那个问题出发，写到这里，我自己的答案大致是这样的。资深工程师的长尾价值是真的，也确实容易被低估，但不能拿它给个人英雄主义开脱。自动化会让留给人的那部分工作更难，情境感知、技能保持和接管能力都要有人主动去设计。留一个人工审批的环节不等于留住了安全，那个人得有信息、有能力、有权限，还得练过。遗留流程里既有宝贵经验也有技术债，AI 应该帮我们分清楚哪些要提取、哪些要重构。没完没了地打补丁，我不觉得是出路。
+## References
 
-有两件事我拿不准。一是“99% 与 1%”这个比喻在不同行业里差多少。化工、轮胎、半导体的异常频率和后果显然不一样，边界移动的速度也不一样，我手里没有数据。二是技能退化到底多快。Endsley 那类实验是在受控环境里做的，一个每天批准 AI 建议的工程师，几年后还能不能亲手把流程恢复回来，我没见过长期跟踪的结果。
+Titles and publication information of English-language references are kept in the original for verification and citation.
 
-AI 不只是在替代任务。它在逼企业重新回答一个老问题：出了事，谁知道该怎么办，谁有权动手，谁负责。这个问题以前靠几个老工程师的脑子撑着。接下来靠什么，我想听听别人的看法。
+<a id="ref-1"></a>[1] Bainbridge, L. (1983). *Ironies of Automation*. Automatica, 19(6), 775–779. <https://doi.org/10.1016/0005-1098(83)90046-8>
 
-## 参考文献
+<a id="ref-2"></a>[2] Endsley, M. R., & Kiris, E. O. (1995). *The Out-of-the-Loop Performance Problem and Level of Control in Automation*. Human Factors, 37(2), 381–394. <https://doi.org/10.1518/001872095779064555>
 
-英文文献的标题与出版信息保留原文，便于核对与引用。
+<a id="ref-3"></a>[3] NIST. (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. <https://www.nist.gov/itl/ai-risk-management-framework>
 
-<a id="ref-1"></a>【1】 Bainbridge, L. (1983). *Ironies of Automation*. Automatica, 19(6), 775–779. <https://doi.org/10.1016/0005-1098(83)90046-8>
+<a id="ref-4"></a>[4] NIST. (2024). *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*. NIST AI 600-1. <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
 
-<a id="ref-2"></a>【2】 Endsley, M. R., & Kiris, E. O. (1995). *The Out-of-the-Loop Performance Problem and Level of Control in Automation*. Human Factors, 37(2), 381–394. <https://doi.org/10.1518/001872095779064555>
-
-<a id="ref-3"></a>【3】 NIST. (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. <https://www.nist.gov/itl/ai-risk-management-framework>
-
-<a id="ref-4"></a>【4】 NIST. (2024). *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*. NIST AI 600-1. <https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf>
-
-<a id="ref-5"></a>【5】 Avery, A., Dinger, M., & Maier, C. (2026). *Technology-Driven Skill Degradation and Organizational Resilience in the Era of Automation and AI: An Integrated Systematic Review and Research Agenda*. ACM SIGMIS Database, 57(3), 42–80. <https://doi.org/10.1145/3822165.3822168>
+<a id="ref-5"></a>[5] Avery, A., Dinger, M., & Maier, C. (2026). *Technology-Driven Skill Degradation and Organizational Resilience in the Era of Automation and AI: An Integrated Systematic Review and Research Agenda*. ACM SIGMIS Database, 57(3), 42–80. <https://doi.org/10.1145/3822165.3822168>
 
 ---
 
-延伸阅读：[《工程仿真与物理测试：为什么它们不是敌人》](/posts/07-simulation-physical-testing-and-validation.html)
+Further reading: [Engineering Simulation and Physical Testing: Why They Are Not Enemies](/posts/07-simulation-physical-testing-and-validation.html)
