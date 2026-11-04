@@ -92,6 +92,12 @@ def table_cells(line: str) -> list[str]:
 def markdown_to_html(markdown: str, replacements: dict[str, str]) -> str:
     for source, target in replacements.items():
         markdown = markdown.replace(source, target)
+    baseurl = replacements.get("{{ site.baseurl }}", "")
+    markdown = re.sub(
+        r"\{\{\s*['\"](?P<path>/[^'\"]+)['\"]\s*\|\s*relative_url\s*\}\}",
+        lambda match: f"{baseurl}{match.group('path')}",
+        markdown,
+    )
     lines = markdown.replace("\r\n", "\n").split("\n")
     output: list[str] = []
     paragraph: list[str] = []
@@ -229,13 +235,18 @@ def load_config(root: Path) -> dict[str, object]:
 
 def load_collection(root: Path, folder: str, content_type: str) -> list[dict[str, object]]:
     items: list[dict[str, object]] = []
-    for path in (root / folder).glob("*.md"):
-        metadata, body = split_front_matter(path.read_text(encoding="utf-8"))
-        if metadata.get("content_type") != content_type:
-            continue
-        metadata["body"] = body
-        metadata["path"] = path
-        items.append(metadata)
+    collection_roots = [root / folder]
+    localized_root = root / "zh" / folder
+    if localized_root.is_dir():
+        collection_roots.append(localized_root)
+    for collection_root in collection_roots:
+        for path in collection_root.rglob("*.md"):
+            metadata, body = split_front_matter(path.read_text(encoding="utf-8"))
+            if metadata.get("content_type") != content_type:
+                continue
+            metadata["body"] = body
+            metadata["path"] = path
+            items.append(metadata)
     return items
 
 
@@ -295,58 +306,88 @@ def format_period(start_text: str, end_text: str) -> str:
 def render_intelligence_index(
     config: dict[str, object], reports: list[dict[str, object]]
 ) -> tuple[dict[str, object], str]:
-    metadata, body = split_front_matter((INTELLIGENCE_ROOT / "index.md").read_text(encoding="utf-8"))
+    metadata, _ = split_front_matter((INTELLIGENCE_ROOT / "index.md").read_text(encoding="utf-8"))
     reports = sorted(reports, key=lambda item: str(item.get("period_end", "")), reverse=True)
     cards: list[str] = []
-    for report in reports:
+    visible = [item for item in reports if item.get("lang") == "zh-CN"]
+    visible.extend(item for item in reports if not item.get("translation_key"))
+    for report in visible:
+        chinese = report.get("lang") == "zh-CN"
         title = html.escape(str(report.get("title", "Weekly report")))
         permalink = f"{INTELLIGENCE_BASE}{str(report.get('permalink', '/'))}"
-        period = format_period(str(report["period_start"]), str(report["period_end"]))
+        period = f"{report['period_start']}–{report['period_end']}"
         count = html.escape(str(report.get("story_count", "")))
+        languages = (
+            f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a>'
+            f'<span aria-hidden="true">|</span><a lang="en" href="{INTELLIGENCE_BASE}{report["translation_url"]}">English</a></p>'
+            if chinese
+            else f'<p class="report-languages"><a href="{permalink}">English</a></p>'
+        )
+        count_label = f"{count} 条情报" if chinese else f"{count} stories"
         cards.append(
             "      <article class=\"post-preview\">\n"
             f"        <h3><a href=\"{permalink}\">{title}</a></h3>\n"
-            f"        <p class=\"post-meta\">{period} · {count} stories</p>\n"
+            f"        {languages}\n"
+            f"        <p class=\"post-meta\">{period} · {count_label}</p>\n"
             "      </article>"
         )
-    body = re.sub(r"(?m)^\{% assign weekly_reports = .*?%\}\s*", "", body)
-    body = re.sub(
-        r"(?s)\s*\{% for report in weekly_reports %\}.*?\{% endfor %\}",
-        "\n" + "\n".join(cards) + "\n",
-        body,
-        count=1,
-    )
-    for source, target in local_replacements(config).items():
-        body = body.replace(source, target)
+    body = f'''<header class="blog-intro">
+  <h1>轮胎与橡胶情报</h1>
+  <div class="intro-notes">
+    <p>本项目每周整理全球轮胎与橡胶行业的公开来源情报，由 AI 辅助收集并经人工审核。报告按照微笑曲线的五个领域组织，并特别关注中国轮胎行业。项目动机、框架和来源策略见<a href="{INTELLIGENCE_BASE}/zh/about.html">关于页面</a>。</p>
+    <p lang="en">Weekly public-source intelligence on the global tire and rubber industry, collected with AI assistance and reviewed by a human.</p>
+  </div>
+</header>
+<section class="post-section" aria-labelledby="weekly-title">
+  <h2 id="weekly-title">每周情报</h2>
+  <div class="post-list">
+{chr(10).join(cards)}
+  </div>
+</section>'''
     return metadata, body
 
 
 def render_engineering_index(
     config: dict[str, object], reports: list[dict[str, object]]
 ) -> tuple[dict[str, object], str]:
-    metadata, body = split_front_matter((ENGINEERING_ROOT / "index.md").read_text(encoding="utf-8"))
+    metadata, _ = split_front_matter((ENGINEERING_ROOT / "index.md").read_text(encoding="utf-8"))
     reports = sorted(reports, key=lambda item: str(item.get("period_end", "")), reverse=True)
     cards: list[str] = []
-    for report in reports:
+    visible = [item for item in reports if item.get("lang") == "zh-CN"]
+    visible.extend(item for item in reports if not item.get("translation_key"))
+    for report in visible:
+        chinese = report.get("lang") == "zh-CN"
         title = html.escape(str(report.get("title", "Monthly report")))
         permalink = f"{ENGINEERING_BASE}{str(report.get('permalink', '/'))}"
-        period = format_period(str(report["period_start"]), str(report["period_end"]))
+        period = f"{report['period_start']}–{report['period_end']}"
         count = html.escape(str(report.get("story_count", "")))
+        languages = (
+            f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a>'
+            f'<span aria-hidden="true">|</span><a lang="en" href="{ENGINEERING_BASE}{report["translation_url"]}">English</a></p>'
+            if chinese
+            else f'<p class="report-languages"><a href="{permalink}">English</a></p>'
+        )
+        count_label = f"{count} 篇资料" if chinese else f"{count} stories"
         cards.append(
             "      <article class=\"post-preview\">\n"
             f"        <h3><a href=\"{permalink}\">{title}</a></h3>\n"
-            f"        <p class=\"post-meta\">{period} · {count} stories</p>\n"
+            f"        {languages}\n"
+            f"        <p class=\"post-meta\">{period} · {count_label}</p>\n"
             "      </article>"
         )
-    body = re.sub(r"(?m)^\{% assign monthly_reports = .*?%\}\s*", "", body)
-    body = re.sub(
-        r"(?s)\s*\{% for report in monthly_reports %\}.*?\{% endfor %\}",
-        "\n" + "\n".join(cards) + "\n",
-        body,
-        count=1,
-    )
-    for source, target in local_replacements(config).items():
-        body = body.replace(source, target)
+    body = f'''<header class="blog-intro">
+  <h1>工程 AI 情报</h1>
+  <div class="intro-notes">
+    <p>本项目每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。范围与来源方法见<a href="{ENGINEERING_BASE}/zh/about.html">关于页面</a>。</p>
+    <p lang="en">Monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
+  </div>
+</header>
+<section class="post-section" aria-labelledby="monthly-title">
+  <h2 id="monthly-title">月度情报</h2>
+  <div class="post-list">
+{chr(10).join(cards)}
+  </div>
+</section>'''
     return metadata, body
 
 
@@ -360,7 +401,9 @@ def render_layout(
     baseurl = str(config.get("baseurl", ""))
     site_title = str(config.get("title", "Qian Li"))
     page_title = str(metadata.get("title", ""))
-    html_title = site_title if page_title == "Home" else f"{page_title} · {site_title}"
+    page_lang = str(metadata.get("lang", config.get("lang", "en")))
+    chinese = page_lang == "zh-CN"
+    html_title = site_title if page_title in {"Home", "首页"} else f"{page_title} · {site_title}"
     description = str(metadata.get("description", config.get("description", "")))
     is_article = metadata.get("page_class") == "article-page" or "/posts/" in page_url or "/reports/" in page_url
     body_class = ' class="article-page"' if is_article else ""
@@ -373,48 +416,80 @@ def render_layout(
         ' aria-current="page"' if section == "engineering" and nav != "about" else ""
     )
     if section == "intelligence":
-        about_href = f"{INTELLIGENCE_BASE}/about.html"
+        about_href = f"{INTELLIGENCE_BASE}{'/zh' if chinese else ''}/about.html"
+        section_base = INTELLIGENCE_BASE
     elif section == "engineering":
-        about_href = f"{ENGINEERING_BASE}/about.html"
+        about_href = f"{ENGINEERING_BASE}{'/zh' if chinese else ''}/about.html"
+        section_base = ENGINEERING_BASE
     else:
         about_href = "/about.html"
+        section_base = ""
     about_current = ' aria-current="page"' if nav == "about" else ""
     year = date.today().year
     related = ""
     if metadata.get("related_url"):
         related_url = str(metadata["related_url"])
         related_title = html.escape(str(metadata.get("related_title", "Related reading")))
-        related = f'<aside class="related-reading"><strong>Related:</strong> <a href="{related_url}">{related_title}</a></aside>'
+        related_label = "相关阅读：" if chinese else "Related:"
+        related = f'<aside class="related-reading"><strong>{related_label}</strong> <a href="{related_url}">{related_title}</a></aside>'
+    translation_url = metadata.get("translation_url")
+    alternate = ""
+    language_switch = ""
+    if translation_url:
+        translation_href = f"{section_base}{translation_url}"
+        alternate_lang = "en" if chinese else "zh-CN"
+        alternate = f'<link rel="alternate" hreflang="{alternate_lang}" href="{translation_href}">'
+        if chinese:
+            language_switch = f'<div class="page-width language-switch" aria-label="语言切换"><span aria-current="page">中文</span><span aria-hidden="true">|</span><a lang="en" href="{translation_href}">English</a></div>'
+        else:
+            language_switch = f'<div class="page-width language-switch" aria-label="Language switch"><a lang="zh-CN" href="{translation_href}">中文</a><span aria-hidden="true">|</span><span aria-current="page">English</span></div>'
+    skip_label = "跳至正文" if chinese else "Skip to content"
+    nav_label = "主导航" if chinese else "Primary navigation"
+    technical_label = "技术随笔" if chinese else "Technical thoughts"
+    intelligence_label = "轮胎情报" if chinese else "Tire intelligence"
+    engineering_label = "工程 AI" if chinese else "Engineering AI"
+    about_label = "关于" if chinese else "About"
+    if chinese:
+        scope_note = "<p class=\"site-scope-note\"><strong>范围说明：</strong>本项目观察公开信号，因此公开发布活跃的机构会被更多收录。没有公开信号并不等于没有相关活动。</p>"
+        footer_text = f"© {year} Qian Li · 技术随笔与公开来源情报。"
+    else:
+        scope_note = '<p class="site-scope-note"><strong>Scope note:</strong> This project observes public signals, which overrepresent publication-active organizations. Absence of a public signal does not prove inactivity.</p>'
+        footer_text = f"© {year} Qian Li · Technical thoughts and public-source intelligence."
     return f"""<!doctype html>
-<html lang="{html.escape(str(config.get('lang', 'en')))}">
+<html lang="{html.escape(page_lang)}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <title>{html.escape(html_title)}</title>
     <meta name="description" content="{html.escape(description, quote=True)}">
+    <link rel="canonical" href="{html.escape(page_url, quote=True)}">
+    <link rel="alternate" hreflang="{html.escape(page_lang)}" href="{html.escape(page_url, quote=True)}">
+    {alternate}
     <link rel="stylesheet" href="{baseurl}/assets/css/site.css">
   </head>
   <body{body_class}>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{skip_label}</a>
     <header class="site-header">
       <div class="page-width header-inner">
         <a class="site-name" href="/">Qian Li's Notes</a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/#technical-essays"{technical_current}>Technical thoughts</a>
-          <a href="{INTELLIGENCE_BASE}/"{intelligence_current}>Tire intelligence</a>
-          <a href="{ENGINEERING_BASE}/"{engineering_current}>Engineering AI</a>
-          <a href="{about_href}"{about_current}>About</a>
+        <nav class="site-nav" aria-label="{nav_label}">
+          <a href="/#technical-essays"{technical_current}>{technical_label}</a>
+          <a href="{INTELLIGENCE_BASE}/"{intelligence_current}>{intelligence_label}</a>
+          <a href="{ENGINEERING_BASE}/"{engineering_current}>{engineering_label}</a>
+          <a href="{about_href}"{about_current}>{about_label}</a>
         </nav>
       </div>
     </header>
+    {language_switch}
     <main id="main-content" class="page-width main-content">
 {content}
 {related}
     </main>
     <footer class="site-footer">
       <div class="page-width">
-        <p>© {year} Qian Li · Technical thoughts and public-source intelligence.</p>
+        {scope_note}
+        <p>{footer_text}</p>
       </div>
     </footer>
   </body>
@@ -480,6 +555,15 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 render_layout(intelligence_config, metadata, content, path, "intelligence")
             )
             return
+        if normalized == f"{INTELLIGENCE_BASE}/zh/about.html":
+            metadata, body = split_front_matter(
+                (INTELLIGENCE_ROOT / "zh" / "about.md").read_text(encoding="utf-8")
+            )
+            content = markdown_to_html(body, local_replacements(intelligence_config))
+            self.send_page(
+                render_layout(intelligence_config, metadata, content, path, "intelligence")
+            )
+            return
         for report in reports:
             permalink = f"{INTELLIGENCE_BASE}{str(report.get('permalink', '/')).rstrip('/')}"
             if normalized == permalink:
@@ -500,6 +584,15 @@ class PreviewHandler(BaseHTTPRequestHandler):
         if normalized == f"{ENGINEERING_BASE}/about.html":
             metadata, body = split_front_matter(
                 (ENGINEERING_ROOT / "about.md").read_text(encoding="utf-8")
+            )
+            content = markdown_to_html(body, local_replacements(engineering_config))
+            self.send_page(
+                render_layout(engineering_config, metadata, content, path, "engineering")
+            )
+            return
+        if normalized == f"{ENGINEERING_BASE}/zh/about.html":
+            metadata, body = split_front_matter(
+                (ENGINEERING_ROOT / "zh" / "about.md").read_text(encoding="utf-8")
             )
             content = markdown_to_html(body, local_replacements(engineering_config))
             self.send_page(
