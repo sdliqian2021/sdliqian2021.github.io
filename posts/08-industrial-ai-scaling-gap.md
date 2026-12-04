@@ -20,7 +20,7 @@ topics:
 
 # Why Industrial AI Is Hard to Scale: From Proof of Concept to Production Value
 
-_Last updated: 2026-10-01_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 ## Preface
 

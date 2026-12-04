@@ -1,7 +1,8 @@
 ---
 layout: default
-title: Home
-description: Qian Li's learning thoughts on Industrial AI, simulation, digital twins, and the tire industry.
+title: 首页
+description: Qian Li 关于工业 AI、仿真、数字孪生与轮胎行业的学习思考。
+lang: zh-CN
 nav: home
 ---
 

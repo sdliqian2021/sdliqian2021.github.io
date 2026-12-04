@@ -20,7 +20,7 @@ topics:
 
 # What Is Industrial AI: From Business Automation to Decisions on Physical Systems
 
-_Last updated: 2026-10-01_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 ## A Few Words Up Front
 

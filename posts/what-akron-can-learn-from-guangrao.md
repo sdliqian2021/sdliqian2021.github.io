@@ -15,7 +15,7 @@ page_class: article-page
 
 # Topic 7: What Akron Tire Companies Can Learn from Guangrao
 
-_Last updated: 2026-07-09 12:40 America/New_York (UTC-04:00)_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 ## 1. Purpose
 

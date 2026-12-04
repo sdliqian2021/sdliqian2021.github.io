@@ -15,7 +15,7 @@ page_class: article-page
 
 # The AI Productivity Paradox: Why Individual AI Productivity Rises Faster Than Company Productivity
 
-_Last updated: 2026-07-09 12:40 America/New_York (UTC-04:00)_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 **Combined from:**
 

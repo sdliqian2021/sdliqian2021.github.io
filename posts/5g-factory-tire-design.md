@@ -15,7 +15,7 @@ page_class: article-page
 
 # How a 5G Factory Can Help the Tire Design Process
 
-_Last updated: 2026-07-09 12:40 America/New_York (UTC-04:00)_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 ## Recent Literature and Media Review: China Tire Digitalization, 2024-2026
 

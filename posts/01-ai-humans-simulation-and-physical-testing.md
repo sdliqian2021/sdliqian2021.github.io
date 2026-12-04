@@ -21,7 +21,7 @@ topics:
 
 # Industrial AI and the Long Tail: Why Senior Engineers Still Matter
 
-_Last updated: 2026-10-01_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 ## Preface
 

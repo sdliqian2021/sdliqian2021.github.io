@@ -20,7 +20,7 @@ topics:
 
 # Engineering Simulation and Physical Testing: Why They Are Not Enemies
 
-_Last updated: 2026-10-01_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 ## Preface
 

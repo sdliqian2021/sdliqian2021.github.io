@@ -20,7 +20,7 @@ topics:
 
 # Governable Industrial AI Agents: How to Divide Responsibility Between the LLM, the Digital Twin, and People
 
-_Last updated: 2026-10-01_
+_Last updated: {{ page.updated | date: "%Y-%m-%d" }}_
 
 ## Before We Start
 
