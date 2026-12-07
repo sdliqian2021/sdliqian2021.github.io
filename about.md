@@ -13,17 +13,21 @@ page_class: article-page
 
 This site brings together my thoughts on different areas of interest.
 
-## Technical essays and notes
+## Technical thoughts
 
-The main blog logs ideas and my thoughts about Modeling and Simulations, digital twins, Industrial AI, and the Tire and Rubber Industry. Every essay is written in Chinese first and published together with an English companion version; use the language switch at the top of each page to move between them.
+The main blog logs ideas and my thoughts about Modeling and Simulations, digital twins, Industrial AI, and the Tire and Rubber Industry. It gathers all of my technical analysis across every area. The tire-related pieces are also collected on the Tire & Rubber Intelligence site, and the Industrial-AI-related pieces on the Engineering AI Intelligence site. Every essay is written in Chinese first and published together with an English companion version; use the language switch at the top of each page to move between them.
 
 ## Tire & Rubber Intelligence
 
-[Tire & Rubber Intelligence]({{ site.tire_intelligence_url }}/) is the specialized industry observation.
+[Tire & Rubber Intelligence]({{ site.tire_intelligence_url }}/) is the specialized industry observation. Its home page first gathers all tire-related technical thoughts - my own analysis - and then lists the weekly public-source reports.
 
 ## Engineering AI Intelligence
 
-[Engineering AI Intelligence]({{ site.engineering_ai_url }}/) is the monthly public-source literature review on AI in engineering work, modeling, simulation, and digital twins.
+[Engineering AI Intelligence]({{ site.engineering_ai_url }}/) is the monthly public-source literature review on AI in engineering work, modeling, simulation, and digital twins. Its home page likewise gathers all Industrial-AI-related technical thoughts before the monthly reports.
+
+## Open-source projects
+
+[Open projects]({{ site.primary_site_url }}/projects.html) records side projects I want to build in the open when time allows, such as an AI robot lamp and a personal digital twin presenter.
 
 ## Disclaimer
 

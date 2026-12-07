@@ -3,16 +3,30 @@
 This public repository is the umbrella GitHub Pages site for Qian Li's
 technical blogs.
 
-- Technical essays are published directly from this repository. Every essay is
-  written in Chinese first and published as a bilingual pair: the Chinese page
-  under `/zh/posts/` and the English page under `/posts/`. Each page links to
-  its companion through the language switch.
+The public architecture has four sections, shared by the navigation of all
+three repositories:
+
+- Technical thoughts (技术随想) are published directly from this repository and
+  gather all of the author's analysis — standalone essays as well as pieces
+  that grew out of the opening commentary in the intelligence reports. Every
+  essay is written in Chinese first and published as a bilingual pair: the
+  Chinese page under `/zh/posts/` and the English page under `/posts/`. Each
+  page links to its companion through the language switch.
 - Tire & Rubber Intelligence remains a separate project site at
-  `/tire-and-rubber-weekly-intelligence-report/`.
+  `/tire-and-rubber-weekly-intelligence-report/`. Its home page first gathers
+  all tire-related technical thoughts (driven by that repository's
+  `_data/related_essays.json`) and then lists the weekly reports.
 - Engineering AI Intelligence remains a separate project site at
-  `/engineering-ai-monthly-intelligence/`.
-- Shared navigation and visual styling connect the three sites without
-  combining their private editorial workflows.
+  `/engineering-ai-monthly-intelligence/`. Its home page likewise gathers all
+  Industrial-AI-related technical thoughts (its own
+  `_data/related_essays.json`) before the monthly reports.
+- Open projects (开源项目) is a bilingual page pair (`/projects.html`,
+  `/zh/projects.html`) in this repository that records open-source side
+  projects the author wants to build in the open (AI robot lamp, personal
+  digital twin presenter). The homepage lists them in a dedicated section.
+
+Shared navigation and visual styling connect the three sites without
+combining their private editorial workflows.
 
 Only publication-ready files belong here. Working notes and private assets are
 maintained in the separate Industrial AI workspace. A single named essay pair is
@@ -46,6 +60,15 @@ The navigation stays local. Save a homepage, article, report, layout, or CSS
 change and refresh the browser. Press `Ctrl+C` to stop. No commit, push, deploy,
 or story-index change occurs.
 
-## To do List
+## Related technical thoughts convention
 
-- 在每篇信息文章的前面加入一些自己的讨论
+Technical thoughts (essays) are always published in this repository. Each
+intelligence repository keeps a curated list of the essays related to its
+domain in `_data/related_essays.json`; its homepage renders that list as a
+"技术随想" section above the report list. When a new tire-related or
+Industrial-AI-related essay is published here, add a matching entry to the
+corresponding intelligence repository's data file. Each entry carries `date`,
+`title_zh`/`url_zh`/`description_zh` (when a Chinese page exists), and
+`title_en`/`url_en` (plus `description_en` for English-only legacy essays).
+URLs are root-relative main-site paths such as `/zh/posts/example.html`; the
+templates prefix them with `site.primary_site_url`.

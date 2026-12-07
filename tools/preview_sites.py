@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import mimetypes
 import re
 import threading
@@ -250,6 +251,45 @@ def load_collection(root: Path, folder: str, content_type: str) -> list[dict[str
     return items
 
 
+def load_related_essays(root: Path) -> list[dict[str, object]]:
+    data_file = root / "_data" / "related_essays.json"
+    if not data_file.is_file():
+        return []
+    return json.loads(data_file.read_text(encoding="utf-8"))
+
+
+def related_essay_cards(essays: list[dict[str, object]]) -> str:
+    cards: list[str] = []
+    for essay in essays:
+        date_text = html.escape(str(essay.get("date", "")))
+        if essay.get("url_zh"):
+            title = html.escape(str(essay.get("title_zh", "")))
+            url_zh = html.escape(str(essay["url_zh"]), quote=True)
+            url_en = html.escape(str(essay.get("url_en", "")), quote=True)
+            description = str(essay.get("description_zh", ""))
+            heading = f'<h3><a href="{url_zh}">{title}</a></h3>'
+            languages = (
+                f'<p class="report-languages"><a lang="zh-CN" href="{url_zh}">中文</a>'
+                f'<span aria-hidden="true">|</span><a lang="en" href="{url_en}">English</a></p>'
+            )
+        else:
+            title = html.escape(str(essay.get("title_en", "")))
+            url_en = html.escape(str(essay.get("url_en", "")), quote=True)
+            description = str(essay.get("description_en", ""))
+            heading = f'<h3 lang="en"><a href="{url_en}">{title}</a></h3>'
+            languages = f'<p class="report-languages"><a lang="en" href="{url_en}">English</a></p>'
+        description_line = f"        <p>{html.escape(description)}</p>\n" if description else ""
+        cards.append(
+            "      <article class=\"post-preview\">\n"
+            f"        {heading}\n"
+            f"        {languages}\n"
+            f"{description_line}"
+            f"        <p class=\"post-meta\">{date_text}</p>\n"
+            "      </article>"
+        )
+    return chr(10).join(cards)
+
+
 def local_replacements(config: dict[str, object]) -> dict[str, str]:
     return {
         "{{ site.primary_site_url }}": "",
@@ -297,15 +337,31 @@ def render_main_index(config: dict[str, object], essays: list[dict[str, object]]
     body = f'''<header class="blog-intro">
   <h1>欢迎来到 Qian 的博客</h1>
   <div class="intro-notes">
-    <p>你好，我是 Qian Li。我在这里记录自己对轮胎行业、工业 AI、工程仿真与数字孪生的思考。每篇文章都提供中文和 English 两个版本。</p>
-    <p lang="en">Hi, I am Qian Li. I use this blog to document my thoughts on the tire industry, Industrial AI, engineering simulations, and digital twins. Every essay is available in both Chinese and English.</p>
+    <p>你好，我是 Qian Li。我在这里记录自己对轮胎行业、工业 AI、工程仿真与数字孪生的思考。本页的技术随想汇总我在所有领域的分析与想法；其中轮胎相关的随想同时汇集在<a href="{INTELLIGENCE_BASE}/">轮胎情报</a>站点，工业 AI 相关的随想同时汇集在<a href="{ENGINEERING_BASE}/">工程 AI</a>站点。每篇文章都提供中文和 English 两个版本。</p>
+    <p lang="en">Hi, I am Qian Li. I use this blog to document my thoughts on the tire industry, Industrial AI, engineering simulations, and digital twins. Technical thoughts on this page gathers all of my analysis across every area; the tire-related pieces are also collected on the Tire Intelligence site, and the Industrial-AI-related pieces on the Engineering AI site. Every essay is available in both Chinese and English.</p>
   </div>
 </header>
 <section id="technical-essays" class="post-section" aria-labelledby="technical-essays-title">
-  <h2 id="technical-essays-title">技术随笔 · Technical thoughts</h2>
+  <h2 id="technical-essays-title">技术随想 · Technical thoughts</h2>
   <div class="post-list">
 {chr(10).join(cards)}
   </div>
+</section>
+<section id="open-projects" class="post-section" aria-labelledby="open-projects-title">
+  <h2 id="open-projects-title">开源项目 · Open-source projects</h2>
+  <div class="post-list">
+      <article class="post-preview">
+        <h3><a href="/zh/projects.html#ai-robot-lamp">AI 机器人台灯</a></h3>
+        <p>一盏会看、会听、会动的桌面台灯：用多模态 AI 感知环境，用拟人化的动作与人交互。</p>
+        <p class="post-meta">构想阶段 · Concept stage</p>
+      </article>
+      <article class="post-preview">
+        <h3><a href="/zh/projects.html#personal-digital-twin">个人数字孪生主播</a></h3>
+        <p>为自己建一个数字分身，让它代替我出镜，播报我整理的轮胎与工程 AI 内容。</p>
+        <p class="post-meta">构想阶段 · Concept stage</p>
+      </article>
+  </div>
+  <p class="archive-link"><a href="/zh/projects.html">查看全部开源项目 →</a></p>
 </section>'''
     for source, target in local_replacements(config).items():
         body = body.replace(source, target)
@@ -350,13 +406,21 @@ def render_intelligence_index(
             f"        <p class=\"post-meta\">{period} · {count_label}</p>\n"
             "      </article>"
         )
+    related = related_essay_cards(load_related_essays(INTELLIGENCE_ROOT))
     body = f'''<header class="blog-intro">
   <h1>轮胎与橡胶情报</h1>
   <div class="intro-notes">
-    <p>本项目每周整理全球轮胎与橡胶行业的公开来源情报，由 AI 辅助收集并经人工审核。报告按照微笑曲线的五个领域组织，并特别关注中国轮胎行业。项目动机、框架和来源策略见<a href="{INTELLIGENCE_BASE}/zh/about.html">关于页面</a>。</p>
-    <p lang="en">Weekly public-source intelligence on the global tire and rubber industry, collected with AI assistance and reviewed by a human.</p>
+    <p>本页首先汇集与轮胎与橡胶行业相关的全部技术随想——我自己的分析与判断，也是本站最重要的部分；随后是每周整理的全球轮胎与橡胶行业公开来源情报，由 AI 辅助收集并经人工审核，并特别关注中国轮胎行业。项目动机、框架和来源策略见<a href="{INTELLIGENCE_BASE}/zh/about.html">关于页面</a>。</p>
+    <p lang="en">All tire-related technical thoughts — the author's own analysis — come first, followed by weekly public-source intelligence on the global tire and rubber industry, collected with AI assistance and reviewed by a human.</p>
   </div>
 </header>
+<section class="post-section" aria-labelledby="essays-title">
+  <h2 id="essays-title">技术随想</h2>
+  <p>与轮胎与橡胶行业相关的全部技术随想，发表于<a href="/">主博客</a>。</p>
+  <div class="post-list">
+{related}
+  </div>
+</section>
 <section class="post-section" aria-labelledby="weekly-title">
   <h2 id="weekly-title">每周情报</h2>
   <div class="post-list">
@@ -394,13 +458,21 @@ def render_engineering_index(
             f"        <p class=\"post-meta\">{period} · {count_label}</p>\n"
             "      </article>"
         )
+    related = related_essay_cards(load_related_essays(ENGINEERING_ROOT))
     body = f'''<header class="blog-intro">
   <h1>工程 AI 情报</h1>
   <div class="intro-notes">
-    <p>本项目每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。范围与来源方法见<a href="{ENGINEERING_BASE}/zh/about.html">关于页面</a>。</p>
-    <p lang="en">Monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
+    <p>本页首先汇集与工业 AI、工程仿真和数字孪生相关的全部技术随想——我自己的分析与判断，也是本站最重要的部分；随后是每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。范围与来源方法见<a href="{ENGINEERING_BASE}/zh/about.html">关于页面</a>。</p>
+    <p lang="en">All Industrial-AI-related technical thoughts — the author's own analysis — come first, followed by the monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
   </div>
 </header>
+<section class="post-section" aria-labelledby="essays-title">
+  <h2 id="essays-title">技术随想</h2>
+  <p>与工业 AI、工程仿真和数字孪生相关的全部技术随想，发表于<a href="/">主博客</a>。</p>
+  <div class="post-list">
+{related}
+  </div>
+</section>
 <section class="post-section" aria-labelledby="monthly-title">
   <h2 id="monthly-title">月度情报</h2>
   <div class="post-list">
@@ -464,13 +536,16 @@ def render_layout(
             language_switch = f'<div class="page-width language-switch" aria-label="Language switch"><a lang="zh-CN" href="{translation_href}">中文</a><span aria-hidden="true">|</span><span aria-current="page">English</span></div>'
     skip_label = "跳至正文" if chinese else "Skip to content"
     nav_label = "主导航" if chinese else "Primary navigation"
-    technical_label = "技术随笔" if chinese else "Technical thoughts"
+    technical_label = "技术随想" if chinese else "Technical thoughts"
     intelligence_label = "轮胎情报" if chinese else "Tire intelligence"
     engineering_label = "工程 AI" if chinese else "Engineering AI"
+    projects_label = "开源项目" if chinese else "Open projects"
+    projects_href = f"{'/zh' if chinese else ''}/projects.html"
+    projects_current = ' aria-current="page"' if nav == "projects" else ""
     about_label = "关于" if chinese else "About"
     if chinese:
         scope_note = "<p class=\"site-scope-note\"><strong>范围说明：</strong>本项目观察公开信号，因此公开发布活跃的机构会被更多收录。没有公开信号并不等于没有相关活动。</p>"
-        footer_text = f"© {year} Qian Li · 技术随笔与公开来源情报。"
+        footer_text = f"© {year} Qian Li · 技术随想与公开来源情报。"
     else:
         scope_note = '<p class="site-scope-note"><strong>Scope note:</strong> This project observes public signals, which overrepresent publication-active organizations. Absence of a public signal does not prove inactivity.</p>'
         footer_text = f"© {year} Qian Li · Technical thoughts and public-source intelligence."
@@ -496,6 +571,7 @@ def render_layout(
           <a href="/#technical-essays"{technical_current}>{technical_label}</a>
           <a href="{INTELLIGENCE_BASE}/"{intelligence_current}>{intelligence_label}</a>
           <a href="{ENGINEERING_BASE}/"{engineering_current}>{engineering_label}</a>
+          <a href="{projects_href}"{projects_current}>{projects_label}</a>
           <a href="{about_href}"{about_current}>{about_label}</a>
         </nav>
       </div>
@@ -556,6 +632,20 @@ class PreviewHandler(BaseHTTPRequestHandler):
         if normalized == "/zh/about.html":
             metadata, body = split_front_matter(
                 (MAIN_ROOT / "zh" / "about.md").read_text(encoding="utf-8")
+            )
+            content = markdown_to_html(body, local_replacements(main_config))
+            self.send_page(render_layout(main_config, metadata, content, path, "main"))
+            return
+        if normalized == "/projects.html":
+            metadata, body = split_front_matter(
+                (MAIN_ROOT / "projects.md").read_text(encoding="utf-8")
+            )
+            content = markdown_to_html(body, local_replacements(main_config))
+            self.send_page(render_layout(main_config, metadata, content, path, "main"))
+            return
+        if normalized == "/zh/projects.html":
+            metadata, body = split_front_matter(
+                (MAIN_ROOT / "zh" / "projects.md").read_text(encoding="utf-8")
             )
             content = markdown_to_html(body, local_replacements(main_config))
             self.send_page(render_layout(main_config, metadata, content, path, "main"))
