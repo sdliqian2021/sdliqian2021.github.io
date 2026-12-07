@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Open Projects
-description: Side projects I want to build in the open, slowly - an AI robot lamp, a personal digital twin presenter, and more.
+description: Side projects I want to build in the open, slowly - an expressive AI robotic lamp and a personal digital twin for short videos.
 lang: en
 translation_key: blog-projects
 translation_url: /zh/projects.html
@@ -11,27 +11,26 @@ page_class: article-page
 
 # Open-Source Projects
 
-This page records side projects that I find genuinely interesting and intend to build in the open. Unlike the intelligence projects and technical essays, they have no schedule and no delivery pressure - they exist out of curiosity and the joy of building. My time for them is limited right now, so progress will be slow, but the ideas, designs, and code will be published step by step.
+This page records side projects that I find genuinely interesting and intend to build in the open. Unlike the intelligence projects and technical thoughts, they have no schedule and no delivery pressure - they exist out of curiosity and the joy of building. My time for them is limited right now, so progress will be slow, but the ideas, designs, and code will be published step by step.
 
-<h2 id="ai-robot-lamp">AI Robot Lamp</h2>
+<h2 id="ai-robot-lamp">Expressive AI Robotic Lamp</h2>
 
-**Status: concept stage**
+**Status: roadmap in place, progressing slowly**
 
-A desk lamp that can see, listen, and move - inspired by the hopping Pixar lamp. Key ideas:
+An expressive AI robotic lamp inspired by LeLamp. It is more than a lamp - it is a reusable research platform for children-AI play, embodied interaction, and simulation-driven product design, aimed at children of roughly 6-10 years old.
 
-- Use a camera and microphone to perceive the desk environment, with a multimodal model interpreting what is going on;
-- Use a few servos for lifelike motions - looking up, nodding, turning - so the light follows a person's attention;
-- Explore the smallest warm form of human-machine interaction: how much "emotion" can one lamp express?
+- The lamp interacts with children through motion, voice, and vision; it is mechanically expressive, relatively simple, and easy to prototype;
+- Numerical simulation and digital-twin methods are built into the development loop: play hypothesis, simulation and virtual prototyping, rapid physical prototyping, observation and data from real child interaction, then the next iteration.
 
-<h2 id="personal-digital-twin">Personal Digital Twin Presenter</h2>
+<h2 id="personal-digital-twin">Personal Digital Twin for Short Videos</h2>
 
-**Status: concept stage**
+**Status: plan finalized, not yet started**
 
-Build a digital twin of myself that can appear on camera and present on my behalf. Key ideas:
+Build a digital twin of myself: given a script in Chinese or a regional dialect, the system automatically generates a short video in which my digital likeness presents it in my own voice and the target dialect.
 
-- Create a bilingual (Chinese and English) digital likeness based on my own appearance and voice;
-- Let it present content I curate myself, such as highlights from the tire weekly and the Engineering AI monthly reports;
-- Extend the digital-twin concept, familiar from industry, to a person - and explore the boundaries and ethics along the way.
+- Three decoupled modules: a voice twin (my voice plus the dialect), a visual twin (natural lip-sync and expression on camera), and a production pipeline from script to publishable video;
+- The route is to establish a quality benchmark with commercial products first, then approach it with open-source models deployed on rented cloud GPUs;
+- Short scripted videos come first; no live streaming for now. Dialect authenticity is the top priority.
 
 ## How to follow
 

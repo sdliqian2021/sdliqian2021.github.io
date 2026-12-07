@@ -28,7 +28,7 @@ page_class: article-page
 
 ## 开源项目
 
-[开源项目]({{ site.primary_site_url }}/zh/projects.html)：记录我有兴趣以开源方式慢慢做的业余项目，例如 AI 机器人台灯和个人数字孪生主播。
+[开源项目]({{ site.primary_site_url }}/zh/projects.html)：记录我有兴趣以开源方式慢慢做的业余项目，例如表现力 AI 机器人台灯和个人数字孪生短视频。
 
 ## 免责声明
 

@@ -27,7 +27,7 @@ The main blog logs ideas and my thoughts about Modeling and Simulations, digital
 
 ## Open-source projects
 
-[Open projects]({{ site.primary_site_url }}/projects.html) records side projects I want to build in the open when time allows, such as an AI robot lamp and a personal digital twin presenter.
+[Open projects]({{ site.primary_site_url }}/projects.html) records side projects I want to build in the open when time allows, such as an expressive AI robotic lamp and a personal digital twin for short videos.
 
 ## Disclaimer
 

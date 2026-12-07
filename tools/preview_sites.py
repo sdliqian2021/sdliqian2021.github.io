@@ -351,14 +351,14 @@ def render_main_index(config: dict[str, object], essays: list[dict[str, object]]
   <h2 id="open-projects-title">开源项目 · Open-source projects</h2>
   <div class="post-list">
       <article class="post-preview">
-        <h3><a href="/zh/projects.html#ai-robot-lamp">AI 机器人台灯</a></h3>
-        <p>一盏会看、会听、会动的桌面台灯：用多模态 AI 感知环境，用拟人化的动作与人交互。</p>
-        <p class="post-meta">构想阶段 · Concept stage</p>
+        <h3><a href="/zh/projects.html#ai-robot-lamp">表现力 AI 机器人台灯</a></h3>
+        <p>受 LeLamp 启发的表现力机器人台灯：面向儿童的具身 AI 互动平台，把仿真与数字孪生融入产品开发闭环。</p>
+        <p class="post-meta">已有路线图 · Roadmap in place</p>
       </article>
       <article class="post-preview">
-        <h3><a href="/zh/projects.html#personal-digital-twin">个人数字孪生主播</a></h3>
-        <p>为自己建一个数字分身，让它代替我出镜，播报我整理的轮胎与工程 AI 内容。</p>
-        <p class="post-meta">构想阶段 · Concept stage</p>
+        <h3><a href="/zh/projects.html#personal-digital-twin">个人数字孪生短视频</a></h3>
+        <p>输入口播文稿，自动生成由本人数字分身出镜、使用本人音色和目标方言讲述的短视频。</p>
+        <p class="post-meta">计划已定稿，待启动 · Plan finalized</p>
       </article>
   </div>
   <p class="archive-link"><a href="/zh/projects.html">查看全部开源项目 →</a></p>

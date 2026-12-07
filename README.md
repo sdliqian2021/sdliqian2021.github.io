@@ -22,8 +22,9 @@ three repositories:
   `_data/related_essays.json`) before the monthly reports.
 - Open projects (开源项目) is a bilingual page pair (`/projects.html`,
   `/zh/projects.html`) in this repository that records open-source side
-  projects the author wants to build in the open (AI robot lamp, personal
-  digital twin presenter). The homepage lists them in a dedicated section.
+  projects the author wants to build in the open (expressive AI robotic lamp,
+  personal digital twin for short videos). The homepage lists them in a
+  dedicated section.
 
 Shared navigation and visual styling connect the three sites without
 combining their private editorial workflows.
@@ -68,7 +69,7 @@ domain in `_data/related_essays.json`; its homepage renders that list as a
 "技术随想" section above the report list. When a new tire-related or
 Industrial-AI-related essay is published here, add a matching entry to the
 corresponding intelligence repository's data file. Each entry carries `date`,
-`title_zh`/`url_zh`/`description_zh` (when a Chinese page exists), and
-`title_en`/`url_en` (plus `description_en` for English-only legacy essays).
+`title_zh`, `url_zh`, `description_zh`, and the English companion's
+`title_en`/`url_en`; every listed essay is a Chinese-first bilingual pair.
 URLs are root-relative main-site paths such as `/zh/posts/example.html`; the
 templates prefix them with `site.primary_site_url`.
