@@ -12,6 +12,12 @@ three repositories:
   essay is written in Chinese first and published as a bilingual pair: the
   Chinese page under `/zh/posts/` and the English page under `/posts/`. Each
   page links to its companion through the language switch.
+- Reading language: the site opens in English. The root homepage (`/`) and
+  every listing show the English card of each pair with an `English | 中文`
+  link row, and the language switch at the top of every page leads to the
+  Chinese companion. The Chinese homepage lives at `/zh/` and lists the same
+  essays in Chinese. Authoring order is unchanged: Chinese is always written
+  and reviewed first, and the English page is derived from it.
 - Tire & Rubber Intelligence remains a separate project site at
   `/tire-and-rubber-weekly-intelligence-report/`. Its home page first gathers
   all tire-related technical thoughts (driven by that repository's
@@ -49,7 +55,8 @@ The relative command works only after PowerShell has been changed into this
 repository. Alternatively, open the repository's `tools` folder in File
 Explorer and double-click `start_preview.cmd`.
 
-One local server previews all three repositories:
+One local server previews all three repositories (append `zh/` to any of
+these for the Chinese homepage):
 
 - Technical Thoughts: `http://127.0.0.1:4000/`
 - Tire & Rubber Intelligence:
@@ -70,6 +77,8 @@ domain in `_data/related_essays.json`; its homepage renders that list as a
 Industrial-AI-related essay is published here, add a matching entry to the
 corresponding intelligence repository's data file. Each entry carries `date`,
 `title_zh`, `url_zh`, `description_zh`, and the English companion's
-`title_en`/`url_en`; every listed essay is a Chinese-first bilingual pair.
+`title_en`, `url_en`, and `description_en`; every listed essay is a
+Chinese-first bilingual pair. The English homepage of each intelligence site
+renders the `*_en` fields and its `/zh/` homepage renders the `*_zh` fields.
 URLs are root-relative main-site paths such as `/zh/posts/example.html`; the
 templates prefix them with `site.primary_site_url`.

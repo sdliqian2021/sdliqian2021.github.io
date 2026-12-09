@@ -15,7 +15,7 @@ This site brings together my thoughts on different areas of interest.
 
 ## Technical thoughts
 
-The main blog logs ideas and my thoughts about Modeling and Simulations, digital twins, Industrial AI, and the Tire and Rubber Industry. It gathers all of my technical analysis across every area. The tire-related pieces are also collected on the Tire & Rubber Intelligence site, and the Industrial-AI-related pieces on the Engineering AI Intelligence site. Every essay is written in Chinese first and published together with an English companion version; use the language switch at the top of each page to move between them.
+The main blog logs ideas and my thoughts about Modeling and Simulations, digital twins, Industrial AI, and the Tire and Rubber Industry. It gathers all of my technical analysis across every area. The tire-related pieces are also collected on the Tire & Rubber Intelligence site, and the Industrial-AI-related pieces on the Engineering AI Intelligence site. Every essay is written in Chinese first and published together with an English companion version. The site opens in English by default; use the language switch at the top of each page to move between the two versions.
 
 ## Tire & Rubber Intelligence
 

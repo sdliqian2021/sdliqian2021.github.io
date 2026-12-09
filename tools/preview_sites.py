@@ -258,26 +258,32 @@ def load_related_essays(root: Path) -> list[dict[str, object]]:
     return json.loads(data_file.read_text(encoding="utf-8"))
 
 
-def related_essay_cards(essays: list[dict[str, object]]) -> str:
+def language_links(en_href: str | None, zh_href: str | None) -> str:
+    """Render the fixed-order `English | 中文` link row used on every listing."""
+    parts: list[str] = []
+    if en_href:
+        parts.append(f'<a lang="en" href="{en_href}">English</a>')
+    if zh_href:
+        parts.append(f'<a lang="zh-CN" href="{zh_href}">中文</a>')
+    return '<p class="report-languages">' + '<span aria-hidden="true">|</span>'.join(parts) + "</p>"
+
+
+def related_essay_cards(essays: list[dict[str, object]], chinese: bool) -> str:
     cards: list[str] = []
     for essay in essays:
         date_text = html.escape(str(essay.get("date", "")))
-        if essay.get("url_zh"):
+        url_zh = html.escape(str(essay["url_zh"]), quote=True) if essay.get("url_zh") else None
+        url_en = html.escape(str(essay["url_en"]), quote=True) if essay.get("url_en") else None
+        use_chinese = (chinese and url_zh is not None) or url_en is None
+        if use_chinese:
             title = html.escape(str(essay.get("title_zh", "")))
-            url_zh = html.escape(str(essay["url_zh"]), quote=True)
-            url_en = html.escape(str(essay.get("url_en", "")), quote=True)
             description = str(essay.get("description_zh", ""))
-            heading = f'<h3><a href="{url_zh}">{title}</a></h3>'
-            languages = (
-                f'<p class="report-languages"><a lang="zh-CN" href="{url_zh}">中文</a>'
-                f'<span aria-hidden="true">|</span><a lang="en" href="{url_en}">English</a></p>'
-            )
+            heading = f'<h3 lang="zh-CN"><a href="{url_zh}">{title}</a></h3>'
         else:
             title = html.escape(str(essay.get("title_en", "")))
-            url_en = html.escape(str(essay.get("url_en", "")), quote=True)
             description = str(essay.get("description_en", ""))
             heading = f'<h3 lang="en"><a href="{url_en}">{title}</a></h3>'
-            languages = f'<p class="report-languages"><a lang="en" href="{url_en}">English</a></p>'
+        languages = language_links(url_en, url_zh)
         description_line = f"        <p>{html.escape(description)}</p>\n" if description else ""
         cards.append(
             "      <article class=\"post-preview\">\n"
@@ -300,14 +306,31 @@ def local_replacements(config: dict[str, object]) -> dict[str, str]:
     }
 
 
-def render_main_index(config: dict[str, object], essays: list[dict[str, object]]) -> tuple[dict[str, object], str]:
-    metadata, _ = split_front_matter((MAIN_ROOT / "index.md").read_text(encoding="utf-8"))
+def visible_items(items: list[dict[str, object]], primary_lang: str) -> list[dict[str, object]]:
+    """One card per pair in the page language, then any unpaired item in its own language."""
+    visible = [item for item in items if item.get("lang") == primary_lang]
+    visible.extend(
+        item for item in items if not item.get("translation_key") and item.get("lang") != primary_lang
+    )
+    return visible
+
+
+def item_language_links(item: dict[str, object], permalink: str, base: str = "") -> str:
+    translation = item.get("translation_url")
+    other = f"{base}{translation}" if translation else None
+    if item.get("lang") == "zh-CN":
+        return language_links(other, permalink)
+    return language_links(permalink, other)
+
+
+def render_main_index(
+    config: dict[str, object], essays: list[dict[str, object]], chinese: bool
+) -> tuple[dict[str, object], str]:
+    source = MAIN_ROOT / "zh" / "index.md" if chinese else MAIN_ROOT / "index.md"
+    metadata, _ = split_front_matter(source.read_text(encoding="utf-8"))
     essays = sorted(essays, key=lambda item: int(item.get("display_order", 9999)))
     cards: list[str] = []
-    visible = [item for item in essays if item.get("lang") == "zh-CN"]
-    visible.extend(item for item in essays if not item.get("translation_key"))
-    for essay in visible:
-        chinese = essay.get("lang") == "zh-CN"
+    for essay in visible_items(essays, "zh-CN" if chinese else "en"):
         title = html.escape(str(essay.get("title", "Technical thought")))
         permalink = html.escape(str(essay.get("permalink", "/")), quote=True)
         description = str(essay.get("description", ""))
@@ -315,30 +338,23 @@ def render_main_index(config: dict[str, object], essays: list[dict[str, object]]
         date_text = f"{updated.year}-{updated.month:02d}-{updated.day:02d}"
         topics = essay.get("topics", [])
         topic_text = ", ".join(str(topic) for topic in topics) if isinstance(topics, list) else str(topics)
-        if chinese and essay.get("translation_url"):
-            languages = (
-                f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a>'
-                f'<span aria-hidden="true">|</span><a lang="en" href="{essay["translation_url"]}">English</a></p>'
-            )
-        elif chinese:
-            languages = f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a></p>'
-        else:
-            languages = f'<p class="report-languages"><a href="{permalink}">English</a></p>'
+        languages = item_language_links(essay, permalink)
         description_line = f"        <p>{html.escape(description)}</p>\n" if description else ""
         topic_suffix = f" · {html.escape(topic_text)}" if topic_text else ""
         cards.append(
-            "      <article class=\"post-preview\">\n"
+            f"      <article class=\"post-preview\" lang=\"{html.escape(str(essay.get('lang', 'en')))}\">\n"
             f"        <h3><a href=\"{permalink}\">{title}</a></h3>\n"
             f"        {languages}\n"
             f"{description_line}"
             f"        <p class=\"post-meta\">{date_text}{topic_suffix}</p>\n"
             "      </article>"
         )
-    body = f'''<header class="blog-intro">
+    if chinese:
+        body = f'''<header class="blog-intro">
   <h1>欢迎来到 Qian 的博客</h1>
   <div class="intro-notes">
-    <p>你好，我是 Qian Li。我在这里记录自己对轮胎行业、工业 AI、工程仿真与数字孪生的思考。本页的技术随想汇总我在所有领域的分析与想法；其中轮胎相关的随想同时汇集在<a href="{INTELLIGENCE_BASE}/">轮胎情报</a>站点，工业 AI 相关的随想同时汇集在<a href="{ENGINEERING_BASE}/">工程 AI</a>站点。每篇文章都提供中文和 English 两个版本。</p>
-    <p lang="en">Hi, I am Qian Li. I use this blog to document my thoughts on the tire industry, Industrial AI, engineering simulations, and digital twins. Technical thoughts on this page gathers all of my analysis across every area; the tire-related pieces are also collected on the Tire Intelligence site, and the Industrial-AI-related pieces on the Engineering AI site. Every essay is available in both Chinese and English.</p>
+    <p>你好，我是 Qian Li。我在这里记录自己对轮胎行业、工业 AI、工程仿真与数字孪生的思考。本页的技术随想汇总我在所有领域的分析与想法；其中轮胎相关的随想同时汇集在<a href="{INTELLIGENCE_BASE}/zh/">轮胎情报</a>站点，工业 AI 相关的随想同时汇集在<a href="{ENGINEERING_BASE}/zh/">工程 AI</a>站点。每篇文章都先以中文写作，并同时提供中文和 English 两个版本。</p>
+    <p lang="en">Hi, I am Qian Li. This is the Chinese home page of my blog. Every essay is written in Chinese first and published in both languages; the <a href="/">English home page</a> lists the same essays in English.</p>
   </div>
 </header>
 <section id="technical-essays" class="post-section" aria-labelledby="technical-essays-title">
@@ -363,8 +379,38 @@ def render_main_index(config: dict[str, object], essays: list[dict[str, object]]
   </div>
   <p class="archive-link"><a href="/zh/projects.html">查看全部开源项目 →</a></p>
 </section>'''
-    for source, target in local_replacements(config).items():
-        body = body.replace(source, target)
+    else:
+        body = f'''<header class="blog-intro">
+  <h1>Welcome to Qian Li's Notes</h1>
+  <div class="intro-notes">
+    <p>Hi, I am Qian Li. I use this blog to document my thoughts on the tire industry, Industrial AI, engineering simulations, and digital twins. The technical thoughts on this page gather all of my analysis across every area; the tire-related pieces are also collected on the <a href="{INTELLIGENCE_BASE}/">Tire Intelligence</a> site, and the Industrial-AI-related pieces on the <a href="{ENGINEERING_BASE}/">Engineering AI</a> site. Every essay is written in Chinese first and published in both English and Chinese; use the language switch at the top of any page to change language.</p>
+    <p lang="zh-CN">你好，我是 Qian Li。每篇文章都先以中文写作，再同步发布 English 版本。中文读者可以通过页面顶部的语言切换进入<a href="/zh/">中文首页</a>。</p>
+  </div>
+</header>
+<section id="technical-essays" class="post-section" aria-labelledby="technical-essays-title">
+  <h2 id="technical-essays-title">Technical thoughts · 技术随想</h2>
+  <div class="post-list">
+{chr(10).join(cards)}
+  </div>
+</section>
+<section id="open-projects" class="post-section" aria-labelledby="open-projects-title">
+  <h2 id="open-projects-title">Open-source projects · 开源项目</h2>
+  <div class="post-list">
+      <article class="post-preview">
+        <h3><a href="/projects.html#ai-robot-lamp">Expressive AI Robotic Lamp</a></h3>
+        <p>An expressive robotic lamp inspired by LeLamp: an embodied-AI interaction platform for children that builds simulation and digital twins into the product-development loop.</p>
+        <p class="post-meta">Roadmap in place · 已有路线图</p>
+      </article>
+      <article class="post-preview">
+        <h3><a href="/projects.html#personal-digital-twin">Personal Digital Twin for Short Videos</a></h3>
+        <p>Given a spoken script, automatically generate a short video presented by my digital likeness in my own voice and the target dialect.</p>
+        <p class="post-meta">Plan finalized · 计划已定稿，待启动</p>
+      </article>
+  </div>
+  <p class="archive-link"><a href="/projects.html">See all open-source projects →</a></p>
+</section>'''
+    for source_text, target in local_replacements(config).items():
+        body = body.replace(source_text, target)
     return metadata, body
 
 
@@ -378,45 +424,47 @@ def format_period(start_text: str, end_text: str) -> str:
     return f"{start.strftime('%B')} {start.day}–{end.strftime('%B')} {end.day}, {end.year}"
 
 
-def render_intelligence_index(
-    config: dict[str, object], reports: list[dict[str, object]]
-) -> tuple[dict[str, object], str]:
-    metadata, _ = split_front_matter((INTELLIGENCE_ROOT / "index.md").read_text(encoding="utf-8"))
+def report_cards(
+    reports: list[dict[str, object]], base: str, chinese: bool, zh_unit: str
+) -> str:
     reports = sorted(reports, key=lambda item: str(item.get("period_end", "")), reverse=True)
     cards: list[str] = []
-    visible = [item for item in reports if item.get("lang") == "zh-CN"]
-    visible.extend(item for item in reports if not item.get("translation_key"))
-    for report in visible:
-        chinese = report.get("lang") == "zh-CN"
-        title = html.escape(str(report.get("title", "Weekly report")))
-        permalink = f"{INTELLIGENCE_BASE}{str(report.get('permalink', '/'))}"
+    for report in visible_items(reports, "zh-CN" if chinese else "en"):
+        report_chinese = report.get("lang") == "zh-CN"
+        title = html.escape(str(report.get("title", "Report")))
+        permalink = f"{base}{str(report.get('permalink', '/'))}"
         period = f"{report['period_start']}–{report['period_end']}"
         count = html.escape(str(report.get("story_count", "")))
-        languages = (
-            f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a>'
-            f'<span aria-hidden="true">|</span><a lang="en" href="{INTELLIGENCE_BASE}{report["translation_url"]}">English</a></p>'
-            if chinese
-            else f'<p class="report-languages"><a href="{permalink}">English</a></p>'
-        )
-        count_label = f"{count} 条情报" if chinese else f"{count} stories"
+        languages = item_language_links(report, permalink, base)
+        count_label = f"{count} {zh_unit}" if report_chinese else f"{count} stories"
         cards.append(
-            "      <article class=\"post-preview\">\n"
+            f"      <article class=\"post-preview\" lang=\"{html.escape(str(report.get('lang', 'en')))}\">\n"
             f"        <h3><a href=\"{permalink}\">{title}</a></h3>\n"
             f"        {languages}\n"
             f"        <p class=\"post-meta\">{period} · {count_label}</p>\n"
             "      </article>"
         )
-    related = related_essay_cards(load_related_essays(INTELLIGENCE_ROOT))
-    body = f'''<header class="blog-intro">
+    return chr(10).join(cards)
+
+
+def render_intelligence_index(
+    config: dict[str, object], reports: list[dict[str, object]], chinese: bool
+) -> tuple[dict[str, object], str]:
+    source = INTELLIGENCE_ROOT / "zh" / "index.md" if chinese else INTELLIGENCE_ROOT / "index.md"
+    metadata, _ = split_front_matter(source.read_text(encoding="utf-8"))
+    cards = report_cards(reports, INTELLIGENCE_BASE, chinese, "条情报")
+    related = related_essay_cards(load_related_essays(INTELLIGENCE_ROOT), chinese)
+    if chinese:
+        body = f'''<header class="blog-intro">
   <h1>轮胎与橡胶情报</h1>
   <div class="intro-notes">
     <p>本页首先汇集与轮胎与橡胶行业相关的全部技术随想——我自己的分析与判断，也是本站最重要的部分；随后是每周整理的全球轮胎与橡胶行业公开来源情报，由 AI 辅助收集并经人工审核，并特别关注中国轮胎行业。项目动机、框架和来源策略见<a href="{INTELLIGENCE_BASE}/zh/about.html">关于页面</a>。</p>
-    <p lang="en">All tire-related technical thoughts — the author's own analysis — come first, followed by weekly public-source intelligence on the global tire and rubber industry, collected with AI assistance and reviewed by a human.</p>
+    <p lang="en">This is the Chinese home page. All tire-related technical thoughts come first, followed by the weekly public-source intelligence; the <a href="{INTELLIGENCE_BASE}/">English home page</a> lists the same content in English.</p>
   </div>
 </header>
 <section class="post-section" aria-labelledby="essays-title">
   <h2 id="essays-title">技术随想</h2>
-  <p>与轮胎与橡胶行业相关的全部技术随想，发表于<a href="/">主博客</a>。</p>
+  <p>与轮胎与橡胶行业相关的全部技术随想，发表于<a href="/zh/">主博客</a>。</p>
   <div class="post-list">
 {related}
   </div>
@@ -424,51 +472,51 @@ def render_intelligence_index(
 <section class="post-section" aria-labelledby="weekly-title">
   <h2 id="weekly-title">每周情报</h2>
   <div class="post-list">
-{chr(10).join(cards)}
+{cards}
+  </div>
+</section>'''
+    else:
+        body = f'''<header class="blog-intro">
+  <h1>Tire &amp; Rubber Intelligence</h1>
+  <div class="intro-notes">
+    <p>This page first gathers all tire-related technical thoughts — my own analysis and judgment, the most important part of this site — followed by weekly public-source intelligence on the global tire and rubber industry, collected with AI assistance and reviewed by a human, with a special focus on the Chinese tire industry. See the <a href="{INTELLIGENCE_BASE}/about.html">About page</a> for the motivation, framework, and source strategy.</p>
+    <p lang="zh-CN">所有内容先以中文写作，再同步发布 English 版本。中文读者可以通过页面顶部的语言切换进入<a href="{INTELLIGENCE_BASE}/zh/">中文首页</a>。</p>
+  </div>
+</header>
+<section class="post-section" aria-labelledby="essays-title">
+  <h2 id="essays-title">Technical thoughts</h2>
+  <p>All technical thoughts related to the tire and rubber industry, published on the <a href="/">main blog</a>.</p>
+  <div class="post-list">
+{related}
+  </div>
+</section>
+<section class="post-section" aria-labelledby="weekly-title">
+  <h2 id="weekly-title">Weekly intelligence</h2>
+  <div class="post-list">
+{cards}
   </div>
 </section>'''
     return metadata, body
 
 
 def render_engineering_index(
-    config: dict[str, object], reports: list[dict[str, object]]
+    config: dict[str, object], reports: list[dict[str, object]], chinese: bool
 ) -> tuple[dict[str, object], str]:
-    metadata, _ = split_front_matter((ENGINEERING_ROOT / "index.md").read_text(encoding="utf-8"))
-    reports = sorted(reports, key=lambda item: str(item.get("period_end", "")), reverse=True)
-    cards: list[str] = []
-    visible = [item for item in reports if item.get("lang") == "zh-CN"]
-    visible.extend(item for item in reports if not item.get("translation_key"))
-    for report in visible:
-        chinese = report.get("lang") == "zh-CN"
-        title = html.escape(str(report.get("title", "Monthly report")))
-        permalink = f"{ENGINEERING_BASE}{str(report.get('permalink', '/'))}"
-        period = f"{report['period_start']}–{report['period_end']}"
-        count = html.escape(str(report.get("story_count", "")))
-        languages = (
-            f'<p class="report-languages"><a lang="zh-CN" href="{permalink}">中文</a>'
-            f'<span aria-hidden="true">|</span><a lang="en" href="{ENGINEERING_BASE}{report["translation_url"]}">English</a></p>'
-            if chinese
-            else f'<p class="report-languages"><a href="{permalink}">English</a></p>'
-        )
-        count_label = f"{count} 篇资料" if chinese else f"{count} stories"
-        cards.append(
-            "      <article class=\"post-preview\">\n"
-            f"        <h3><a href=\"{permalink}\">{title}</a></h3>\n"
-            f"        {languages}\n"
-            f"        <p class=\"post-meta\">{period} · {count_label}</p>\n"
-            "      </article>"
-        )
-    related = related_essay_cards(load_related_essays(ENGINEERING_ROOT))
-    body = f'''<header class="blog-intro">
+    source = ENGINEERING_ROOT / "zh" / "index.md" if chinese else ENGINEERING_ROOT / "index.md"
+    metadata, _ = split_front_matter(source.read_text(encoding="utf-8"))
+    cards = report_cards(reports, ENGINEERING_BASE, chinese, "篇资料")
+    related = related_essay_cards(load_related_essays(ENGINEERING_ROOT), chinese)
+    if chinese:
+        body = f'''<header class="blog-intro">
   <h1>工程 AI 情报</h1>
   <div class="intro-notes">
     <p>本页首先汇集与工业 AI、工程仿真和数字孪生相关的全部技术随想——我自己的分析与判断，也是本站最重要的部分；随后是每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。范围与来源方法见<a href="{ENGINEERING_BASE}/zh/about.html">关于页面</a>。</p>
-    <p lang="en">All Industrial-AI-related technical thoughts — the author's own analysis — come first, followed by the monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
+    <p lang="en">This is the Chinese home page. All Industrial-AI-related technical thoughts come first, followed by the monthly public-source literature review; the <a href="{ENGINEERING_BASE}/">English home page</a> lists the same content in English.</p>
   </div>
 </header>
 <section class="post-section" aria-labelledby="essays-title">
   <h2 id="essays-title">技术随想</h2>
-  <p>与工业 AI、工程仿真和数字孪生相关的全部技术随想，发表于<a href="/">主博客</a>。</p>
+  <p>与工业 AI、工程仿真和数字孪生相关的全部技术随想，发表于<a href="/zh/">主博客</a>。</p>
   <div class="post-list">
 {related}
   </div>
@@ -476,7 +524,28 @@ def render_engineering_index(
 <section class="post-section" aria-labelledby="monthly-title">
   <h2 id="monthly-title">月度情报</h2>
   <div class="post-list">
-{chr(10).join(cards)}
+{cards}
+  </div>
+</section>'''
+    else:
+        body = f'''<header class="blog-intro">
+  <h1>Engineering AI Intelligence</h1>
+  <div class="intro-notes">
+    <p>This page first gathers all Industrial-AI-related technical thoughts — my own analysis and judgment, the most important part of this site — followed by the monthly public-source literature review of AI in engineering software, modeling and simulation, Digital Twins, industrial applications, research, standards, and technical projects. See the <a href="{ENGINEERING_BASE}/about.html">About page</a> for scope and source methods.</p>
+    <p lang="zh-CN">所有内容先以中文写作，再同步发布 English 版本。中文读者可以通过页面顶部的语言切换进入<a href="{ENGINEERING_BASE}/zh/">中文首页</a>。</p>
+  </div>
+</header>
+<section class="post-section" aria-labelledby="essays-title">
+  <h2 id="essays-title">Technical thoughts</h2>
+  <p>All technical thoughts related to Industrial AI, engineering simulation, and digital twins, published on the <a href="/">main blog</a>.</p>
+  <div class="post-list">
+{related}
+  </div>
+</section>
+<section class="post-section" aria-labelledby="monthly-title">
+  <h2 id="monthly-title">Monthly intelligence</h2>
+  <div class="post-list">
+{cards}
   </div>
 </section>'''
     return metadata, body
@@ -531,9 +600,11 @@ def render_layout(
         alternate_lang = "en" if chinese else "zh-CN"
         alternate = f'<link rel="alternate" hreflang="{alternate_lang}" href="{translation_href}">'
         if chinese:
-            language_switch = f'<div class="page-width language-switch" aria-label="语言切换"><span aria-current="page">中文</span><span aria-hidden="true">|</span><a lang="en" href="{translation_href}">English</a></div>'
+            language_switch = f'<div class="page-width language-switch" aria-label="语言切换"><a lang="en" href="{translation_href}">English</a><span aria-hidden="true">|</span><span aria-current="page">中文</span></div>'
         else:
-            language_switch = f'<div class="page-width language-switch" aria-label="Language switch"><a lang="zh-CN" href="{translation_href}">中文</a><span aria-hidden="true">|</span><span aria-current="page">English</span></div>'
+            language_switch = f'<div class="page-width language-switch" aria-label="Language switch"><span aria-current="page">English</span><span aria-hidden="true">|</span><a lang="zh-CN" href="{translation_href}">中文</a></div>'
+    home_path = "/zh/" if chinese else "/"
+    site_name = "Qian 的博客" if chinese else "Qian Li's Notes"
     skip_label = "跳至正文" if chinese else "Skip to content"
     nav_label = "主导航" if chinese else "Primary navigation"
     technical_label = "技术随想" if chinese else "Technical thoughts"
@@ -566,11 +637,11 @@ def render_layout(
     <a class="skip-link" href="#main-content">{skip_label}</a>
     <header class="site-header">
       <div class="page-width header-inner">
-        <a class="site-name" href="/">Qian Li's Notes</a>
+        <a class="site-name" href="{home_path}">{site_name}</a>
         <nav class="site-nav" aria-label="{nav_label}">
-          <a href="/#technical-essays"{technical_current}>{technical_label}</a>
-          <a href="{INTELLIGENCE_BASE}/"{intelligence_current}>{intelligence_label}</a>
-          <a href="{ENGINEERING_BASE}/"{engineering_current}>{engineering_label}</a>
+          <a href="{home_path}#technical-essays"{technical_current}>{technical_label}</a>
+          <a href="{INTELLIGENCE_BASE}{home_path}"{intelligence_current}>{intelligence_label}</a>
+          <a href="{ENGINEERING_BASE}{home_path}"{engineering_current}>{engineering_label}</a>
           <a href="{projects_href}"{projects_current}>{projects_label}</a>
           <a href="{about_href}"{about_current}>{about_label}</a>
         </nav>
@@ -621,8 +692,12 @@ class PreviewHandler(BaseHTTPRequestHandler):
         engineering_reports = load_collection(ENGINEERING_ROOT, "reports", "monthly_report")
 
         if normalized == "/":
-            metadata, content = render_main_index(main_config, essays)
+            metadata, content = render_main_index(main_config, essays, chinese=False)
             self.send_page(render_layout(main_config, metadata, content, "/", "main"))
+            return
+        if normalized == "/zh":
+            metadata, content = render_main_index(main_config, essays, chinese=True)
+            self.send_page(render_layout(main_config, metadata, content, "/zh/", "main"))
             return
         if normalized == "/about.html":
             metadata, body = split_front_matter((MAIN_ROOT / "about.md").read_text(encoding="utf-8"))
@@ -657,7 +732,13 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 return
 
         if normalized == INTELLIGENCE_BASE:
-            metadata, content = render_intelligence_index(intelligence_config, reports)
+            metadata, content = render_intelligence_index(intelligence_config, reports, chinese=False)
+            self.send_page(
+                render_layout(intelligence_config, metadata, content, path, "intelligence")
+            )
+            return
+        if normalized == f"{INTELLIGENCE_BASE}/zh":
+            metadata, content = render_intelligence_index(intelligence_config, reports, chinese=True)
             self.send_page(
                 render_layout(intelligence_config, metadata, content, path, "intelligence")
             )
@@ -692,7 +773,13 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 return
 
         if normalized == ENGINEERING_BASE:
-            metadata, content = render_engineering_index(engineering_config, engineering_reports)
+            metadata, content = render_engineering_index(engineering_config, engineering_reports, chinese=False)
+            self.send_page(
+                render_layout(engineering_config, metadata, content, path, "engineering")
+            )
+            return
+        if normalized == f"{ENGINEERING_BASE}/zh":
+            metadata, content = render_engineering_index(engineering_config, engineering_reports, chinese=True)
             self.send_page(
                 render_layout(engineering_config, metadata, content, path, "engineering")
             )
@@ -761,9 +848,9 @@ def main() -> None:
         raise SystemExit(f"Sibling Engineering AI repository not found: {ENGINEERING_ROOT}")
     server = ThreadingHTTPServer(("127.0.0.1", args.port), PreviewHandler)
     root_url = f"http://127.0.0.1:{args.port}/"
-    print(f"Technical Thoughts: {root_url}")
-    print(f"Intelligence: {root_url.rstrip('/')}{INTELLIGENCE_BASE}/")
-    print(f"Engineering AI: {root_url.rstrip('/')}{ENGINEERING_BASE}/")
+    print(f"Technical Thoughts: {root_url}  (Chinese: {root_url}zh/)")
+    print(f"Intelligence: {root_url.rstrip('/')}{INTELLIGENCE_BASE}/  (Chinese: .../zh/)")
+    print(f"Engineering AI: {root_url.rstrip('/')}{ENGINEERING_BASE}/  (Chinese: .../zh/)")
     print("Save a website file and refresh the browser to see the change.")
     print("Press Ctrl+C to stop the preview server.")
     if not args.no_browser:

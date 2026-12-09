@@ -35,6 +35,6 @@ page_class: article-page
 
 ## 如何关注
 
-项目开始动工后，代码会以开源仓库的形式发布，并在本页更新链接；过程中的思考会以[技术随想]({{ site.primary_site_url }}/#technical-essays)的形式发在主博客。
+项目开始动工后，代码会以开源仓库的形式发布，并在本页更新链接；过程中的思考会以[技术随想]({{ site.primary_site_url }}/zh/#technical-essays)的形式发在主博客。
 
-[返回首页]({{ site.primary_site_url }}/)
+[返回首页]({{ site.primary_site_url }}/zh/)
