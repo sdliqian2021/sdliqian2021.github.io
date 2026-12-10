@@ -11,7 +11,7 @@ nav: home
 <header class="blog-intro">
   <h1>Welcome to Qian Li's Notes</h1>
   <div class="intro-notes">
-    <p>Hi, I am Qian Li. I use this blog to document my thoughts on the tire industry, Industrial AI, engineering simulations, and digital twins. The technical thoughts on this page gather all of my analysis across every area; the tire-related pieces are also collected on the <a href="{{ site.tire_intelligence_url }}/">Tire Intelligence</a> site, and the Industrial-AI-related pieces on the <a href="{{ site.engineering_ai_url }}/">Engineering AI</a> site. Every essay is written in Chinese first and published in both English and Chinese; use the language switch at the top of any page to change language.</p>
+    <p>Hi, I am Qian Li. I use this blog to document my thoughts on the tire industry, Industrial AI, engineering simulations, and digital twins. The technical thoughts on this page gather all of my analysis across every area; the tire-related pieces are also collected on the <a href="{{ site.tire_intelligence_url }}/">Tire Intelligence</a> site, and the Industrial-AI-related pieces on the <a href="{{ site.engineering_ai_url }}/">Engineering AI</a> site.</p>
     <p lang="zh-CN">你好，我是 Qian Li。每篇文章都先以中文写作，再同步发布 English 版本。中文读者可以通过页面顶部的语言切换进入<a href="{{ '/zh/' | relative_url }}">中文首页</a>。</p>
   </div>
 </header>
